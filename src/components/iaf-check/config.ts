@@ -2,7 +2,7 @@
  * Central configuration for IAF-Eignungscheck & n8n Integration
  */
 
-export const DEFAULT_N8N_WEBHOOK_URL = 'https://automation.kathiago.ch/webhook/iaf-lead';
+export const DEFAULT_N8N_WEBHOOK_URL = 'https://n8n.performanceboost.ch/webhook/iaf-lead';
 export const N8N_WEBHOOK_TIMEOUT_MS = 12000; // 12 seconds timeout
 
 export function getN8nWebhookUrl(): string {
