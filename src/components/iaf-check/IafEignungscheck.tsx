@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import type {
   IafCheckAnswers,
@@ -13,7 +13,35 @@ import type {
   PreferredContactTime
 } from './types';
 import { evaluateIafCheck } from './scoring';
-import { trackIafEvent } from './tracking';
+import {
+  getCheckSessionId,
+  trackCheckStart,
+  trackQuestionView,
+  trackQuestionComplete,
+  trackContactFormView,
+  trackContactFormStart,
+  trackFormValidationError,
+  trackSubmissionAttempt,
+  trackSubmissionError,
+  trackContactSubmit,
+  trackLeadGenerated,
+  trackCheckResultView,
+  type FormValidationFieldType,
+  type SubmissionErrorType
+} from './tracking';
+import {
+  QUESTIONS_META,
+  getProfessionalSituationCode,
+  getExistingQualificationCode,
+  getAdvisoryTopicCodes,
+  getPrimaryMotivationCode,
+  getDesiredStartCode,
+  getPreferredFormatCode,
+  getFinancingContextCode
+} from './codes';
+import { getN8nWebhookUrl, N8N_WEBHOOK_TIMEOUT_MS } from './config';
+import { buildN8nLeadPayload } from './payload';
+import { getMarketingParams } from './marketing';
 
 interface IafEignungscheckProps {
   isModal?: boolean;
@@ -63,13 +91,20 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
     };
   }, []);
 
+  // Ensure check_session_id is generated and stored
+  const [sessionId] = useState<string>(() => getCheckSessionId());
+
   // Restore state from sessionStorage if available
   useEffect(() => {
     try {
       const savedAnswers = sessionStorage.getItem('iaf_check_answers');
       const savedStep = sessionStorage.getItem('iaf_check_step');
+      const savedContact = sessionStorage.getItem('iaf_contact_draft');
       if (savedAnswers) {
         setAnswers(JSON.parse(savedAnswers));
+      }
+      if (savedContact) {
+        setContactData(JSON.parse(savedContact));
       }
       if (savedStep) {
         const stepNum = parseInt(savedStep, 10);
@@ -80,11 +115,6 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
     } catch (e) {
       console.warn('Could not restore check state:', e);
     }
-
-    // Fire initial start event once
-    trackIafEvent('iaf_check_start', {
-      program: 'Dipl. Finanzberater/in IAF'
-    });
   }, []);
 
   // Persist answers on changes
@@ -106,6 +136,67 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
     }
   };
 
+  // Start tracking when user actually begins or views the check
+  const hasStartedRef = useRef(false);
+
+  const startCheckIfReady = useCallback(() => {
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
+    trackCheckStart();
+
+    if (currentStep >= 1 && currentStep <= 7) {
+      const meta = QUESTIONS_META[currentStep];
+      if (meta) {
+        trackQuestionView(meta.number, meta.id);
+      }
+    }
+  }, [currentStep]);
+
+  useEffect(() => {
+    // Capture marketing params early in session
+    getMarketingParams();
+
+    // If modal is open or restored step > 1, start immediately
+    if (isModal || currentStep > 1) {
+      startCheckIfReady();
+      return;
+    }
+
+    // When embedded, start on viewport entry
+    if (typeof window !== 'undefined' && 'IntersectionObserver' in window && containerRef.current) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              startCheckIfReady();
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(containerRef.current);
+      return () => observer.disconnect();
+    }
+  }, [isModal, currentStep, startCheckIfReady]);
+
+  // Track question views and contact/result step views
+  useEffect(() => {
+    if (!hasStartedRef.current) return;
+
+    if (currentStep >= 1 && currentStep <= 7) {
+      const meta = QUESTIONS_META[currentStep];
+      if (meta) {
+        trackQuestionView(meta.number, meta.id);
+      }
+    } else if (currentStep === 8) {
+      trackContactFormView();
+    } else if (currentStep === 9) {
+      const evaluation = evaluateIafCheck(answers);
+      trackCheckResultView(evaluation.category, evaluation.leadCategory);
+    }
+  }, [currentStep, answers]);
+
   // Scroll to top of card when changing steps
   const scrollCardIntoView = () => {
     if (isModal) {
@@ -122,24 +213,42 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
     }
   };
 
+  // Helper to extract answer code for step
+  const getAnswerCodeForStep = (step: number, currentAnswers: IafCheckAnswers): string => {
+    switch (step) {
+      case 1:
+        return getProfessionalSituationCode(currentAnswers.current_professional_situation);
+      case 2:
+        return getExistingQualificationCode(currentAnswers.existing_qualification);
+      case 3:
+        return getAdvisoryTopicCodes(currentAnswers.current_advisory_topics).join('|');
+      case 4:
+        return getPrimaryMotivationCode(currentAnswers.primary_motivation);
+      case 5:
+        return getDesiredStartCode(currentAnswers.desired_start);
+      case 6:
+        return getPreferredFormatCode(currentAnswers.preferred_format);
+      case 7:
+        return getFinancingContextCode(currentAnswers.financing_context);
+      default:
+        return '';
+    }
+  };
+
   // Helper to advance to next step smoothly
   const advanceToStep = (nextStep: number, currentAnswers: IafCheckAnswers) => {
-    trackIafEvent(`iaf_check_step_${currentStep}_complete`, {
-      step: currentStep
-    });
+    // Fire complete event for current question
+    if (currentStep >= 1 && currentStep <= 7) {
+      const meta = QUESTIONS_META[currentStep];
+      const answerCode = getAnswerCodeForStep(currentStep, currentAnswers);
+      if (meta) {
+        trackQuestionComplete(meta.number, meta.id, answerCode);
+      }
+    }
 
     setStepDirection('next');
     saveStep(nextStep);
     scrollCardIntoView();
-
-    // If entering Step 8 (Contact Form directly after the 7 questions)
-    if (nextStep === 8) {
-      const evaluation = evaluateIafCheck(currentAnswers);
-      trackIafEvent('iaf_contact_form_view', {
-        result_category: evaluation.category,
-        lead_category: evaluation.leadCategory
-      });
-    }
   };
 
   // Auto-advance helper with a short delay for single-choice questions
@@ -155,6 +264,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
 
   // Step 1 Handlers
   const handleSelectSituation = (val: ProfessionalSituation) => {
+    startCheckIfReady();
     const updated = { ...answers, current_professional_situation: val };
     triggerAutoAdvance(updated, 2);
   };
@@ -251,17 +361,35 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
     scrollCardIntoView();
   };
 
-  // Contact Form Inputs
+  // Contact Form Inputs & Interaction Tracking
+  const handleContactInteraction = () => {
+    trackContactFormStart();
+  };
+
+  const saveContactData = (newContact: IafContactData) => {
+    setContactData(newContact);
+    try {
+      sessionStorage.setItem('iaf_contact_draft', JSON.stringify(newContact));
+    } catch (e) {
+      // Fallback
+    }
+  };
+
   const handleContactChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
+    trackContactFormStart();
+
     const { name, value, type } = e.target;
+    let updated: IafContactData;
     if (type === 'checkbox') {
       const checked = (e.target as HTMLInputElement).checked;
-      setContactData((prev) => ({ ...prev, [name]: checked }));
+      updated = { ...contactData, [name]: checked };
     } else {
-      setContactData((prev) => ({ ...prev, [name]: value }));
+      updated = { ...contactData, [name]: value };
     }
+
+    saveContactData(updated);
 
     if (errors[name]) {
       setErrors((prev) => {
@@ -273,7 +401,10 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
   };
 
   const handleSelectContactTime = (time: PreferredContactTime) => {
-    setContactData((prev) => ({ ...prev, preferred_contact_time: time }));
+    trackContactFormStart();
+    const updated = { ...contactData, preferred_contact_time: time };
+    saveContactData(updated);
+
     if (errors.preferred_contact_time) {
       setErrors((prev) => {
         const copy = { ...prev };
@@ -285,107 +416,65 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
 
   const validateContact = (): boolean => {
     const newErrors: Record<string, string> = {};
+    const validationErrors: FormValidationFieldType[] = [];
 
     if (!contactData.first_name.trim()) {
       newErrors.first_name = 'Bitte gib deinen Vornamen ein.';
+      validationErrors.push('first_name');
     }
     if (!contactData.last_name.trim()) {
       newErrors.last_name = 'Bitte gib deinen Nachnamen ein.';
+      validationErrors.push('last_name');
     }
     if (!contactData.email.trim()) {
       newErrors.email = 'Bitte gib deine E-Mail-Adresse ein.';
+      validationErrors.push('email');
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactData.email.trim())) {
       newErrors.email = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+      validationErrors.push('email');
     }
     if (!contactData.phone.trim()) {
       newErrors.phone = 'Bitte gib deine Telefonnummer ein.';
+      validationErrors.push('phone');
     } else if (contactData.phone.trim().length < 6) {
       newErrors.phone = 'Bitte gib eine gültige Telefonnummer ein.';
+      validationErrors.push('phone');
     }
     if (!contactData.preferred_contact_time) {
       newErrors.preferred_contact_time = 'Bitte wähle deinen bevorzugten Kontaktzeitraum.';
+      validationErrors.push('preferred_contact_time');
     }
     if (!contactData.privacy_accepted) {
       newErrors.privacy_accepted = 'Bitte bestätige die Datenschutzerklärung.';
+      validationErrors.push('privacy_consent');
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
 
-  // Helper to extract stored tracking parameters
-  const getTrackingMetadata = () => {
-    if (typeof window === 'undefined') {
-      return {
-        utm_source: '',
-        utm_medium: '',
-        utm_campaign: '',
-        utm_term: '',
-        utm_content: '',
-        gclid: '',
-        fbclid: '',
-        referrer: '',
-        page_path: '',
-        current_url: '',
-        page_title: '',
-        landing_page: '',
-        submitted_at: '',
-        timestamp: ''
-      };
+    if (validationErrors.length > 0) {
+      validationErrors.forEach((fieldType) => {
+        trackFormValidationError(fieldType);
+      });
+      return false;
     }
 
-    let utm_source = '';
-    let utm_medium = '';
-    let utm_campaign = '';
-    let utm_term = '';
-    let utm_content = '';
-    let gclid = '';
-    let fbclid = '';
-    let landing_page = '';
-    let referrer = '';
-
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      utm_source = sessionStorage.getItem('contact_utm_source') || urlParams.get('utm_source') || '';
-      utm_medium = sessionStorage.getItem('contact_utm_medium') || urlParams.get('utm_medium') || '';
-      utm_campaign = sessionStorage.getItem('contact_utm_campaign') || urlParams.get('utm_campaign') || '';
-      utm_term = sessionStorage.getItem('contact_utm_term') || urlParams.get('utm_term') || '';
-      utm_content = sessionStorage.getItem('contact_utm_content') || urlParams.get('utm_content') || '';
-      gclid = sessionStorage.getItem('contact_gclid') || urlParams.get('gclid') || '';
-      fbclid = sessionStorage.getItem('contact_fbclid') || urlParams.get('fbclid') || '';
-      landing_page = sessionStorage.getItem('contact_landing_page') || window.location.href;
-      referrer = sessionStorage.getItem('contact_referrer') || document.referrer || '';
-    } catch (e) {
-      console.warn('Could not read tracking data:', e);
-    }
-
-    const nowIso = new Date().toISOString();
-
-    return {
-      utm_source,
-      utm_medium,
-      utm_campaign,
-      utm_term,
-      utm_content,
-      gclid,
-      fbclid,
-      referrer: referrer || document.referrer || '',
-      page_path: window.location.pathname,
-      current_url: window.location.href,
-      page_title: document.title || 'Dipl. Finanzberater/in IAF',
-      landing_page: landing_page || window.location.href,
-      submitted_at: nowIso,
-      timestamp: nowIso
-    };
+    return true;
   };
 
-  // Submit contact data along with all qualification answers & scoring
-  const handleSubmitContact = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Submit contact data along with all qualification answers & scoring to n8n webhook
+  const handleSubmitContact = async (e?: React.FormEvent) => {
+    if (e) {
+      e.preventDefault();
+    }
 
-    // Honeypot check
+    // Honeypot check for spam bots
     if (contactData._gotcha) {
       saveStep(9);
+      scrollCardIntoView();
+      return;
+    }
+
+    if (isSubmitting) {
       return;
     }
 
@@ -397,78 +486,64 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
     setSubmitError('');
 
     const evaluation = evaluateIafCheck(answers);
-    const trackingData = getTrackingMetadata();
 
-    const payload = {
-      // Contact data
-      first_name: contactData.first_name.trim(),
-      last_name: contactData.last_name.trim(),
-      email: contactData.email.trim(),
-      phone: contactData.phone.trim(),
-      preferred_contact_time: contactData.preferred_contact_time,
-      _gotcha: contactData._gotcha,
+    // 1. Track submission attempt before network call
+    trackSubmissionAttempt(evaluation.leadCategory);
 
-      // IAF Check answers
-      current_professional_situation: answers.current_professional_situation,
-      existing_qualification: answers.existing_qualification,
-      current_advisory_topics: answers.current_advisory_topics.join(', '),
-      primary_motivation: answers.primary_motivation,
-      desired_start: answers.desired_start,
-      preferred_format: answers.preferred_format,
-      financing_context: answers.financing_context,
+    // 2. Build full standardized n8n lead payload
+    const n8nPayload = buildN8nLeadPayload(sessionId, answers, contactData, evaluation);
+    const webhookUrl = getN8nWebhookUrl();
 
-      // Evaluation & Lead Scoring
-      result_category: evaluation.category,
-      lead_category: evaluation.leadCategory,
-      lead_score: evaluation.score,
-
-      // Meta
-      program: 'Dipl. Finanzberater/in IAF',
-      form_name: 'IAF-Eignungscheck',
-      ...trackingData
-    };
-
-    trackIafEvent('iaf_contact_submit', {
-      lead_category: evaluation.leadCategory,
-      desired_start: answers.desired_start,
-      preferred_format: answers.preferred_format
-    });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => {
+      controller.abort();
+    }, N8N_WEBHOOK_TIMEOUT_MS);
 
     try {
-      const response = await fetch('https://formspree.io/f/xykrklkz', {
+      const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(n8nPayload),
+        signal: controller.signal
       });
+
+      clearTimeout(timeoutId);
 
       if (!response.ok) {
-        const errJson = await response.json().catch(() => ({}));
-        throw new Error(errJson.error || 'Server-Fehler beim Senden.');
+        throw new Error(`HTTP_${response.status}`);
       }
 
-      // 1. Confirm successful lead generation
-      trackIafEvent('iaf_lead_generated', {
-        lead_category: evaluation.leadCategory,
-        desired_start: answers.desired_start,
-        preferred_format: answers.preferred_format
-      });
+      // Check optional JSON response if returned by n8n
+      const resJson = await response.json().catch(() => null);
+      if (resJson && resJson.success === false) {
+        throw new Error(resJson.message || 'n8n webhook error');
+      }
 
-      // 2. Only AFTER successful lead generation, trigger result view tracking
-      trackIafEvent('iaf_check_result_view', {
-        result_category: evaluation.category,
-        lead_category: evaluation.leadCategory,
-        desired_start: answers.desired_start,
-        preferred_format: answers.preferred_format
-      });
+      // 3. Track submission success events
+      trackContactSubmit(evaluation.leadCategory);
+      trackLeadGenerated(evaluation.leadCategory);
 
-      // 3. Advance to result view
+      // 4. Advance to result view
       saveStep(9);
       scrollCardIntoView();
     } catch (err: any) {
-      console.error('IAF Check Submission failed:', err);
+      clearTimeout(timeoutId);
+      console.error('IAF Check n8n submission failed:', err);
+
+      let errorType: SubmissionErrorType = 'unknown';
+      if (err.name === 'AbortError') {
+        errorType = 'timeout';
+      } else if (err.message && err.message.startsWith('HTTP_')) {
+        errorType = 'http_error';
+      } else if (err instanceof TypeError) {
+        errorType = 'network';
+      }
+
+      trackSubmissionError(errorType);
+
       setSubmitError(
         'Die Übermittlung hat leider nicht funktioniert. Bitte versuche es nochmals – deine bisherigen Angaben bleiben erhalten.'
       );
@@ -1040,6 +1115,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         name="first_name"
                         value={contactData.first_name}
                         onChange={handleContactChange}
+                        onFocus={handleContactInteraction}
                         placeholder="z.B. Marco"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.first_name
@@ -1063,6 +1139,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         name="last_name"
                         value={contactData.last_name}
                         onChange={handleContactChange}
+                        onFocus={handleContactInteraction}
                         placeholder="z.B. Bernasconi"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.last_name
@@ -1088,6 +1165,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         name="email"
                         value={contactData.email}
                         onChange={handleContactChange}
+                        onFocus={handleContactInteraction}
                         placeholder="m.bernasconi@beispiel.ch"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.email
@@ -1111,6 +1189,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         name="phone"
                         value={contactData.phone}
                         onChange={handleContactChange}
+                        onFocus={handleContactInteraction}
                         placeholder="+41 79 123 45 67"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.phone
@@ -1137,6 +1216,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                             key={time}
                             type="button"
                             onClick={() => handleSelectContactTime(time)}
+                            onPointerDown={handleContactInteraction}
                             className={`py-2 px-2 rounded-xl text-xs font-semibold border transition-all text-center ${
                               isSelected
                                 ? 'bg-navy text-white border-navy shadow-sm'
@@ -1161,6 +1241,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         name="privacy_accepted"
                         checked={contactData.privacy_accepted}
                         onChange={handleContactChange}
+                        onFocus={handleContactInteraction}
                         className="w-4 h-4 mt-0.5 rounded border-slate-300 text-accent focus:ring-accent shrink-0"
                       />
                       <span className="text-xs text-slate-600 leading-snug">
