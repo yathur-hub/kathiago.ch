@@ -44,11 +44,11 @@ const {
             sessionStorage.setItem('contact_referrer', document.referrer || '');
           }
           
-          // Track UTM parameters
+          // Track UTM & Ad click parameters
           var urlParams = new URLSearchParams(window.location.search);
-          var utmParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+          var trackParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
           
-          utmParams.forEach(function(param) {
+          trackParams.forEach(function(param) {
             var val = urlParams.get(param);
             if (val) {
               sessionStorage.setItem('contact_' + param, val);

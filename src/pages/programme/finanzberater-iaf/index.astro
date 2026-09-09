@@ -1,5 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import IafEignungscheck from '../../../components/iaf-check/IafEignungscheck';
+import IafCheckModal from '../../../components/iaf-check/IafCheckModal';
 ---
 
 <Layout title="Dipl. Finanzberater/in IAF">
@@ -12,27 +14,52 @@ import Layout from '../../../layouts/Layout.astro';
       <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-7">
           <div class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-            Programm
+            Dipl. Finanzberater/in IAF
           </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-4xl xl:text-7xl font-bold mb-8 text-navy leading-[1.1] tracking-tight break-words">
-            Dipl. Finanz&shy;berater/in IAF
+          <h1 class="text-3xl sm:text-4xl lg:text-4xl xl:text-5xl font-extrabold mb-8 text-navy leading-[1.15] tracking-tight font-sans break-words">
+            Berate deine Kunden nicht nur bei Versicherungen, sondern ganzheitlich in allen zentralen Finanzfragen.
           </h1>
-          <p class="text-xl md:text-2xl text-primary font-medium mb-8 leading-relaxed">
-            Ganzheitliche Finanzberatung für Privatpersonen – strukturiert, fachlich fundiert und regulatorisch sicher.
-          </p>
-          <div class="space-y-6 text-lg text-slate-600 mb-10 leading-relaxed">
+          <div class="text-lg md:text-xl text-slate-600 mb-10 leading-relaxed font-sans">
             <p>
-              Wer Kunden in Vermögens-, Vorsorge- oder Immobilienfragen begleitet, bewegt sich in einem komplexen Beratungsumfeld.
-              Anlageentscheidungen stehen selten isoliert.
-              Sie beeinflussen Steuerlast, Vorsorgeplanung, Liquidität, Risikoexposition und langfristige Vermögensentwicklung.
-            </p>
-            <p class="hidden md:block">
-              Der Lehrgang Finanzberater/in IAF erweitert das Fundament des Versicherungsvermittlers VBV um eine ganzheitliche Beratungskompetenz – mit klarer methodischer Struktur und vertiefter fachlicher Substanz.
+              Der berufsbegleitende Lehrgang für Finanz- und Versicherungsprofis, die ihre Kompetenz in Vorsorge, Vermögen, Steuern, Versicherungen und Immobilien erweitern und sich gezielt auf die Prüfung zum Dipl. Finanzberater/in IAF vorbereiten möchten.
             </p>
           </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="/kontakt/" class="btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/20">Teilnahme anfragen</a>
-            <a href="/kontakt/" class="btn-secondary text-lg px-8 py-4">Weiterbildungsstrategie besprechen</a>
+          <div class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#iaf-check" data-iaf-check-trigger class="btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/20 text-center">IAF-Eignungscheck starten</a>
+              <a href="/kontakt/" class="btn-secondary text-lg px-8 py-4 text-center">Weiterbildungsstrategie besprechen</a>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">In ca. 2 Minuten zu deiner persönlichen Einschätzung</p>
+          </div>
+
+          <!-- Trust-Elemente -->
+          <div class="pt-8 mt-10 border-t border-slate-200/60">
+            <div class="grid grid-cols-3 gap-4 sm:gap-6 text-left">
+              <div class="space-y-1">
+                <div class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy tracking-tight font-sans">
+                  750<span class="text-primary">+</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium font-sans leading-tight">
+                  Absolventen
+                </p>
+              </div>
+              <div class="space-y-1">
+                <div class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy tracking-tight font-sans">
+                  81<span class="text-primary">&nbsp;%</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium font-sans leading-tight">
+                  Prüfungserfolgsquote
+                </p>
+              </div>
+              <div class="space-y-1">
+                <div class="text-2xl sm:text-3xl lg:text-4xl font-black text-navy tracking-tight font-sans">
+                  120<span class="text-primary">+</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium font-sans leading-tight">
+                  Zertifikate seit 2020
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -59,10 +86,11 @@ import Layout from '../../../layouts/Layout.astro';
               </div>
             </div>
             <div class="pt-4">
-              <a href="/kontakt/" class="flex items-center justify-center w-full bg-surface text-navy p-4 rounded-xl font-bold hover:bg-slate-100 transition-colors group">
-                <span>Jetzt Platz prüfen</span>
+              <a href="#iaf-check" data-iaf-check-trigger class="flex items-center justify-center w-full bg-accent hover:bg-amber-600 text-white p-4 rounded-xl font-bold shadow-md shadow-accent/20 transition-all group">
+                <span>IAF-Eignungscheck starten</span>
                 <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
               </a>
+              <p class="text-center text-xs text-slate-400 mt-2 font-medium">In ca. 2 Min. zur persönlichen Einschätzung</p>
             </div>
           </div>
         </div>
@@ -70,549 +98,99 @@ import Layout from '../../../layouts/Layout.astro';
     </div>
   </section>
 
-  <!-- 2. VON DER EINZELBERATUNG ZUR GANZHEITLICHEN ANALYSE -->
+  <!-- 2. VOM PRODUKTWISSEN ZUR GANZHEITLICHEN BERATUNGSKOMPETENZ -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Der Paradigmenwechsel</span>
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Der nächste Schritt in deiner Beratung</span>
         <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
-          Von der Einzelbetrachtung zur Gesamtanalyse
+          Vom Produktwissen zur ganzheitlichen Beratungskompetenz.
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Kunden erwarten heute keine isolierten Versicherungsprodukte mehr. Sie fordern eine durchdachte Gesamtstrategie für ihre finanziellen Lebensentscheidungen.
+          Einzelne Produkte zu kennen, reicht in komplexen Kundensituationen nicht aus. Als Finanzberater/in IAF lernst du, Vorsorge, Vermögen, Steuern, Versicherungen und Immobilien als zusammenhängendes System zu verstehen – und daraus fundierte Empfehlungen für deine Kunden abzuleiten.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto font-sans mb-16">
-        {/* Left Side: Traditional Approach */}
-        <div class="bg-slate-50 border border-slate-200/60 rounded-[2rem] p-8 space-y-6 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-red-500/5 rounded-full blur-xl"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto font-sans mb-12">
+        <!-- Left Side: Produktwissen allein -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-[2rem] p-8 md:p-10 space-y-6 relative overflow-hidden">
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-red-50 text-red-600 text-sm font-bold">✕</span>
-            <h3 class="text-lg font-bold text-navy">Isolierte Beratung (Status Quo)</h3>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-200 text-slate-700 text-sm font-bold">✕</span>
+            <h3 class="text-xl font-bold text-navy">Produktwissen allein</h3>
           </div>
-          <ul class="space-y-4 text-slate-500 text-sm leading-relaxed">
+          <p class="text-slate-500 text-sm">Typische Grenzen der punktuellen Produktvermittlung:</p>
+          <ul class="space-y-4 text-slate-600 text-sm leading-relaxed">
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0 mt-2"></span>
-              <span>Punktuelle Vermittlung von Sach- und Vorsorgeprodukten ohne steuerliche Analyse.</span>
+              <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+              <span>Einzelne Produkte und isolierte Lösungen kennen</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0 mt-2"></span>
-              <span>Unzureichende Verknüpfung von Immobilien-Tragbarkeiten mit der langfristigen Liquidität.</span>
+              <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+              <span>Fachthemen isoliert und ohne Wechselwirkungen betrachten</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0 mt-2"></span>
-              <span>Vermögensanlagen werden unabhängig von der Vorsorgesituation strukturiert.</span>
+              <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+              <span>Lediglich auf konkrete, eng gefasste Kundenfragen reagieren</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0 mt-2"></span>
-              <span>Erhöhtes Haftungsrisiko durch lückenhafte, unkoordinierte Beratungsdokumentationen.</span>
+              <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+              <span>Kunden bei angrenzenden Finanz- und Steuerthemen weiterverweisen</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-slate-400 shrink-0 mt-2"></span>
+              <span>Fachwissen primär punktuell reproduzieren statt vernetzt anwenden</span>
             </li>
           </ul>
         </div>
 
-        {/* Right Side: Modern IAF Approach */}
-        <div class="bg-primary/5 border border-primary/20 rounded-[2rem] p-8 space-y-6 relative overflow-hidden">
-          <div class="absolute top-0 right-0 w-24 h-24 bg-primary/10 rounded-full blur-xl"></div>
+        <!-- Right Side: Ganzheitlich beraten -->
+        <div class="bg-primary/5 border border-primary/20 rounded-[2rem] p-8 md:p-10 space-y-6 relative overflow-hidden shadow-xl shadow-primary/5">
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 text-sm font-bold">✓</span>
-            <h3 class="text-lg font-bold text-navy">Ganzheitliche Beratung (IAF-Methode)</h3>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm font-bold">✓</span>
+            <h3 class="text-xl font-bold text-navy">Ganzheitlich beraten</h3>
           </div>
-          <ul class="space-y-4 text-slate-700 text-sm leading-relaxed">
+          <p class="text-primary font-semibold text-sm">Deine Kompetenz mit dem Kathiago IAF-Abschluss:</p>
+          <ul class="space-y-4 text-slate-700 text-sm leading-relaxed font-medium">
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
-              <span><strong>Vernetzte Analyse:</strong> Vermögen, Steuern, Vorsorge, Versicherungen und Immobilien greifen lückenlos ineinander.</span>
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0 mt-2"></span>
+              <span>Finanzielle Gesamtsituationen präzise und strukturiert analysieren</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
-              <span><strong>Lebensphasen-Orientierung:</strong> Strukturierte Begleitung von Privatkunden in der Erwerbsphase.</span>
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0 mt-2"></span>
+              <span>Vorsorge, Vermögen, Steuern, Versicherungen und Immobilien verknüpfen</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
-              <span><strong>Steueroptimierte Konzepte:</strong> Jede Anlageentscheidung wird auf steuerliche Effizienz hin geprüft.</span>
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0 mt-2"></span>
+              <span>Wechselwirkungen, Zielkonflikte und Risiken frühzeitig erkennen</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2"></span>
-              <span><strong>Haftungsschutz & Vertrauen:</strong> Klare, nachvollziehbare Beratungsmethodik nach Schweizer Standards.</span>
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0 mt-2"></span>
+              <span>Komplexe Zusammenhänge verständlich und nachvollziehbar erklären</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-2 h-2 rounded-full bg-primary shrink-0 mt-2"></span>
+              <span>Fundierte, rechtlich und steuerlich haltbare Empfehlungen begründen</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div class="max-w-4xl mx-auto">
-        <blockquote class="border-l-4 border-primary pl-6 py-3 italic text-xl md:text-2xl text-navy font-sans font-semibold">
-          „Ganzheitliche Beratung beginnt dort, wo isolierte Produkte aufhören. Der Finanzberater IAF schliesst die Lücke zwischen Versicherungsschutz und strategischer Finanzplanung.“
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. VORAUSSETZUNG & ZIELGRUPPE -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        {/* Left: Zielgruppe */}
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest font-sans">
-            Eignung & Karriere
-          </div>
-          <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
-            Für wen ist der Finanzberater IAF geeignet?
-          </h2>
-          <p class="text-slate-600 text-lg md:text-xl font-medium leading-relaxed font-sans">
-            Dieser Lehrgang wurde konzipiert, um das Fundament im Versicherungswesen gezielt um anspruchsvolle Finanzdisziplinen zu erweitern.
-          </p>
-          
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 font-sans">
-            <div class="p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
-              <span class="text-2xl">👥</span>
-              <h4 class="font-bold text-navy text-sm mt-3">VBV-Absolventen</h4>
-              <p class="text-xs text-slate-500 mt-1">Die logische, anerkannte Weiterbildung nach dem VBV-Zertifikat.</p>
-            </div>
-            <div class="p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
-              <span class="text-2xl">💼</span>
-              <h4 class="font-bold text-navy text-sm mt-3">Bank- & Versicherungsberater</h4>
-              <p class="text-xs text-slate-500 mt-1">Erweiterung der Produktberatung hin zur beratenden Allround-Kompetenz.</p>
-            </div>
-            <div class="p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
-              <span class="text-2xl">🎯</span>
-              <h4 class="font-bold text-navy text-sm mt-3">Fokus Privatkunden</h4>
-              <p class="text-xs text-slate-500 mt-1">Für Berater, die Privatkunden in komplexen Lebenslagen betreuen.</p>
-            </div>
-            <div class="p-5 bg-white border border-slate-100 rounded-2xl shadow-sm">
-              <span class="text-2xl">🚀</span>
-              <h4 class="font-bold text-navy text-sm mt-3">Selbstständige Berater</h4>
-              <p class="text-xs text-slate-500 mt-1">Vertiefung der eigenen Beratungsqualität und Erschliessung neuer Mandate.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Right: Voraussetzungen Box */}
-        <div class="lg:col-span-5">
-          <div class="bg-white border border-slate-200/80 rounded-[2.5rem] p-8 md:p-10 shadow-xl relative overflow-hidden space-y-6 font-sans">
-            <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
-            
-            <h3 class="text-xl font-extrabold text-navy">Zulassung & Fundament</h3>
-            
-            <div class="p-4 bg-emerald-50 border border-emerald-100 rounded-2xl space-y-2">
-              <div class="flex items-center gap-2">
-                <span class="text-emerald-600 font-bold">✓</span>
-                <span class="font-bold text-navy text-sm">Zwingende Voraussetzung:</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed font-semibold">
-                Berufsqualifikation VBV (Versicherungsvermittler VBV)
-              </p>
-            </div>
-
-            <p class="text-slate-500 text-xs leading-relaxed">
-              Die VBV-Berufsqualifikation stellt das notwendige versicherungsfachliche Fundament sicher. Unser Lehrgang dockt hier an und übersetzt dieses Basiswissen in ein allumfassendes Finanzmodell.
-            </p>
-
-            <div class="pt-4 border-t border-slate-100">
-              <a href="/programme/versicherungsvermittler-vbv/" class="btn-primary w-full justify-center text-center py-4 font-bold text-sm">
-                VBV-Grundlage ansehen
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. DAS 5-SÄULEN-KOMPETENZMODELL -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Das 5-Säulen-Modell</span>
-        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Was Sie nach dem Abschluss beherrschen
-        </h2>
-        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Absolventinnen und Absolventen erwerben die Fähigkeit zur selbständigen, strukturierten Finanzberatung für Privatpersonen in persönlichen und finanziellen Verhältnissen geringer bis mittlerer Komplexität (Schwerpunkt: aktive Erwerbsphase).
+      <!-- Concluding Statement Box -->
+      <div class="max-w-4xl mx-auto bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8 text-center">
+        <p class="text-base sm:text-lg text-navy font-semibold leading-relaxed">
+          Genau diese Fähigkeit steht bei Kathiago im Zentrum: Wissen soll nicht nur für eine Prüfung abrufbar sein, sondern im echten Kundengespräch funktionieren.
         </p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto font-sans">
-        {/* Säule 1 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-[2rem] flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div class="space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">01</div>
-            <h3 class="text-xl font-bold text-navy">Vermögen</h3>
-            <ul class="space-y-2 text-slate-500 text-xs leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Direkte Finanzinstrumente (Zinsanlagen, Aktien)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Kollektive Kapitalanlagen & Fondslösungen</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Strukturierte Produkte & Risikoprofile</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Portfolioanalyse & Szenarien-Kalkulation</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/40 text-[10px] text-primary font-bold uppercase tracking-wider">
-            Fokus: Analytisches Denken statt Produktverkauf
-          </div>
-        </div>
-
-        {/* Säule 2 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-[2rem] flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div class="space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">02</div>
-            <h3 class="text-xl font-bold text-navy">Steuern</h3>
-            <ul class="space-y-2 text-slate-500 text-xs leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Steuerarten im Kontext von Kapitalanlagen</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Steuerliche Aspekte bei selbstbewohntem Wohneigentum</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Vorsorgebezogene Steuerfragen (Einkommens- & Vermögenssteuer)</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/40 text-[10px] text-primary font-bold uppercase tracking-wider">
-            Fokus: Steueroptimierung als integraler Teil der Planung
-          </div>
-        </div>
-
-        {/* Säule 3 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-[2rem] flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div class="space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">03</div>
-            <h3 class="text-xl font-bold text-navy">Vorsorge</h3>
-            <ul class="space-y-2 text-slate-500 text-xs leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Umfassendes Schweizer Vorsorgesystem (1., 2., 3. Säule)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Detaillierte Analyse komplexer Vorsorgesituationen</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Präzise Berechnung von Renten- und Kapitalszenarien</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Einbindung der Vorsorge in die Gesamtplanung</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/40 text-[10px] text-primary font-bold uppercase tracking-wider">
-            Fokus: Strategische Weichenstellung statt Fragmentierung
-          </div>
-        </div>
-
-        {/* Säule 4 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-[2rem] flex flex-col justify-between hover:shadow-md transition-shadow">
-          <div class="space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">04</div>
-            <h3 class="text-xl font-bold text-navy">Versicherungen</h3>
-            <ul class="space-y-2 text-slate-500 text-xs leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Vertiefte Versicherungswirtschaft & Rechtslehre</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Umfassende Kenntnisse in Sach- und Vermögensversicherungen</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Schnittstellen zur staatlichen & privaten Sozialversicherung</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/40 text-[10px] text-primary font-bold uppercase tracking-wider">
-            Fokus: Fachliche Vertiefung und Vernetzung des VBV-Wissens
-          </div>
-        </div>
-
-        {/* Säule 5 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-[2rem] flex flex-col justify-between hover:shadow-md transition-shadow md:col-span-2 lg:col-span-1 max-w-md mx-auto lg:max-w-none">
-          <div class="space-y-4">
-            <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg">05</div>
-            <h3 class="text-xl font-bold text-navy">Immobilien</h3>
-            <ul class="space-y-2 text-slate-500 text-xs leading-relaxed">
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Tragbarkeits- & Finanzierungsberechnungen</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Grundbuchrecht, Dienstbarkeiten & Sachenrecht</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Bewertung von Risiken, Zinsmodellen & Nebenkosten</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-primary mt-0.5">•</span>
-                <span>Integration von Immobilien in die Vermögensplanung</span>
-              </li>
-            </ul>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-200/40 text-[10px] text-primary font-bold uppercase tracking-wider">
-            Fokus: Immobilien als strategische Vermögenskomponente
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 5. DER SYSTEMATISCHE LERNPFAD -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
+  <!-- 3. WAS SICH MIT DEM IAF-ABSCHLUSS FÜR DEINE BERATUNG VERÄNDERT -->
+  <section class="section-spacing bg-surface border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Ausbildungsstruktur</span>
-        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          16 Ausbildungstage mit klarer Systematik
-        </h2>
-        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Das Programm bündelt fundiertes Wissen in einem methodisch aufgebauten Lehrplan. Wählen Sie die Variante, die am besten in Ihren Arbeitsalltag passt.
-        </p>
-      </div>
-
-      {/* Varianten Cards */}
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16 font-sans">
-        <div class="bg-white border border-slate-200/60 p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-xs font-extrabold text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wider">Klassisch</span>
-            <h3 class="text-xl font-bold text-navy">Variante 1: Präsenz-Lehrgang</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              <strong>16 Tage physischer Präsenzunterricht.</strong> Der ideale Rahmen für den direkten Austausch mit Experten, Gruppenarbeiten und unmittelbares Feedback im Seminarraum.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-slate-100 mt-6 text-xs text-slate-400 font-medium">
-            → Fokus: Maximales Netzwerken & persönlicher Diskurs
-          </div>
-        </div>
-
-        <div class="bg-white border border-slate-200/60 p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-xs font-extrabold text-accent bg-accent/10 px-3 py-1 rounded-full uppercase tracking-wider">Flexibel / Hybrid</span>
-            <h3 class="text-xl font-bold text-navy">Variante 2: Hybrid-Lehrgang</h3>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              <strong>10 Tage physisch + 6 Tage online.</strong> Nutzen Sie die perfekte Balance aus ortsunabhängigen Online-Sessions und intensiven physischen Vertiefungs- und Trainingstagen.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-slate-100 mt-6 text-xs text-slate-400 font-medium">
-            → Fokus: Minimierte Reisezeiten bei vollem Praxisbezug
-          </div>
-        </div>
-      </div>
-
-      {/* Lernpfad Roadmap */}
-      <div class="max-w-5xl mx-auto font-sans">
-        <h3 class="text-xl font-bold text-navy text-center mb-12">Ihre fachliche Progression im Lehrgang</h3>
-        
-        <div class="relative border-l border-slate-200 ml-4 md:ml-6 space-y-8 max-w-3xl mx-auto">
-          {/* Step 1 */}
-          <div class="relative pl-8 md:pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center text-[10px] font-bold text-primary transform -translate-x-1/2">1</span>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-snug">Fundament & Repetition</h4>
-              <p class="text-slate-500 text-xs mt-1 leading-relaxed">
-                Repetition der Personen- und Sozialversicherung. Wir konsolidieren Ihr bestehendes VBV-Wissen, um eine solide, lückenlose Ausgangslage für die neuen Fachgebiete zu schaffen.
-              </p>
-            </div>
-          </div>
-
-          {/* Step 2 */}
-          <div class="relative pl-8 md:pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center text-[10px] font-bold text-primary transform -translate-x-1/2">2</span>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-snug">Die Vermögensblöcke</h4>
-              <p class="text-slate-500 text-xs mt-1 leading-relaxed">
-                Vermittlung fundierter Anlagekenntnisse: Obligationen, Zinspapiere, kollektive Kapitalanlagen (Fonds) und strukturierte Produkte. Sie lernen, Kundenvermögen systematisch zu analysieren.
-              </p>
-            </div>
-          </div>
-
-          {/* Step 3 */}
-          <div class="relative pl-8 md:pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center text-[10px] font-bold text-primary transform -translate-x-1/2">3</span>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-snug">Steuer- & Immobilienblöcke</h4>
-              <p class="text-slate-500 text-xs mt-1 leading-relaxed">
-                Vertiefung in die schweizerische Steuergesetzgebung für Privatkunden sowie Erschliessung des Immobilienbereichs (Finanzierung, Tragbarkeit, rechtliche Grundlagen, Hypothekarstrukturen).
-              </p>
-            </div>
-          </div>
-
-          {/* Step 4 */}
-          <div class="relative pl-8 md:pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-primary/20 border-2 border-primary flex items-center justify-center text-[10px] font-bold text-primary transform -translate-x-1/2">4</span>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-snug">Repetitionsphasen & Vernetzung</h4>
-              <p class="text-slate-500 text-xs mt-1 leading-relaxed">
-                Die erlernten Fachgebiete werden im Rahmen von praxisnahen Fallstudien miteinander verknüpft. Repetition ist bei uns kein Zusatzprodukt, sondern systematisches Lernprinzip.
-              </p>
-            </div>
-          </div>
-
-          {/* Step 5 */}
-          <div class="relative pl-8 md:pl-10">
-            <span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-emerald-100 border-2 border-emerald-600 flex items-center justify-center text-[10px] font-bold text-emerald-800 transform -translate-x-1/2">✓</span>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-snug">Intensive Prüfungsvorbereitung</h4>
-              <p class="text-slate-500 text-xs mt-1 leading-relaxed">
-                Gezieltes Training mit simulierten Prüfungsfällen sorgt für maximale methodische und psychologische Sicherheit vor den echten Abschlussprüfungen.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. LEISTUNGSNACHWEIS -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
-        {/* Left Spalte: Context */}
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest font-sans">
-            Qualifikation
-          </div>
-          <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
-            Abschlussprüfung & Leistungsnachweis
-          </h2>
-          <p class="text-slate-600 text-lg font-sans leading-relaxed">
-            Die Prüfung der IAF ist anspruchsvoll, aber durch unsere konsequente didaktische Strukturierung absolut machbar. Es wird echtes anwendungsorientiertes Vernetzungswissen geprüft – kein reines Auswendiglernen.
-          </p>
-          <div class="p-4 bg-slate-50 border border-slate-200/50 rounded-2xl flex items-start gap-3 font-sans">
-            <span class="text-xl">⚠️</span>
-            <p class="text-xs text-slate-500 leading-normal">
-              <strong>Sonderregelung:</strong> Je nach Ihrer individuellen VBV-Vorqualifikation umfasst die Abschlussprüfung unterschiedliche Module. Nehmen Sie Kontakt mit uns auf, um Ihre Prüfungsstruktur exakt zu klären.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Spalte: Visual Split-Cards */}
-        <div class="lg:col-span-6 space-y-4 font-sans">
-          <div class="p-6 bg-slate-50 border border-slate-200/60 rounded-2xl flex gap-4 items-start">
-            <div class="w-10 h-10 rounded-xl bg-navy text-white font-bold flex items-center justify-center shrink-0">1</div>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-tight">Elektronischer Prüfungsteil</h4>
-              <p class="text-slate-500 text-xs mt-2 leading-relaxed">
-                Schriftliche Abfrage des Fachwissens im digitalen Format. Die Bearbeitungszeit beträgt <strong>90 Minuten pro Modul</strong>. Fokus liegt auf Fallbeispielen, Verständnisfragen und konkreten Berechnungen.
-              </p>
-            </div>
-          </div>
-
-          <div class="p-6 bg-slate-50 border border-slate-200/60 rounded-2xl flex gap-4 items-start">
-            <div class="w-10 h-10 rounded-xl bg-navy text-white font-bold flex items-center justify-center shrink-0">2</div>
-            <div>
-              <h4 class="font-extrabold text-navy text-base leading-tight">Mündlicher Prüfungsteil</h4>
-              <p class="text-slate-500 text-xs mt-2 leading-relaxed">
-                Simuliertes, praxisnahes Beratungsgespräch. Hier weisen Sie Ihre methodische Kompetenz, kundenorientierte Tonalität und Ihre Fähigkeit zur ganzheitlichen Synthese nach.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. INVESTITION & KOSTENSTRUKTUR -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        {/* Left Side text */}
-        <div class="lg:col-span-6 space-y-6 max-w-xl">
-          <div class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest font-sans">
-            Investition
-          </div>
-          <h2 class="text-3xl md:text-5xl font-extrabold text-navy leading-tight tracking-tight font-sans">
-            Kostenstruktur & Ausbildungswert
-          </h2>
-          <p class="text-slate-600 text-lg font-sans leading-relaxed">
-            Die Investition in den Dipl. Finanzberater IAF zahlt sich schnell aus. Sie wechseln aus der reinen Risikoabsicherung in die deutlich margenstärkere, anlage- und vorsorgefokussierte Ganzheitsberatung.
-          </p>
-          
-          <div class="p-5 bg-white border border-slate-200/50 rounded-2xl flex items-start gap-4 font-sans shadow-xs">
-            <span class="text-2xl shrink-0 mt-1">💡</span>
-            <div>
-              <h4 class="font-bold text-navy text-sm">Finanzierung & Subventionen</h4>
-              <p class="text-xs text-slate-500 mt-1">
-                Dieser Meilenstein bildet gleichzeitig ein exzellentes Sprungbrett für den eidg. diplomierten Finanzplaner, welcher unter Umständen durch Bundessubventionen teilfinanziert werden kann.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Cost card */}
-        <div class="lg:col-span-6 flex justify-center">
-          <div class="w-full max-w-md bg-white border border-slate-200/80 rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden">
-            <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
-            
-            <h3 class="text-2xl font-extrabold text-navy font-sans mb-8">Investitions-Übersicht</h3>
-            
-            <div class="space-y-4 font-sans mb-8">
-              <div class="flex justify-between items-center py-3 border-b border-slate-100">
-                <span class="text-slate-500 font-medium text-sm">Lehrgangsgebühr</span>
-                <span class="font-black text-navy text-lg">CHF 5’900.-</span>
-              </div>
-              <div class="flex justify-between items-start py-3">
-                <span class="text-slate-500 font-medium text-sm">Prüfungskosten</span>
-                <div class="text-right">
-                  <span class="font-bold text-navy text-sm block">Direkt über IAF</span>
-                  <span class="text-[10px] text-slate-400 block mt-0.5">Bearbeitung durch Teilnehmende</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="space-y-3 mb-8 text-xs text-slate-500 font-sans leading-relaxed">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                <span>Inklusive sämtlicher digitaler & gedruckter Lehrmittel</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                <span>Inklusive Zugang zur interaktiven Lernplattform</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
-                <span>Komplette Prüfungsvorbereitung im Preis enthalten</span>
-              </div>
-            </div>
-
-            <a href="/kontakt/" class="btn-primary w-full text-center justify-center font-bold py-4 rounded-xl shadow-lg shadow-primary/10 font-sans">
-              Ausbildungsplatz anfragen
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. STRATEGISCHE RELEVANZ -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Marktvorteil</span>
-        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Warum dieser Abschluss strategisch relevant ist
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Dein Mehrwert im Beratungsalltag</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Was sich mit dem IAF-Abschluss für deine Beratung verändert.
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
           In einem anspruchsvolleren Marktumfeld trennt der IAF-Abschluss den reinen Produktvermittler vom anerkannten, ganzheitlich beratenden Finanzexperten.
@@ -620,142 +198,1111 @@ import Layout from '../../../layouts/Layout.astro';
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-sans">
-        
-        {/* Advantage 1 */}
-        <div class="p-6 bg-slate-50 border border-slate-200/50 rounded-2xl flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-2xl">🛡️</span>
-            <h4 class="font-extrabold text-navy text-base leading-tight">Umfassende Risikoabsicherung</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              Sie minimieren Beratungs- und Haftungsfehler im Schweizer Recht, indem Sie alle fünf Säulen harmonisiert betrachten.
-            </p>
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-6">
+            01
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/40 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-            Rechtssicherheit
-          </div>
+          <h3 class="text-lg font-bold text-navy mb-3">Fachlich breiter</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Du kannst finanzielle Fragestellungen über mehrere Themenbereiche hinweg präzise einordnen und fundiert beantworten.
+          </p>
         </div>
 
-        {/* Advantage 2 */}
-        <div class="p-6 bg-slate-50 border border-slate-200/50 rounded-2xl flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-2xl">📈</span>
-            <h4 class="font-extrabold text-navy text-base leading-tight">Höheres Mandatsvolumen</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              Durch die Erschliessung von Steuern, Immobilien und Vermögensaufbau betreuen Sie anspruchsvollere Privatkunden.
-            </p>
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-6">
+            02
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/40 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-            Umsatzpotenzial
-          </div>
+          <h3 class="text-lg font-bold text-navy mb-3">Souveräner im Kundengespräch</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Du kannst Zusammenhänge verständlicher erklären und Empfehlungen fachlich und strategisch begründen.
+          </p>
         </div>
 
-        {/* Advantage 3 */}
-        <div class="p-6 bg-slate-50 border border-slate-200/50 rounded-2xl flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-2xl">🎓</span>
-            <h4 class="font-extrabold text-navy text-base leading-tight">Höchste Marktglaubwürdigkeit</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              Das IAF-Zertifikat geniesst unter Schweizer Banken, Versicherungen und Aufsichtsbehörden erstklassigen Ruf.
-            </p>
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-6">
+            03
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/40 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-            Reputation
-          </div>
+          <h3 class="text-lg font-bold text-navy mb-3">Komplexere Kundensituationen</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Deine Beratung endet nicht automatisch bei einem einzelnen Produkt oder isolierten Fachgebiet, sondern deckt den gesamten Lebenszyklus ab.
+          </p>
         </div>
 
-        {/* Advantage 4 */}
-        <div class="p-6 bg-slate-50 border border-slate-200/50 rounded-2xl flex flex-col justify-between">
-          <div class="space-y-4">
-            <span class="text-2xl">🛣️</span>
-            <h4 class="font-extrabold text-navy text-base leading-tight">Sprungbrett für Höheres</h4>
-            <p class="text-xs text-slate-500 leading-relaxed">
-              Der Abschluss ist der perfekte strategische Zwischenschritt auf dem Weg zum eidg. diplomierten Finanzplaner.
-            </p>
+        <div class="bg-white p-8 rounded-2xl border border-slate-200/70 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold text-lg mb-6">
+            04
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-200/40 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-            Karrierepfad
-          </div>
+          <h3 class="text-lg font-bold text-navy mb-3">Anerkannter Weiterbildungsschritt</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Der Abschluss erweitert deine fachliche Qualifikation und bildet eine solide Grundlage für weitere Schritte wie den eidg. Finanzplaner.
+          </p>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- 9. WIE GEHT ES NACH DEM FINANZBERATER IAF WEITER? -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
+  <!-- 4 & 5. WARUM KATHIAGO? + PROOF-ZAHLEN -->
+  <section class="section-spacing bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Karriere-Roadmap</span>
-        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Ihre Weiterbildungs-Roadmap
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Warum Kathiago?</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Nicht nur prüfungsbereit. Beratungsbereit.
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Das Lernen hört nach dem IAF-Diplom nicht auf. Positionieren Sie sich langfristig an der Spitze des Marktes mit den logischen Folgeschritten.
+          Der IAF-Abschluss ist das Ziel. Entscheidend ist aber, was du danach mit deinem Wissen anfangen kannst. Deshalb verbindet Kathiago Fachwissen, vernetztes Denken, praktische Anwendung und gezielte Prüfungsvorbereitung.
+        </p>
+      </div>
+
+      <!-- 4 Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto font-sans mb-16">
+        <div class="bg-surface border border-slate-200/80 rounded-2xl p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center text-xs font-bold">1</span>
+            <h3 class="text-xl font-bold text-navy">Lernen von Finanzpraktikern</h3>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-sm">
+            Du lernst von Fachpersonen mit langjähriger Erfahrung in der Schweizer Finanzpraxis und erhältst Einblicke in Fragestellungen, die auch im realen Kundengeschäft tagtäglich relevant sind.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-slate-200/80 rounded-2xl p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center text-xs font-bold">2</span>
+            <h3 class="text-xl font-bold text-navy">Vernetzt statt isoliert</h3>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-sm">
+            Vorsorge, Vermögen, Steuern, Versicherungen und Immobilien werden nicht als getrennte Wissensblöcke behandelt. Du lernst, ihre Zusammenhänge und Wechselwirkungen systematisch zu verstehen.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-slate-200/80 rounded-2xl p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center text-xs font-bold">3</span>
+            <h3 class="text-xl font-bold text-navy">Anwenden statt nur auswendig lernen</h3>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-sm">
+            Praxisnahe Fälle und Kundenkonstellationen helfen dir, dein Wissen direkt auf konkrete Beratungssituationen zu übertragen und Entscheidungen fachlich nachvollziehbar zu begründen.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-slate-200/80 rounded-2xl p-8 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center text-xs font-bold">4</span>
+            <h3 class="text-xl font-bold text-navy">Prüfungsvorbereitung als Teil des Systems</h3>
+          </div>
+          <p class="text-slate-600 leading-relaxed text-sm">
+            Die Vorbereitung auf die IAF-Prüfung ist bei uns kein letzter hektischer Crashkurs, sondern von Beginn an fester Bestandteil des gesamten didaktischen Kompetenzaufbaus.
+          </p>
+        </div>
+      </div>
+
+      <!-- Proof-Zahlen Banner -->
+      <div class="max-w-5xl mx-auto bg-navy text-white rounded-3xl p-8 sm:p-10 shadow-xl">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold text-accent uppercase tracking-widest block mb-2">Belastbare Resultate</span>
+          <h3 class="text-2xl font-bold">Erfolg, der sich in Zahlen messen lässt.</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+          <div class="pt-4 md:pt-0">
+            <div class="text-4xl sm:text-5xl font-black text-white tracking-tight font-sans mb-2">
+              750<span class="text-accent">+</span>
+            </div>
+            <p class="text-slate-300 text-sm font-medium">
+              Absolventen haben Kathiago-Programme erfolgreich abgeschlossen
+            </p>
+          </div>
+          <div class="pt-4 md:pt-0 md:px-4">
+            <div class="text-4xl sm:text-5xl font-black text-white tracking-tight font-sans mb-2">
+              81<span class="text-accent">&nbsp;%</span>
+            </div>
+            <p class="text-slate-300 text-sm font-medium">
+              Prüfungserfolgsquote über unsere Weiterbildungen
+            </p>
+          </div>
+          <div class="pt-4 md:pt-0 md:pl-4">
+            <div class="text-4xl sm:text-5xl font-black text-white tracking-tight font-sans mb-2">
+              120<span class="text-accent">+</span>
+            </div>
+            <p class="text-slate-300 text-sm font-medium">
+              Vergebene Zertifikate seit 2020
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FÜR WEN IST DER LEHRGANG GEEIGNET? -->
+  <section class="section-spacing bg-surface border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Zielgruppe & Ausgangslage</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Für wen ist der Lehrgang geeignet?
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Der Lehrgang richtet sich an Finanz- und Versicherungsprofis, die ihre heutige Beratung fachlich erweitern und Kunden künftig ganzheitlicher begleiten möchten.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto font-sans mb-12">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
+              ✓
+            </div>
+            <h3 class="text-base font-bold text-navy mb-2">Versicherungs- & Vorsorgeberater</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Du berätst heute vor allem Versicherungs- oder Vorsorgethemen und möchtest dein Kompetenzfeld gezielt um Vermögen, Steuern und Immobilien erweitern.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
+              ✓
+            </div>
+            <h3 class="text-base font-bold text-navy mb-2">Ganzheitliche Gesamtperspektive</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Du möchtest Kunden bei Vermögen, Steuern, Vorsorge, Versicherungen und Immobilien besser aus einer strategischen Gesamtperspektive beraten.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
+              ✓
+            </div>
+            <h3 class="text-base font-bold text-navy mb-2">Selbständige Problemlöser</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Du möchtest komplexere Kundensituationen selbständig analysieren und nicht für jedes angrenzende Thema an externe Spezialisten weiterverweisen.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
+              ✓
+            </div>
+            <h3 class="text-base font-bold text-navy mb-2">Sicherheit & Souveränität</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Du möchtest im anspruchsvollen Kundengespräch fachlich sicherer auftreten und deine Empfehlungen fundiert und überzeugend begründen können.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold mb-4">
+              ✓
+            </div>
+            <h3 class="text-base font-bold text-navy mb-2">Nachhaltige Praxisanwendung</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Du möchtest den IAF-Abschluss nicht nur als Titel auf dem Papier bestehen, sondern das erworbene Wissen danach aktiv und mit messbarem Mehrwert in deiner Beratung einsetzen.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voraussetzungen Box -->
+      <div class="max-w-4xl mx-auto bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center sm:text-left">
+          <span class="text-xs font-bold text-primary uppercase tracking-widest">Zulassung & Voraussetzungen</span>
+          <h4 class="text-lg font-bold text-navy">Fachliche Voraussetzungen prüfen</h4>
+          <p class="text-slate-600 text-sm leading-relaxed max-w-xl">
+            Für die Teilnahme am Kathiago-Lehrgang gelten definierte fachliche Voraussetzungen (z. B. Berufsqualifikation Versicherungsvermittler VBV oder vergleichbare Branchenerfahrung). Prüfe deine persönliche Ausgangslage unverbindlich mit uns.
+          </p>
+        </div>
+        <a href="#iaf-check" data-iaf-check-trigger class="btn-secondary whitespace-nowrap text-sm px-6 py-3 shrink-0">
+          Eignung jetzt prüfen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. WAS DU NACH DEM LEHRGANG BEHERRSCHST (5 SÄULEN) -->
+  <section class="section-spacing bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Die fünf Fachbereiche</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Was du nach dem Lehrgang beherrschst.
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Absolventinnen und Absolventen erwerben die Fähigkeit zur selbständigen, strukturierten Finanzberatung für Privatpersonen – mit vertieftem Fachwissen und klarer methodischer Vernetzung.
+        </p>
+      </div>
+
+      <div class="space-y-8 max-w-5xl mx-auto font-sans">
+        <!-- 1. Vermögen -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 hover:border-primary/30 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200/60">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 bg-primary/10 text-primary rounded-full">Fachbereich 01</span>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Vermögen</span>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Portfolio- & Anlagekompetenz</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-3">
+            Vermögenssituationen analysieren statt nur Produkte erklären.
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Du lernst, Anlageformen, Risikoprofile und bestehende Portfolios präzise einzuordnen und sie mit den finanziellen Zielen, der Vorsorge- und Steuersituation deiner Kunden zu verbinden.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Direkte Finanzinstrumente (Zinsanlagen, Aktien, Geldmarkt)</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Kollektive Kapitalanlagen & Fondslösungen</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Strukturierte Produkte & Risikoprofil-Klassifizierung</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Portfolioanalyse & Szenarien-Kalkulation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Steuern -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 hover:border-primary/30 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200/60">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 bg-primary/10 text-primary rounded-full">Fachbereich 02</span>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Steuern</span>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Steuerliche Optimierung</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-3">
+            Die steuerlichen Folgen finanzieller Entscheidungen erkennen.
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Du lernst, steuerliche Auswirkungen in die Beratung einzubeziehen und zu verstehen, wie Vorsorge, Vermögen, Immobilien und unterschiedliche Lebensphasen steuerlich zusammenhängen.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Steuerarten im Kontext von Kapitalanlagen (Einkommen vs. Vermögen)</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Steuerliche Aspekte bei selbstbewohntem Wohneigentum</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Vorsorgebezogene Steuerfragen (Säule 3a, Pensionskasseneinkauf)</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Kapitalbezugssteuer & steuerliche Staffelung im Ruhestand</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Vorsorge -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 hover:border-primary/30 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200/60">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 bg-primary/10 text-primary rounded-full">Fachbereich 03</span>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Vorsorge</span>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Ganzheitliche 3-Säulen-Architektur</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-3">
+            Vorsorgesituationen ganzheitlich beurteilen.
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Du analysierst staatliche, berufliche und private Vorsorge nicht isoliert, sondern im Kontext von Einkommen, Vermögen, Familie, Pensionierung und langfristigen finanziellen Zielen.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Schweizer 3-Säulen-System im integralen Zusammenspiel</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Detaillierte Analyse komplexer Vorsorgelücken (Invalidität, Tod, Alter)</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Berechnung von Renten- und Kapitalszenarien</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Einbindung von Vorsorgevermögen in die finanzielle Gesamtplanung</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Versicherungen -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 hover:border-primary/30 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200/60">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 bg-primary/10 text-primary rounded-full">Fachbereich 04</span>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Versicherungen</span>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Risikoanalyse & Rechtslehre</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-3">
+            Risiken im Gesamtkontext des Kunden beurteilen.
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Du lernst, Versicherungsbedarf nicht nur produktbezogen zu betrachten, sondern mit der finanziellen Gesamtsituation, Vorsorge, Vermögen und individuellen Lebensrisiken zu verknüpfen.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Vertiefte Versicherungswirtschaft & Schweizer Versicherungsvertragsgesetz (VVG)</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Sach-, Vermögens- und Haftpflichtversicherungen</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Schnittstellen zur staatlichen und betrieblichen Sozialversicherung</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Bedarfsgerechte Risikodeckung ohne Über- oder Unterversicherung</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Immobilien -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 hover:border-primary/30 transition-all">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-200/60">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-3 py-1 bg-primary/10 text-primary rounded-full">Fachbereich 05</span>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Immobilien</span>
+            </div>
+            <span class="text-xs text-slate-500 font-medium">Finanzierung & Wohneigentum</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy mb-3">
+            Finanzierung und Tragbarkeit im Gesamtkontext verstehen.
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+            Du lernst, Immobilienfinanzierung, Tragbarkeit und langfristige Auswirkungen auf Vermögen, Vorsorge und Steuern systematisch zu beurteilen und kundenorientiert zu strukturieren.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Tragbarkeits- & Belehnungsberechnungen nach Bankenstandards</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Grundbuchrecht, Dienstbarkeiten & Schweizer Sachenrecht</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Bewertung von Zinsrisiken, Hypothekarmodellen (SARON vs. Festhypothek)</span>
+            </div>
+            <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+              <span class="text-primary font-bold">✓</span>
+              <span>Integration von Immobilien in die langfristige Vermögens- & Nachfolgeplanung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. DIE KATHIAGO-METHODE -->
+  <section class="section-spacing bg-surface border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Die Kathiago-Methode</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Nicht nur Stoff vermitteln. Kompetenz aufbauen.
+        </h2>
+        <p class="text-xl font-bold text-primary mt-3 font-sans">
+          Verstehen → Vernetzen → Anwenden → Bestehen
+        </p>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Der Lehrgang ist so aufgebaut, dass du Wissen nicht nur aufnimmst, sondern schrittweise in anwendbare Beratungskompetenz überführst.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-sans mb-12">
+        <!-- Step 1 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between relative">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+              01
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-1">Schritt 1</span>
+            <h3 class="text-xl font-bold text-navy mb-3">Verstehen</h3>
+            <p class="text-sm font-semibold text-slate-700 mb-3">
+              Ein belastbares fachliches Fundament aufbauen.
+            </p>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Du erarbeitest die relevanten Grundlagen in Vorsorge, Vermögen, Steuern, Versicherungen und Immobilien strukturiert und nachvollziehbar – mit klaren Begriffen und systematischer Einordnung.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between relative">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+              02
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-1">Schritt 2</span>
+            <h3 class="text-xl font-bold text-navy mb-3">Vernetzen</h3>
+            <p class="text-sm font-semibold text-slate-700 mb-3">
+              Zusammenhänge zwischen den Fachgebieten erkennen.
+            </p>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Du lernst, einzelne Finanzthemen nicht als Wissensinseln zu betrachten, sondern Wechselwirkungen, Zielkonflikte und gegenseitige Abhängigkeiten systematisch zu durchdringen.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between relative">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+              03
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-1">Schritt 3</span>
+            <h3 class="text-xl font-bold text-navy mb-3">Anwenden</h3>
+            <p class="text-sm font-semibold text-slate-700 mb-3">
+              Wissen auf reale Beratungssituationen übertragen.
+            </p>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Anhand von praxisnahen Fällen trainierst du, komplexe Kundensituationen zu analysieren, Empfehlungen zu entwickeln und Entscheidungen kundenorientiert und fachlich präzise zu begründen.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm flex flex-col justify-between relative">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-lg mb-6 shadow-md">
+              04
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block mb-1">Schritt 4</span>
+            <h3 class="text-xl font-bold text-navy mb-3">Bestehen</h3>
+            <p class="text-sm font-semibold text-slate-700 mb-3">
+              Gezielt auf die IAF-Prüfung vorbereitet sein.
+            </p>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Repetition, Fallsimulationen und Prüfungstraining stellen sicher, dass du dein vernetztes Wissen auch unter Prüfungsbedingungen strukturiert, ruhig und souverän abrufen kannst.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concluding Note -->
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-base text-slate-600 font-medium">
+          Das Ziel ist nicht nur, dass du Prüfungsfragen beantworten kannst. Du sollst nach dem Lehrgang anspruchsvollere Kundensituationen nachweisbar besser beraten können.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PRÄSENZ ODER HYBRID (FORMAT) -->
+  <section class="section-spacing bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Flexibilität im Alltag</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Wähle das Format, das zu deinem Alltag passt.
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Egal für welche Variante du dich entscheidest: Lehrplan, Dozenten und didaktische Qualität sind in beiden Modellen absolut identisch.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto font-sans">
-        
-        {/* Next Step 1 */}
-        <div class="bg-white border border-slate-200/80 rounded-[2rem] p-8 shadow-sm flex flex-col justify-between">
+        <!-- Präsenz -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 flex flex-col justify-between hover:border-navy transition-all shadow-sm">
           <div class="space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary text-xl">🏆</span>
-              <h3 class="text-xl font-extrabold text-navy">Eidg. Finanzplaner/in</h3>
+            <div class="inline-block px-3 py-1 bg-navy/10 text-navy font-bold text-xs uppercase tracking-widest rounded-full">
+              Klassisches Seminar
             </div>
-            <p class="text-slate-500 text-xs leading-relaxed">
-              Für komplexe, vollumfassende Finanzplanungen von Privathaushalten und Unternehmern. Der logische, eidg. anerkannte nächste Karriereschritt nach dem IAF-Diplom für höchste Expertise.
+            <h3 class="text-2xl font-bold text-navy">Präsenzlehrgang</h3>
+            <p class="text-3xl font-black text-navy">16 Tage vor Ort</p>
+            <p class="text-slate-600 text-sm leading-relaxed pt-2">
+              Direkter persönlicher Austausch, intensive Interaktion mit Dozenten und Kolleginnen sowie gemeinsames Bearbeiten von Fallstudien im Seminarraum. Ideal für maximalen Fokus und persönliches Networking.
             </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 pt-4 border-t border-slate-200">
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Zentraler Seminarstandort mit modernster Infrastruktur</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Unmittelbares Feedback in Gruppenarbeiten und Fallübungen</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Persönlicher Austausch mit Dozierenden in den Pausen</span>
+              </li>
+            </ul>
           </div>
-          <div class="pt-6 border-t border-slate-100 mt-6 flex justify-between items-center">
-            <a href="/programme/eidg-finanzplaner/" class="text-primary font-bold text-xs flex items-center gap-1 hover:translate-x-1 transition-transform">
-              Lehrgang entdecken
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          <div class="pt-8">
+            <a href="#iaf-check" data-iaf-check-trigger class="btn-secondary w-full text-center text-sm py-3 block">
+              Präsenzplatz & Eignung prüfen
             </a>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Eidg. Fachausweis</span>
           </div>
         </div>
 
-        {/* Next Step 2 */}
-        <div class="bg-white border border-slate-200/80 rounded-[2rem] p-8 shadow-sm flex flex-col justify-between">
-          <div class="space-y-4">
-            <div class="flex items-center gap-3">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 text-accent text-xl">💎</span>
-              <h3 class="text-xl font-extrabold text-navy">Vermögensberater KT</h3>
-            </div>
-            <p class="text-slate-500 text-xs leading-relaxed">
-              Spezialisiertes Anlage- und Wertpapierfokus-Modul im Kontext der Schweizer FIDLEG-Gesetzgebung. Perfekt geeignet, um die anlagetechnische Tiefe Ihrer Beratung zu schärfen.
-            </p>
+        <!-- Hybrid -->
+        <div class="bg-surface border-2 border-primary/40 rounded-3xl p-8 md:p-10 flex flex-col justify-between hover:border-primary transition-all shadow-md relative">
+          <div class="absolute -top-3 right-8 bg-primary text-white text-[11px] font-bold uppercase tracking-widest py-1 px-3 rounded-full">
+            Beliebtes Format
           </div>
-          <div class="pt-6 border-t border-slate-100 mt-6 flex justify-between items-center">
-            <a href="/programme/zert-vermoegensberater-kt/" class="text-primary font-bold text-xs flex items-center gap-1 hover:translate-x-1 transition-transform">
-              Zertifikat ansehen
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          <div class="space-y-4">
+            <div class="inline-block px-3 py-1 bg-primary/10 text-primary font-bold text-xs uppercase tracking-widest rounded-full">
+              Maximale Flexibilität
+            </div>
+            <h3 class="text-2xl font-bold text-navy">Hybridlehrgang</h3>
+            <p class="text-3xl font-black text-primary">10 Tage physisch + 6 Tage online</p>
+            <p class="text-slate-600 text-sm leading-relaxed pt-2">
+              Mehr räumliche Flexibilität bei gleichzeitig strukturierter, verbindlicher Teilnahme. Reduziert Reisezeiten und lässt sich optimal mit einem anspruchsvollen Berufs- und Familienalltag vereinbaren.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 pt-4 border-t border-slate-200">
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>10 Tage Präsenz vor Ort für Kernmodule und mündliche Simulation</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>6 Tage interaktiver Live-Onlineunterricht für Fachtheorie und Repetition</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Voller Zugang zu digitalen Aufzeichnungen und Skripten</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-8">
+            <a href="#iaf-check" data-iaf-check-trigger class="btn-primary w-full text-center text-sm py-3 block">
+              Hybridplatz & Eignung prüfen
             </a>
-            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">FIDLEG-Fokus</span>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- 10. GANZHEITLICHE BERATUNG ERFORDERT STRUKTUR (FINAL CTA) -->
+  <!-- 10. VON WEM DU LERNST (FINANZPRAKTIKER) -->
+  <section class="section-spacing bg-surface border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Praxis-Expertise</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Von wem du lernst.
+        </h2>
+        <p class="text-xl font-semibold text-slate-700 mt-2 font-sans">
+          Praxisnähe beginnt bei den Menschen, die Wissen vermitteln.
+        </p>
+        <p class="text-slate-600 text-base sm:text-lg mt-4 font-sans leading-relaxed">
+          Unsere Dozentinnen und Dozenten sind aktive Fachpersonen in der Schweizer Finanzbranche. Sie bringen reale Beratungserfahrung aus dem Markt direkt in den Unterricht ein.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto font-sans">
+        <!-- Besir Kastrati -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-200/80 flex flex-col">
+          <div class="bg-navy p-6 flex justify-center">
+            <img 
+              src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Besir%20Kastrati.jpeg" 
+              alt="Besir Kastrati, VBV & IAF Dozent" 
+              class="w-36 h-36 rounded-full object-cover object-top border-4 border-white shadow-md"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="p-6 text-center flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-navy">Besir Kastrati</h3>
+              <p class="text-xs font-bold text-primary uppercase tracking-wider mt-1">VBV & IAF Dozent</p>
+              <p class="text-slate-600 text-xs mt-3 leading-relaxed">
+                Schwerpunkte: Vorsorge, Vermögensaufbau & methodische IAF-Prüfungsvorbereitung.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selina Rea -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-200/80 flex flex-col">
+          <div class="bg-navy p-6 flex justify-center">
+            <img 
+              src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Selina%20Rea.jpeg" 
+              alt="Selina Rea, IAF Dozentin" 
+              class="w-36 h-36 rounded-full object-cover object-top border-4 border-white shadow-md"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="p-6 text-center flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-navy">Selina Rea</h3>
+              <p class="text-xs font-bold text-primary uppercase tracking-wider mt-1">IAF Dozentin</p>
+              <p class="text-slate-600 text-xs mt-3 leading-relaxed">
+                Schwerpunkte: Ganzheitliche Finanzberatung, Steuerfragen & IAF-Fachmodule.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alexander Riesch -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-200/80 flex flex-col">
+          <div class="bg-navy p-6 flex justify-center">
+            <img 
+              src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Alexander%20Riesch.jpeg" 
+              alt="Alexander Riesch, Immobilien Dozent" 
+              class="w-36 h-36 rounded-full object-cover object-top border-4 border-white shadow-md"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="p-6 text-center flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-navy">Alexander Riesch</h3>
+              <p class="text-xs font-bold text-primary uppercase tracking-wider mt-1">Immobilien Dozent</p>
+              <p class="text-slate-600 text-xs mt-3 leading-relaxed">
+                Schwerpunkte: Immobilienfinanzierung, Tragbarkeit, Belehnung & Sachenrecht.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ardit Doko -->
+        <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all border border-slate-200/80 flex flex-col">
+          <div class="bg-navy p-6 flex justify-center">
+            <img 
+              src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Ardit%20Doko.jpeg" 
+              alt="Ardit Doko, VBV Dozent" 
+              class="w-36 h-36 rounded-full object-cover object-top border-4 border-white shadow-md"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="p-6 text-center flex-grow flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-navy">Ardit Doko</h3>
+              <p class="text-xs font-bold text-primary uppercase tracking-wider mt-1">VBV Dozent</p>
+              <p class="text-slate-600 text-xs mt-3 leading-relaxed">
+                Schwerpunkte: Versicherungslehre, Personenversicherungen & regulatorische Grundlagen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. SO FUNKTIONIERT DIE IAF-PRÜFUNG -->
+  <section class="section-spacing bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Prüfungsstruktur & Ablauf</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          So funktioniert die IAF-Prüfung.
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Die Abschlussprüfung wird von der unabhängigen Interessengemeinschaft Ausbildung im Finanzbereich (IAF) abgenommen. Bei Kathiago wirst du gezielt auf beide Prüfungsteile vorbereitet – fachlich wie methodisch.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto font-sans mb-12">
+        <!-- Prüfungsteil 1: Elektronische Prüfungen -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm">
+              01
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block">Schriftlicher Teil</span>
+            <h3 class="text-2xl font-bold text-navy">Elektronische Fachprüfungen</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              In modular aufgebauten elektronischen Prüfungen wird dein Fachwissen in den einzelnen Fachdisziplinen geprüft:
+            </p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 pt-2">
+              <li class="flex items-start gap-2">
+                <span class="text-primary font-bold mt-0.5">•</span>
+                <span>Modulprüfungen zu Vermögen, Steuern, Vorsorge, Versicherungen und Immobilien</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-primary font-bold mt-0.5">•</span>
+                <span>Kombination aus Multiple-Choice, offenen Fachfragen und Fallberechnungen</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-primary font-bold mt-0.5">•</span>
+                <span>Gezielte Prüfungssimulationen im Unterricht mit originalgetreuen Aufgabenformaten</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-6 border-t border-slate-200 text-xs text-slate-500 font-medium mt-6">
+            Fokus: Fachliche Präzision, Schnelligkeit und rechnerische Sicherheit
+          </div>
+        </div>
+
+        <!-- Prüfungsteil 2: Mündliche Prüfung -->
+        <div class="bg-surface border border-slate-200/80 rounded-3xl p-8 md:p-10 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center font-bold text-lg mb-4 shadow-sm">
+              02
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block">Mündlicher Teil</span>
+            <h3 class="text-2xl font-bold text-navy">Beratungssimulation & Praxisgespräch</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Hier beweist du deine anwendungsorientierte Beratungskompetenz in einem realistischen Kundenszenario:
+            </p>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 pt-2">
+              <li class="flex items-start gap-2">
+                <span class="text-primary font-bold mt-0.5">•</span>
+                <span>Simuliertes Beratungsgespräch mit Prüfungsexperten der IAF</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-primary font-bold mt-0.5">•</span>
+                <span>Ganzheitliche Kundenanalyse über mehrere Themenbereiche hinweg</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-primary font-bold mt-0.5">•</span>
+                <span>Fachlich fundierte, verständliche Argumentation und überzeugendes Auftreten</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-6 border-t border-slate-200 text-xs text-primary font-bold mt-6">
+            Fokus: Gesprächsführung, Transferkompetenz und vernetztes Begründen
+          </div>
+        </div>
+      </div>
+
+      <!-- Kathiago Training Edge -->
+      <div class="max-w-4xl mx-auto bg-primary/5 border border-primary/20 rounded-2xl p-6 sm:p-8 text-center">
+        <h4 class="text-lg font-bold text-navy mb-2">Gezieltes Prüfungstraining inklusive</h4>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
+          Wir lassen dich vor der Prüfung nicht allein: Bei Kathiago durchläufst du strukturierte Repetitionstage und simulierte Prüfungsgespräche mit direktem individuellem Expertenfeedback.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. DEINE INVESTITION & BUNDESBEITRÄGE -->
+  <section class="section-spacing bg-surface border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Kosten & Förderung</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Klare, transparente Investition.
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Eine Weiterbildung, die sich durch höhere Beratungskompetenz, neue Mandate und breitere Kundenbeziehungen schnell bezahlt macht.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch font-sans mb-12">
+        <!-- Lehrgangskosten Box -->
+        <div class="md:col-span-6 bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-sm">
+          <div class="space-y-4">
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block">Lehrgangsgebühr</span>
+            <h3 class="text-2xl font-bold text-navy">Dipl. Finanzberater/in IAF</h3>
+            <div class="pt-2">
+              <span class="text-4xl sm:text-5xl font-black text-navy">CHF 5'900.–</span>
+              <p class="text-xs text-slate-500 mt-2">Kompletter Lehrgang (Präsenz oder Hybrid)</p>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-600 pt-6 border-t border-slate-100">
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>16 strukturierte Ausbildungstage</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Alle Unterrichtsunterlagen, Skripte & Fachliteratur</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Vollständige Prüfungsvorbereitung & Fallsimulationen</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-primary font-bold">✓</span>
+                <span>Direkte Betreuung durch praktizierende Dozierende</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-8">
+            <a href="#iaf-check" data-iaf-check-trigger class="btn-primary w-full text-center text-sm py-3.5 block">
+              Eignung & Platz prüfen
+            </a>
+          </div>
+        </div>
+
+        <!-- Bundesbeiträge Förderung Box -->
+        <div class="md:col-span-6 bg-navy text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-lg relative overflow-hidden">
+          <div class="space-y-4">
+            <span class="inline-block px-3 py-1 bg-accent/20 text-accent font-bold text-xs uppercase tracking-widest rounded-full">
+              Bundesförderung
+            </div>
+            <h3 class="text-2xl font-bold text-white">Bis zu 50 % Bundesbeiträge</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Der Bund unterstützt vorbereitende Kurse auf eidgenössische Prüfungen. Wenn du nach dem IAF-Abschluss die Prüfung zum/zur <strong>Finanzplaner/in mit eidg. Fachausweis</strong> absolvierst, erstattet der Bund bis zu 50 % der Kurskosten zurück.
+            </p>
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 mt-4 space-y-2">
+              <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Möglicher Bundesbeitrag</div>
+              <div class="text-2xl font-black text-accent">Bis zu CHF 2'950.– Rückerstattung</div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Direkt subventioniert durch das Staatssekretariat für Bildung, Forschung und Innovation (SBFI).
+              </p>
+            </div>
+          </div>
+          <div class="pt-8">
+            <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 text-white w-full text-center text-sm py-3.5 rounded-xl font-bold block transition-colors">
+              Förderfähigkeit prüfen
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. HÄUFIG GESTELLTE FRAGEN (FAQ) -->
+  <section class="section-spacing bg-white border-t border-slate-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Klarheit vor dem Start</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Häufig gestellte Fragen.
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Alles, was du vor deiner Entscheidung über Zulassung, Ablauf und Nutzen wissen musst.
+        </p>
+      </div>
+
+      <div class="space-y-4 font-sans">
+        <!-- FAQ 1 -->
+        <details class="group bg-surface border border-slate-200/80 rounded-2xl p-6 transition-all hover:border-slate-300">
+          <summary class="flex justify-between items-center font-bold text-navy text-base sm:text-lg cursor-pointer list-none select-none">
+            <span>Welche Voraussetzungen muss ich für den IAF-Lehrgang mitbringen?</span>
+            <span class="ml-4 flex-shrink-0 w-8 h-8 rounded-full bg-slate-200/60 group-open:bg-primary group-open:text-white flex items-center justify-center text-slate-700 transition-colors">
+              <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200/60 text-slate-600 text-sm leading-relaxed space-y-2">
+            <p>
+              Die ideale Grundlage ist die Berufsqualifikation Versicherungsvermittler VBV oder eine vergleichbare versicherungs- bzw. bankfachliche Grundbildung. Der Lehrgang setzt grundlegendes Verständnis für die Finanzbranche voraus und baut darauf die vertiefte Beratungs- und Vernetzungskompetenz in Vermögen, Steuern, Vorsorge, Versicherungen und Immobilien auf.
+            </p>
+            <p>
+              Falls du dir unsicher bist, ob dein bisheriger Werdegang die Kriterien erfüllt, prüfen wir deine Unterlagen gerne unverbindlich vorab.
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details class="group bg-surface border border-slate-200/80 rounded-2xl p-6 transition-all hover:border-slate-300">
+          <summary class="flex justify-between items-center font-bold text-navy text-base sm:text-lg cursor-pointer list-none select-none">
+            <span>Wie unterscheidet sich Kathiago von klassischen Anbietern?</span>
+            <span class="ml-4 flex-shrink-0 w-8 h-8 rounded-full bg-slate-200/60 group-open:bg-primary group-open:text-white flex items-center justify-center text-slate-700 transition-colors">
+              <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200/60 text-slate-600 text-sm leading-relaxed space-y-2">
+            <p>
+              Viele Weiterbildungen konzentrieren sich rein auf das Auswendiglernen von Prüfungsfragen. Kathiago verfolgt das Prinzip <strong>„Nicht nur prüfungsbereit. Beratungsbereit.“</strong>
+            </p>
+            <p>
+              Unsere Dozierenden stehen täglich selbst in der Schweizer Finanzberatung. Du lernst nicht nur, wie du eine Prüfungsfrage löst, sondern wie du komplexe Zusammenhänge zwischen Steuern, Vorsorge und Vermögen im realen Kundengespräch souverän erklärst und anwendest.
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details class="group bg-surface border border-slate-200/80 rounded-2xl p-6 transition-all hover:border-slate-300">
+          <summary class="flex justify-between items-center font-bold text-navy text-base sm:text-lg cursor-pointer list-none select-none">
+            <span>Wie hoch ist der zeitliche Aufwand neben einer 100%-Tätigkeit?</span>
+            <span class="ml-4 flex-shrink-0 w-8 h-8 rounded-full bg-slate-200/60 group-open:bg-primary group-open:text-white flex items-center justify-center text-slate-700 transition-colors">
+              <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200/60 text-slate-600 text-sm leading-relaxed space-y-2">
+            <p>
+              Der Lehrgang ist spezifisch für berufstätige Finanzberater konzipiert. Er umfasst 16 Unterrichtstage, die modular über mehrere Monate verteilt sind.
+            </p>
+            <p>
+              Zusätzlich zum Unterricht solltest du durchschnittlich ca. 4 bis 6 Stunden Selbststudium pro Woche für Vorbereitung, Fallstudien und Repetition einplanen. Durch das Hybridformat lässt sich zudem wertvolle Reisezeit einsparen.
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details class="group bg-surface border border-slate-200/80 rounded-2xl p-6 transition-all hover:border-slate-300">
+          <summary class="flex justify-between items-center font-bold text-navy text-base sm:text-lg cursor-pointer list-none select-none">
+            <span>Was passiert, wenn ich an einem Unterrichtstag fehle?</span>
+            <span class="ml-4 flex-shrink-0 w-8 h-8 rounded-full bg-slate-200/60 group-open:bg-primary group-open:text-white flex items-center justify-center text-slate-700 transition-colors">
+              <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200/60 text-slate-600 text-sm leading-relaxed space-y-2">
+            <p>
+              Solltest du aus beruflichen oder persönlichen Gründen an einem Tag verhindert sein, stehen dir sämtliche Unterrichtsskripte, Folien und Fallstudien digital zur Verfügung.
+            </p>
+            <p>
+              Zusätzlich unterstützen dich unsere Dozenten bei fachlichen Fragen zur Aufarbeitung des verpassten Unterrichtsstoffs.
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 5 -->
+        <details class="group bg-surface border border-slate-200/80 rounded-2xl p-6 transition-all hover:border-slate-300">
+          <summary class="flex justify-between items-center font-bold text-navy text-base sm:text-lg cursor-pointer list-none select-none">
+            <span>Wer übernimmt die Prüfungsgebühren der IAF?</span>
+            <span class="ml-4 flex-shrink-0 w-8 h-8 rounded-full bg-slate-200/60 group-open:bg-primary group-open:text-white flex items-center justify-center text-slate-700 transition-colors">
+              <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200/60 text-slate-600 text-sm leading-relaxed space-y-2">
+            <p>
+              Die Prüfungsgebühren werden direkt von der Interessengemeinschaft Ausbildung im Finanzbereich (IAF) erhoben und fakturiert. Sie sind nicht im Lehrgangspreis von CHF 5'900.– enthalten.
+            </p>
+            <p>
+              Viele Arbeitgeber im Finanz- und Versicherungsbereich beteiligen sich jedoch substanziell an den Ausbildungs- und Prüfungskosten. Zudem besteht die Möglichkeit der Bundesbeiträge bei anschließendem Antritt zur eidg. Finanzplaner-Prüfung.
+            </p>
+          </div>
+        </details>
+
+        <!-- FAQ 6 -->
+        <details class="group bg-surface border border-slate-200/80 rounded-2xl p-6 transition-all hover:border-slate-300">
+          <summary class="flex justify-between items-center font-bold text-navy text-base sm:text-lg cursor-pointer list-none select-none">
+            <span>Kann ich nach dem IAF-Diplom direkt mit dem Eidg. Finanzplaner weitermachen?</span>
+            <span class="ml-4 flex-shrink-0 w-8 h-8 rounded-full bg-slate-200/60 group-open:bg-primary group-open:text-white flex items-center justify-center text-slate-700 transition-colors">
+              <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+            </span>
+          </summary>
+          <div class="mt-4 pt-4 border-t border-slate-200/60 text-slate-600 text-sm leading-relaxed space-y-2">
+            <p>
+              Ja, genau dafür ist das System modular konzipiert. Der Dipl. Finanzberater IAF deckt die wesentlichen Fachdisziplinen der aktiven Erwerbsphase ab und bildet das direkte fachliche Sprungbrett zur Vorbereitung auf den <strong>Finanzplaner/in mit eidg. Fachausweis</strong>.
+            </p>
+            <p>
+              Du sparst dir doppelte Lernschleifen und kannst deinen Qualifikationspfad bei Kathiago nahtlos fortsetzen.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. DEIN WEITERER KOMPETENZPFAD -->
+  <section class="section-spacing bg-surface border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3 block font-sans">Perspektiven & Weiterentwicklung</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          Dein weiterer Kompetenzpfad.
+        </h2>
+        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
+          Der Abschluss als Dipl. Finanzberater/in IAF ist ein anerkannter Meilenstein – und öffnet dir direkte Türen für die nächste Qualifikationsstufe.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto font-sans">
+        <!-- Next Step 1: Eidg. Finanzplaner -->
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 text-primary font-bold text-xl">🏆</span>
+              <div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Eidg. Fachausweis</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-navy">Eidg. Finanzplaner/in</h3>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed pt-2">
+              Für komplexe, vollumfassende Finanzplanungen von Privathaushalten und Unternehmern. Der logische, eidgenössisch anerkannte nächste Karriereschritt für höchste fachliche Reputation.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-slate-100 mt-6 flex justify-between items-center">
+            <a href="/programme/eidg-finanzplaner/" class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">
+              Lehrgang entdecken
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+            <span class="text-xs font-semibold text-slate-400">Nächster Meilenstein</span>
+          </div>
+        </div>
+
+        <!-- Next Step 2: Vermögensberater KT -->
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-accent/10 text-accent font-bold text-xl">💎</span>
+              <div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">FIDLEG-Fokus</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-navy">Vermögensberater KT</h3>
+              </div>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed pt-2">
+              Spezialisiertes Anlage- und Wertpapierfokus-Modul im Kontext der Schweizer FIDLEG-Gesetzgebung. Perfekt geeignet, um die anlagetechnische Tiefe deiner Beratung gezielt zu schärfen.
+            </p>
+          </div>
+          <div class="pt-6 border-t border-slate-100 mt-6 flex justify-between items-center">
+            <a href="/programme/zert-vermoegensberater-kt/" class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">
+              Zertifikat ansehen
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+            <span class="text-xs font-semibold text-slate-400">FIDLEG-Zertifizierung</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. IAF-EIGNUNGSCHECK (INTERAKTIVE ERSTEINSCHÄTZUNG) -->
+  <section id="iaf-check" class="py-20 md:py-28 bg-surface border-t border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-bold text-accent uppercase tracking-[0.2em] mb-3 block font-sans">Kostenlose Ersteinschätzung</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-navy tracking-tight leading-tight font-sans">
+          IAF-Eignungscheck
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg mt-3 font-sans leading-relaxed">
+          Beantworte 7 kurze Fragen und erhalte direkt deine persönliche Ersteinschätzung für den Lehrgang «Dipl. Finanzberater/in IAF» – unverbindlich und in ca. 2 Minuten.
+        </p>
+      </div>
+
+      <IafEignungscheck client:load id="iaf-check-flow" />
+    </div>
+  </section>
+
+  <!-- 16. FINAL CTA (BEREIT, NICHT NUR DIE PRÜFUNG ZU BESTEHEN) -->
   <section class="py-24 bg-navy text-white text-center relative overflow-hidden">
     <div class="absolute inset-0 bg-primary/10 mix-blend-color-dodge pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <h2 class="text-4xl md:text-5xl font-black mb-8 text-white font-sans tracking-tight leading-tight">
-        Ganzheitliche Beratung erfordert Struktur.
+      <span class="text-xs font-bold text-accent uppercase tracking-[0.2em] mb-4 block font-sans">Dein nächster Schritt</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6 text-white font-sans tracking-tight leading-tight max-w-4xl mx-auto">
+        Bereit, nicht nur die Prüfung zu bestehen – sondern besser zu beraten?
       </h2>
-      <div class="max-w-2xl mx-auto space-y-6 mb-12 text-slate-300 font-sans leading-relaxed text-base md:text-lg">
-        <p>Erfolgreiche Finanzberatung ist weit mehr als isoliertes Produktwissen. Sie verlangt die Fähigkeit zur präzisen Analyse, die Vernetzung komplexer Themen, absolute regulatorische Sicherheit und strategisches Denken.</p>
-        <p>Der Finanzberater IAF schafft diese Struktur. Wenn Sie Ihre Beratungstätigkeit ganzheitlich, kompetent und vor allem zukunftssicher betreiben wollen, ist dieser Schritt der einzig konsequente.</p>
+      <div class="max-w-2xl mx-auto space-y-4 mb-10 text-slate-300 font-sans leading-relaxed text-base sm:text-lg">
+        <p>
+          Mache deine Beratung zukunftssicher und begleite Kunden künftig ganzheitlich in Vorsorge, Vermögen, Steuern, Versicherungen und Immobilien.
+        </p>
+        <p>
+          Sichere dir deinen Platz im nächsten Lehrgang oder kläre offene Fragen in einem unverbindlichen Beratungsgespräch mit uns.
+        </p>
       </div>
       
-      <div class="flex flex-col sm:flex-row justify-center gap-4 font-sans">
-        <a href="/kontakt/" class="bg-accent hover:bg-amber-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg shadow-accent/20 justify-center">Teilnahme anfragen</a>
-        <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors justify-center">Weiterbildungsstrategie besprechen</a>
+      <div class="flex flex-col sm:flex-row justify-center items-center gap-4 font-sans">
+        <div>
+          <a href="#iaf-check" data-iaf-check-trigger class="bg-accent hover:bg-amber-600 text-white px-8 py-4 rounded-xl font-bold text-base sm:text-lg transition-colors shadow-lg shadow-accent/20 justify-center text-center block">
+            IAF-Eignungscheck starten
+          </a>
+          <p class="text-xs text-slate-300 mt-2 font-medium text-center">In ca. 2 Minuten zu deiner persönlichen Einschätzung</p>
+        </div>
+        <div>
+          <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-base sm:text-lg transition-colors justify-center text-center block">
+            Beratungsgespräch vereinbaren
+          </a>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Modal-Overlay für IAF-Eignungscheck bei Klick auf CTAs -->
+  <IafCheckModal client:load />
 </Layout>

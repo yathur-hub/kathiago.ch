@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface FormDataState {
   first_name: string;
@@ -6,20 +6,50 @@ interface FormDataState {
   email: string;
   phone: string;
   message: string;
+  _gotcha: string; // Honeypot field for bot protection
 }
 
-export default function ContactForm() {
+interface ContactFormProps {
+  formName?: string;
+  onSuccess?: () => void;
+}
+
+export default function ContactForm({ formName = 'Kontaktformular', onSuccess }: ContactFormProps) {
   const [formData, setFormData] = useState<FormDataState>({
     first_name: '',
     last_name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
+    _gotcha: ''
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormDataState, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
+
+  // Fallback URL param extraction if session storage was not initialized yet
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const trackParams = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+      trackParams.forEach((param) => {
+        const val = urlParams.get(param);
+        if (val && !sessionStorage.getItem(`contact_${param}`)) {
+          sessionStorage.setItem(`contact_${param}`, val);
+        }
+      });
+      if (!sessionStorage.getItem('contact_landing_page')) {
+        sessionStorage.setItem('contact_landing_page', window.location.href);
+      }
+      if (!sessionStorage.getItem('contact_referrer') && document.referrer) {
+        sessionStorage.setItem('contact_referrer', document.referrer);
+      }
+    } catch (err) {
+      console.warn('Tracking extraction error:', err);
+    }
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -41,21 +71,21 @@ export default function ContactForm() {
     const newErrors: Partial<Record<keyof FormDataState, string>> = {};
 
     if (!formData.first_name.trim()) {
-      newErrors.first_name = 'Bitte geben Sie Ihren Vornamen ein.';
+      newErrors.first_name = 'Bitte gib deinen Vornamen ein.';
     }
     if (!formData.last_name.trim()) {
-      newErrors.last_name = 'Bitte geben Sie Ihren Nachnamen ein.';
+      newErrors.last_name = 'Bitte gib deinen Nachnamen ein.';
     }
     if (!formData.email.trim()) {
-      newErrors.email = 'Bitte geben Sie Ihre E-Mail-Adresse ein.';
+      newErrors.email = 'Bitte gib deine E-Mail-Adresse ein.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      newErrors.email = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+      newErrors.email = 'Bitte gib eine gültige E-Mail-Adresse ein.';
     }
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Bitte geben Sie Ihre Telefonnummer ein.';
+      newErrors.phone = 'Bitte gib deine Telefonnummer ein.';
     }
     if (!formData.message.trim()) {
-      newErrors.message = 'Bitte geben Sie eine Nachricht ein.';
+      newErrors.message = 'Bitte gib eine kurze Nachricht ein.';
     }
 
     setErrors(newErrors);
@@ -70,10 +100,17 @@ export default function ContactForm() {
         utm_campaign: '',
         utm_term: '',
         utm_content: '',
-        current_url: '',
+        gclid: '',
+        fbclid: '',
         referrer: '',
+        page_path: '',
+        page_url: '',
+        current_url: '',
+        page_title: '',
         landing_page: '',
-        submitted_at: ''
+        form_name: formName,
+        submitted_at: '',
+        timestamp: ''
       };
     }
 
@@ -82,20 +119,27 @@ export default function ContactForm() {
     let utm_campaign = '';
     let utm_term = '';
     let utm_content = '';
+    let gclid = '';
+    let fbclid = '';
     let landing_page = '';
     let referrer = '';
 
     try {
-      utm_source = sessionStorage.getItem('contact_utm_source') || '';
-      utm_medium = sessionStorage.getItem('contact_utm_medium') || '';
-      utm_campaign = sessionStorage.getItem('contact_utm_campaign') || '';
-      utm_term = sessionStorage.getItem('contact_utm_term') || '';
-      utm_content = sessionStorage.getItem('contact_utm_content') || '';
-      landing_page = sessionStorage.getItem('contact_landing_page') || '';
-      referrer = sessionStorage.getItem('contact_referrer') || '';
+      const urlParams = new URLSearchParams(window.location.search);
+      utm_source = sessionStorage.getItem('contact_utm_source') || urlParams.get('utm_source') || '';
+      utm_medium = sessionStorage.getItem('contact_utm_medium') || urlParams.get('utm_medium') || '';
+      utm_campaign = sessionStorage.getItem('contact_utm_campaign') || urlParams.get('utm_campaign') || '';
+      utm_term = sessionStorage.getItem('contact_utm_term') || urlParams.get('utm_term') || '';
+      utm_content = sessionStorage.getItem('contact_utm_content') || urlParams.get('utm_content') || '';
+      gclid = sessionStorage.getItem('contact_gclid') || urlParams.get('gclid') || '';
+      fbclid = sessionStorage.getItem('contact_fbclid') || urlParams.get('fbclid') || '';
+      landing_page = sessionStorage.getItem('contact_landing_page') || window.location.href;
+      referrer = sessionStorage.getItem('contact_referrer') || document.referrer || '';
     } catch (e) {
-      console.warn('Could not read sessionStorage:', e);
+      console.warn('Could not read tracking data:', e);
     }
+
+    const nowIso = new Date().toISOString();
 
     return {
       utm_source,
@@ -103,15 +147,29 @@ export default function ContactForm() {
       utm_campaign,
       utm_term,
       utm_content,
-      current_url: window.location.href,
+      gclid,
+      fbclid,
       referrer: referrer || document.referrer || '',
+      page_path: window.location.pathname,
+      page_url: window.location.href,
+      current_url: window.location.href,
+      page_title: document.title || '',
       landing_page: landing_page || window.location.href,
-      submitted_at: new Date().toISOString()
+      form_name: formName,
+      submitted_at: nowIso,
+      timestamp: nowIso
     };
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // If honeypot is filled, silent reject (bot detected)
+    if (formData._gotcha) {
+      setIsSuccess(true);
+      return;
+    }
+
     if (!validate()) {
       return;
     }
@@ -125,6 +183,7 @@ export default function ContactForm() {
       email: formData.email.trim(),
       phone: formData.phone.trim(),
       message: formData.message.trim(),
+      _gotcha: formData._gotcha,
       ...trackingData
     };
 
@@ -139,12 +198,8 @@ export default function ContactForm() {
       });
 
       if (!response.ok) {
-        throw new Error('Server-Fehler beim Senden.');
-      }
-
-      const data = await response.json().catch(() => ({}));
-      if (data.ok === false) {
-        throw new Error(data.error || 'Server-Fehler beim Senden.');
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || 'Server-Fehler beim Senden.');
       }
 
       setIsSuccess(true);
@@ -153,11 +208,17 @@ export default function ContactForm() {
         last_name: '',
         email: '',
         phone: '',
-        message: ''
+        message: '',
+        _gotcha: ''
       });
-    } catch (err) {
+      if (onSuccess) {
+        onSuccess();
+      }
+    } catch (err: any) {
       console.error('Form submission failed:', err);
-      setSubmitError('Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktieren Sie uns direkt unter info@kathiago.ch.');
+      setSubmitError(
+        'Etwas ist schiefgelaufen. Bitte versuche es erneut oder kontaktiere uns direkt per E-Mail unter info@kathiago.ch.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -165,26 +226,45 @@ export default function ContactForm() {
 
   if (isSuccess) {
     return (
-      <div className="text-center py-12 px-4 transition-all duration-500 animate-fade-in" aria-live="polite">
-        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
+      <div className="text-center py-10 px-4 transition-all duration-500 font-sans" aria-live="polite">
+        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7"></path>
           </svg>
         </div>
-        <h3 className="text-2xl font-bold text-navy mb-3">Vielen Dank!</h3>
-        <p className="text-slate-600 max-w-sm mx-auto">
-          Ihre Nachricht wurde erfolgreich übermittelt. Wir werden uns so schnell wie möglich bei Ihnen melden.
+        <h3 className="text-2xl font-bold text-navy mb-3">Vielen Dank für deine Nachricht!</h3>
+        <p className="text-slate-600 max-w-sm mx-auto text-sm leading-relaxed mb-6">
+          Wir haben deine Angaben erfolgreich erhalten und melden uns so schnell wie möglich bei dir.
         </p>
+        <button
+          type="button"
+          onClick={() => setIsSuccess(false)}
+          className="text-xs font-semibold text-primary hover:underline"
+        >
+          Weitere Nachricht senden
+        </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <form onSubmit={handleSubmit} className="space-y-5 font-sans" noValidate>
+      {/* Honeypot field for bot protection */}
+      <input
+        type="text"
+        name="_gotcha"
+        value={formData._gotcha}
+        onChange={handleChange}
+        style={{ display: 'none' }}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div>
-          <label htmlFor="first_name" className="block text-sm font-medium text-slate-700 mb-2">
-            Vorname
+          <label htmlFor="first_name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+            Vorname *
           </label>
           <input
             type="text"
@@ -193,22 +273,22 @@ export default function ContactForm() {
             required
             value={formData.first_name}
             onChange={handleChange}
-            placeholder="Ihr Vorname"
-            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 outline-none transition-all text-navy ${
+            placeholder="Dein Vorname"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
               errors.first_name
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
             }`}
           />
           {errors.first_name && (
-            <p className="text-xs text-rose-600 mt-1" id="error-first_name">
+            <p className="text-xs text-rose-600 mt-1.5" id="error-first_name">
               {errors.first_name}
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="last_name" className="block text-sm font-medium text-slate-700 mb-2">
-            Nachname
+          <label htmlFor="last_name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+            Nachname *
           </label>
           <input
             type="text"
@@ -217,105 +297,125 @@ export default function ContactForm() {
             required
             value={formData.last_name}
             onChange={handleChange}
-            placeholder="Ihr Nachname"
-            className={`w-full px-4 py-3 border rounded-lg focus:ring-2 outline-none transition-all text-navy ${
+            placeholder="Dein Nachname"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
               errors.last_name
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
             }`}
           />
           {errors.last_name && (
-            <p className="text-xs text-rose-600 mt-1" id="error-last_name">
+            <p className="text-xs text-rose-600 mt-1.5" id="error-last_name">
               {errors.last_name}
             </p>
           )}
         </div>
       </div>
 
-      <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">
-          E-Mail-Adresse
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          value={formData.email}
-          onChange={handleChange}
-          placeholder="beispiel@domain.ch"
-          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 outline-none transition-all text-navy ${
-            errors.email
-              ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
-              : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
-          }`}
-        />
-        {errors.email && (
-          <p className="text-xs text-rose-600 mt-1" id="error-email">
-            {errors.email}
-          </p>
-        )}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <div>
+          <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+            E-Mail-Adresse *
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            value={formData.email}
+            onChange={handleChange}
+            placeholder="beispiel@domain.ch"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
+              errors.email
+                ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
+                : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
+            }`}
+          />
+          {errors.email && (
+            <p className="text-xs text-rose-600 mt-1.5" id="error-email">
+              {errors.email}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+            Telefon *
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            required
+            value={formData.phone}
+            onChange={handleChange}
+            placeholder="+41 78 900 88 10"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
+              errors.phone
+                ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
+                : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
+            }`}
+          />
+          {errors.phone && (
+            <p className="text-xs text-rose-600 mt-1.5" id="error-phone">
+              {errors.phone}
+            </p>
+          )}
+        </div>
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-2">
-          Telefonnummer
-        </label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          required
-          value={formData.phone}
-          onChange={handleChange}
-          placeholder="+41 78 900 88 10"
-          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 outline-none transition-all text-navy ${
-            errors.phone
-              ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
-              : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
-          }`}
-        />
-        {errors.phone && (
-          <p className="text-xs text-rose-600 mt-1" id="error-phone">
-            {errors.phone}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">
-          Nachricht
+        <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+          Nachricht *
         </label>
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={4}
           required
           value={formData.message}
           onChange={handleChange}
-          placeholder="Wie können wir Ihnen helfen?"
-          className={`w-full px-4 py-3 border rounded-lg focus:ring-2 outline-none transition-all text-navy resize-none ${
+          placeholder="Wie können wir dir helfen? (z.B. Fragen zu Lehrgang, Zulassung oder Terminen)"
+          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy resize-none bg-white ${
             errors.message
               ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
               : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
           }`}
         ></textarea>
         {errors.message && (
-          <p className="text-xs text-rose-600 mt-1" id="error-message">
+          <p className="text-xs text-rose-600 mt-1.5" id="error-message">
             {errors.message}
           </p>
         )}
       </div>
 
-      {submitError && <p className="text-sm text-rose-600">{submitError}</p>}
+      {submitError && (
+        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 leading-relaxed">
+          {submitError}
+        </div>
+      )}
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-primary w-full py-4 text-base font-bold shadow-lg shadow-primary/20 hover:shadow-xl transition-all disabled:opacity-50"
+        className="btn-primary w-full py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-primary/20 hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
       >
-        {isSubmitting ? 'Wird gesendet...' : 'Nachricht senden'}
+        {isSubmitting ? (
+          <>
+            <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Wird übermittelt...</span>
+          </>
+        ) : (
+          <span>Nachricht senden</span>
+        )}
       </button>
+
+      <p className="text-[11px] text-slate-400 text-center leading-relaxed">
+        Deine Daten werden verschlüsselt übertragen und ausschliesslich zur Bearbeitung deiner Anfrage verwendet.
+      </p>
     </form>
   );
 }

@@ -98,13 +98,13 @@ export default function ContactModal() {
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-slate-100 sticky top-0 bg-white z-10">
               <div>
-                <h3 className="text-xl font-bold text-navy">Kontakt aufnehmen</h3>
-                <p className="text-xs text-slate-500">Wir melden uns in Kürze bei Ihnen.</p>
+                <h3 className="text-xl font-bold text-navy font-sans">Kontakt aufnehmen</h3>
+                <p className="text-xs text-slate-500 font-sans">Wir melden uns in Kürze bei dir.</p>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
                 className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-navy hover:bg-slate-100 transition-colors"
-                aria-label="Schließen"
+                aria-label="Schliessen"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -114,7 +114,7 @@ export default function ContactModal() {
 
             {/* Form Body */}
             <div className="p-6">
-              <ContactForm />
+              <ContactForm formName="Modal Kontaktformular" />
             </div>
           </motion.div>
         </div>
