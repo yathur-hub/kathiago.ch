@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { ArrowRight, Check } from 'lucide-react';
 import { ContentService } from '../services/contentService';
 import CompetenceSelector from '../components/CompetenceSelector';
 import HolisticAdvisorySection from '../components/HolisticAdvisorySection';
@@ -120,7 +121,7 @@ const programs = await ContentService.getPrograms();
               <ul class="space-y-2 mb-8">
                 {program.data.modules?.slice(0, 3).map(mod => (
                   <li class="text-sm text-slate-500 flex items-center">
-                    <span class="text-primary mr-2">&check;</span> {mod}
+                    <span class="text-primary mr-2"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span> {mod}
                   </li>
                 ))}
               </ul>
@@ -298,7 +299,7 @@ const programs = await ContentService.getPrograms();
         </div>
       </div>
       <a href="/programme/" class="link-arrow">
-        Programme im Überblick <span class="ml-2">→</span>
+        Programme im Überblick <span class="ml-2"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
       </a>
     </div>
   </section>

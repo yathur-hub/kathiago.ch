@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { Check } from 'lucide-react';
 import { ContentService } from '../../services/contentService';
 
 const programs = await ContentService.getPrograms();
@@ -27,7 +28,7 @@ const programs = await ContentService.getPrograms();
               <ul class="space-y-2 mb-8">
                 {program.data.modules?.slice(0, 3).map(mod => (
                   <li class="text-sm text-slate-500 flex items-center">
-                    <span class="text-primary mr-2">&check;</span> {mod}
+                    <span class="text-primary mr-2"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span> {mod}
                   </li>
                 ))}
               </ul>

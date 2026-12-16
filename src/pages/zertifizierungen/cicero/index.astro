@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { Check } from 'lucide-react';
 --- 
 
 <Layout
@@ -134,7 +135,7 @@ import Layout from '../../../layouts/Layout.astro';
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {["Neues aus der Regulierung (FIDLEG, FINIG usw.)", "Neue Produkte und Marktveränderungen", "Beratung und Umgang mit Kunden", "Digitale Entwicklungen im Finanzbereich", "Risiko und Compliance"].map(item => (
           <div class="p-6 bg-surface rounded-xl border border-slate-100 flex items-center">
-            <span class="text-primary font-bold mr-3">✓</span>
+            <span class="text-primary font-bold mr-3"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
             <span class="font-bold text-navy">{item}</span>
           </div>
         ))}

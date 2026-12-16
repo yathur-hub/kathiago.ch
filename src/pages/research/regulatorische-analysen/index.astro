@@ -1,5 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { Check } from 'lucide-react';
 ---
 
 <Layout
@@ -41,7 +42,7 @@ import Layout from '../../../layouts/Layout.astro';
           <h3 class="text-navy mb-4">Typische Schwierigkeiten</h3>
           <ul class="space-y-2 text-slate-600">
             {["Das Gesetz ist bekannt, wird aber nicht angewendet.", "Bei der Umsetzung bestehen Unsicherheiten.", "Im Beratungsprozess fehlt die Struktur."].map(item => (
-              <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> {item}</li>
+              <li class="flex items-center gap-2"><span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span> {item}</li>
             ))}
           </ul>
         </div>

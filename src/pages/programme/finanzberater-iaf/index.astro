@@ -4,7 +4,7 @@ import CourseFacts from '../../../components/CourseFacts.astro';
 import IafEignungscheck from '../../../components/iaf-check/IafEignungscheck';
 import IafCheckModal from '../../../components/iaf-check/IafCheckModal';
 import CommunityTestimonials from '../../../components/CommunityTestimonials.astro';
-import { Award, ChartPie } from 'lucide-react';
+import { Award, ChartPie, Check, X } from 'lucide-react';
 ---
 
 <Layout
@@ -95,7 +95,7 @@ import { Award, ChartPie } from 'lucide-react';
         <!-- Left Side: Produktwissen allein -->
         <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-200 text-slate-700 text-sm font-bold">✕</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-200 text-slate-700 text-sm font-bold"><X size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
             <h3 class="heading-card-sm text-navy">Produktwissen allein</h3>
           </div>
           <p class="text-slate-500 text-sm">Hier stösst du an Grenzen</p>
@@ -126,7 +126,7 @@ import { Award, ChartPie } from 'lucide-react';
         <!-- Right Side: Ganzheitlich beraten -->
         <div class="bg-primary/5 border border-primary/20 rounded-3xl p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-xl shadow-primary/5">
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm font-bold">✓</span>
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-white text-sm font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
             <h3 class="heading-card-sm text-navy">Ganzheitlich beraten</h3>
           </div>
           <p class="text-primary font-semibold text-sm">Das kannst du mit dem IAF-Abschluss</p>
@@ -322,7 +322,7 @@ import { Award, ChartPie } from 'lucide-react';
         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary-dark flex items-center justify-center font-bold mb-4">
-              ✓
+              <Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" />
             </div>
             <h3 class="text-base text-navy mb-2">Du berätst zu Versicherungen und Vorsorge</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
@@ -334,7 +334,7 @@ import { Award, ChartPie } from 'lucide-react';
         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary-dark flex items-center justify-center font-bold mb-4">
-              ✓
+              <Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" />
             </div>
             <h3 class="text-base text-navy mb-2">Du willst das ganze Bild sehen</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
@@ -346,7 +346,7 @@ import { Award, ChartPie } from 'lucide-react';
         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary-dark flex items-center justify-center font-bold mb-4">
-              ✓
+              <Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" />
             </div>
             <h3 class="text-base text-navy mb-2">Du willst Fälle selbst lösen</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
@@ -358,7 +358,7 @@ import { Award, ChartPie } from 'lucide-react';
         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary-dark flex items-center justify-center font-bold mb-4">
-              ✓
+              <Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" />
             </div>
             <h3 class="text-base text-navy mb-2">Du willst sicherer auftreten</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
@@ -370,7 +370,7 @@ import { Award, ChartPie } from 'lucide-react';
         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/70 shadow-sm flex flex-col justify-between md:col-span-2 lg:col-span-2">
           <div>
             <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary-dark flex items-center justify-center font-bold mb-4">
-              ✓
+              <Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" />
             </div>
             <h3 class="text-base text-navy mb-2">Du willst dein Wissen anwenden</h3>
             <p class="text-slate-600 text-sm leading-relaxed">
@@ -418,19 +418,19 @@ import { Award, ChartPie } from 'lucide-react';
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Direkte Finanzinstrumente (Zinsanlagen, Aktien, Geldmarkt)</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Kollektive Kapitalanlagen und Fonds</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Strukturierte Produkte und Einstufung des Risikoprofils</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Portfolioanalyse und Berechnung von Szenarien</span>
             </div>
           </div>
@@ -446,19 +446,19 @@ import { Award, ChartPie } from 'lucide-react';
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Einkommens- und Vermögenssteuer bei Kapitalanlagen</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Steuern bei selbst bewohntem Wohneigentum</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Steuerfragen zu Säule 3a und Einkauf in die Pensionskasse</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Kapitalbezugssteuer und gestaffelter Bezug im Ruhestand</span>
             </div>
           </div>
@@ -474,19 +474,19 @@ import { Award, ChartPie } from 'lucide-react';
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Zusammenspiel der drei Säulen</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Vorsorgelücken bei Invalidität, Tod und im Alter</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Berechnung von Renten- und Kapitalszenarien</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Vorsorgevermögen in der finanziellen Gesamtplanung</span>
             </div>
           </div>
@@ -502,19 +502,19 @@ import { Award, ChartPie } from 'lucide-react';
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Versicherungswirtschaft und Versicherungsvertragsgesetz (VVG)</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Sach-, Vermögens- und Haftpflichtversicherungen</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Schnittstellen zur staatlichen und betrieblichen Sozialversicherung</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Bedarfsgerechte Deckung ohne Über- oder Unterversicherung</span>
             </div>
           </div>
@@ -530,19 +530,19 @@ import { Award, ChartPie } from 'lucide-react';
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Tragbarkeit und Belehnung nach Bankenstandards berechnen</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Grundbuchrecht, Dienstbarkeiten und Sachenrecht</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Zinsrisiken und Hypothekarmodelle (SARON oder Festhypothek)</span>
             </div>
             <div class="flex items-start gap-2 text-sm text-slate-600">
-              <span class="text-primary font-bold">✓</span>
+              <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <span>Immobilien in der Vermögens- und Nachfolgeplanung</span>
             </div>
           </div>
@@ -654,15 +654,15 @@ import { Award, ChartPie } from 'lucide-react';
             </p>
             <ul class="space-y-2 text-sm text-slate-600 pt-4 border-t border-slate-200">
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Zentraler Seminarstandort mit moderner Infrastruktur</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Direktes Feedback bei Gruppenarbeiten und Übungen</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Zeit für persönliche Gespräche mit den Dozierenden</span>
               </li>
             </ul>
@@ -687,15 +687,15 @@ import { Award, ChartPie } from 'lucide-react';
             </p>
             <ul class="space-y-2 text-sm text-slate-600 pt-4 border-t border-slate-200">
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Kernmodule und mündliche Simulation vor Ort</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Fachtheorie und Repetition im Liveunterricht online</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Zugang zu Aufzeichnungen und Skripten</span>
               </li>
             </ul>
@@ -917,19 +917,19 @@ import { Award, ChartPie } from 'lucide-react';
             </div>
             <ul class="space-y-3 text-sm text-slate-600 pt-6 border-t border-slate-100">
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>16 Ausbildungstage</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Alle Unterlagen, Skripte und Fachliteratur</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Prüfungsvorbereitung und Fallsimulationen</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-primary font-bold">✓</span>
+                <span class="text-primary font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>Persönliche Betreuung durch die Dozierenden</span>
               </li>
             </ul>

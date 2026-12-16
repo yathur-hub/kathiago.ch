@@ -1,16 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { 
-  CheckCircle2, 
-  BarChart3, 
-  ShieldCheck, 
-  ArrowRight, 
-  PlayCircle, 
-  FileText, 
-  HelpCircle, 
-  Zap,
-  TrendingUp
-} from 'lucide-react';
+import { ArrowRight, BarChart3, Check, CheckCircle2, FileText, HelpCircle, PlayCircle, ShieldCheck, TrendingUp, X, Zap } from 'lucide-react';
 ---
 
 <Layout
@@ -354,7 +344,7 @@ import {
       <div class="grid md:grid-cols-2 gap-12">
         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100">
           <h3 class="heading-card-sm text-red-600 mb-6 flex items-center gap-2">
-            <span class="w-8 h-8 bg-red-100 text-red-800 rounded-full flex items-center justify-center text-sm">✕</span>
+            <span class="w-8 h-8 bg-red-100 text-red-800 rounded-full flex items-center justify-center text-sm"><X size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
             Herkömmliche Ansätze
           </h3>
           <ul class="space-y-4">
@@ -373,7 +363,7 @@ import {
         </div>
         <div class="bg-white p-6 sm:p-8 rounded-2xl border-2 border-primary/20 shadow-lg">
           <h3 class="heading-card-sm text-emerald-700 mb-6 flex items-center gap-2">
-            <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-sm">✓</span>
+            <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-sm"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
             Assessments von Kathiago
           </h3>
           <ul class="space-y-4">

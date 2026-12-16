@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import CourseFacts from '../../../components/CourseFacts.astro';
-import { BadgePercent, BookOpen, ClipboardList, FileText, GraduationCap, ShieldCheck, Target, Users } from 'lucide-react';
+import { BadgePercent, BookOpen, Check, ClipboardList, FileText, GraduationCap, ShieldCheck, Target, Users, X } from 'lucide-react';
 ---
 
 <Layout
@@ -27,15 +27,15 @@ import { BadgePercent, BookOpen, ClipboardList, FileText, GraduationCap, ShieldC
             <p>Wer Kunden berät, muss</p>
             <ul class="list-none pl-0 space-y-3">
               <li class="flex items-center gap-3">
-                <span class="w-5 h-5 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 font-bold text-sm">✓</span>
+                <span class="w-5 h-5 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 font-bold text-sm"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>die Verhaltensregeln kennen und korrekt anwenden</span>
               </li>
               <li class="flex items-center gap-3">
-                <span class="w-5 h-5 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 font-bold text-sm">✓</span>
+                <span class="w-5 h-5 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 font-bold text-sm"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>regulatorische Pflichten im Alltag einhalten</span>
               </li>
               <li class="flex items-center gap-3">
-                <span class="w-5 h-5 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 font-bold text-sm">✓</span>
+                <span class="w-5 h-5 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 font-bold text-sm"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <span>jede Beratung lückenlos und nachvollziehbar dokumentieren</span>
               </li>
             </ul>
@@ -99,7 +99,7 @@ import { BadgePercent, BookOpen, ClipboardList, FileText, GraduationCap, ShieldC
             
             <div class="space-y-4 font-sans">
               <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">✕</span>
+                <span class="w-6 h-6 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold"><X size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <div>
                   <h4 class="text-sm text-navy">Regeln nicht gekannt</h4>
                   <p class="text-sm text-slate-500 mt-0.5">Wer die Verhaltensregeln nicht genau kennt, berät rechtlich grob fahrlässig.</p>
@@ -107,7 +107,7 @@ import { BadgePercent, BookOpen, ClipboardList, FileText, GraduationCap, ShieldC
               </div>
 
               <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">✕</span>
+                <span class="w-6 h-6 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold"><X size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <div>
                   <h4 class="text-sm text-navy">Lückenhafte Dokumentation</h4>
                   <p class="text-sm text-slate-500 mt-0.5">Ohne Aufzeichnungen lässt sich im Streitfall nichts belegen.</p>
@@ -115,7 +115,7 @@ import { BadgePercent, BookOpen, ClipboardList, FileText, GraduationCap, ShieldC
               </div>
 
               <div class="flex items-start gap-3">
-                <span class="w-6 h-6 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">✕</span>
+                <span class="w-6 h-6 rounded-full bg-red-50 text-red-700 flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold"><X size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                 <div>
                   <h4 class="text-sm text-navy">Missachtete Kundenrechte</h4>
                   <p class="text-sm text-slate-500 mt-0.5">Das FIDLEG hält die Rechte der Kunden genau fest. Verstösse haben Folgen.</p>
@@ -124,7 +124,7 @@ import { BadgePercent, BookOpen, ClipboardList, FileText, GraduationCap, ShieldC
             </div>
 
             <div class="p-4 bg-emerald-50 border border-emerald-100 rounded-xl flex items-start gap-2.5 font-sans">
-              <span class="text-emerald-700 text-sm font-bold">✓</span>
+              <span class="text-emerald-700 text-sm font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
               <p class="text-sm text-slate-600 font-medium leading-relaxed">
                 Im Kurs lernen Sie, wie Sie diese Fehler vermeiden.
               </p>

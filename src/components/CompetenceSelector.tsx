@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 
 // Define strict, clean types for state management
 type StartingPoint = 'starting' | 'insurance' | 'wealth' | 'holistic' | 'regulatory';
@@ -278,7 +279,7 @@ export default function CompetenceSelector() {
                   className="w-full text-left px-4 py-3.5 border border-slate-200 rounded-xl hover:border-primary hover:bg-slate-50/50 hover:shadow-xs hover:-translate-y-[1px] focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-150 text-slate-700 font-medium text-sm sm:text-base cursor-pointer flex justify-between items-center group"
                 >
                   <span className="group-hover:text-navy transition-colors">{option.label}</span>
-                  <span className="text-slate-500 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150">→</span>
+                  <span className="text-slate-500 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
                 </button>
               ))}
             </div>
@@ -297,7 +298,7 @@ export default function CompetenceSelector() {
                 className="text-sm font-bold text-slate-500 hover:text-primary transition-colors focus:underline outline-none flex items-center gap-1 cursor-pointer"
                 aria-label="Zurück zur vorherigen Frage"
               >
-                ← Zurück
+                <ArrowLeft size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /> Zurück
               </button>
             </div>
             <div className="space-y-2.5">
@@ -308,7 +309,7 @@ export default function CompetenceSelector() {
                   className="w-full text-left px-4 py-3.5 border border-slate-200 rounded-xl hover:border-primary hover:bg-slate-50/50 hover:shadow-xs hover:-translate-y-[1px] focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-150 text-slate-700 font-medium text-sm sm:text-base cursor-pointer flex justify-between items-center group"
                 >
                   <span className="group-hover:text-navy transition-colors">{option.label}</span>
-                  <span className="text-slate-500 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150">→</span>
+                  <span className="text-slate-500 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
                 </button>
               ))}
             </div>
@@ -332,7 +333,7 @@ export default function CompetenceSelector() {
             <ul className="space-y-2.5 py-1" aria-label="Nutzenpunkte des Programms">
               {recommendation.benefits.map((benefit, i) => (
                 <li key={i} className="flex items-start text-sm text-slate-100 leading-tight">
-                  <span className="text-accent font-bold mr-2 flex-shrink-0" aria-hidden="true">✓</span>
+                  <span className="text-accent font-bold mr-2 flex-shrink-0" aria-hidden="true"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                   <span>{benefit}</span>
                 </li>
               ))}
