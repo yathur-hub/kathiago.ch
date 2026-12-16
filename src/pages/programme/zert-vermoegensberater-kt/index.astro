@@ -1,69 +1,51 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import CourseFacts from '../../../components/CourseFacts.astro';
 import KtCurriculum from '../../../components/KtCurriculum';
+import { ArrowRight, BadgePercent, Check, Info, X } from 'lucide-react';
 ---
 
-<Layout title="Zert. Vermögensberater KT">
+<Layout
+  title="Zert. Vermögensberater KT"
+  description="Lehrgang Zert. Vermögensberater KT: 28 Lektionen Anlagekompetenz mit Fachnachweis gemäss Art. 6 FIDLEG, in Präsenz oder hybrid, für CHF 2’300."
+>
   <!-- HERO -->
-  <section class="relative bg-surface pt-20 pb-24 md:pt-28 md:pb-32 overflow-hidden">
+  <section class="relative bg-surface hero-spacing overflow-hidden">
     <!-- Decorative background -->
     <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 -skew-x-12 transform translate-x-1/4 pointer-events-none"></div>
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div class="lg:col-span-7">
-          <div class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-            Zertifikatsprogramm
-          </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-4xl xl:text-7xl font-bold mb-8 text-navy leading-[1.1] tracking-tight font-sans break-words">
-            Zert. Vermögens&shy;berater/in KT
+          <h1 class="heading-hero mb-6 text-navy">
+            Zert. <span class="keep-word">Vermögens&shy;berater/in</span> KT
           </h1>
           <p class="text-xl md:text-2xl text-primary font-medium mb-8 leading-relaxed font-sans">
-            Kompakte Anlagekompetenz im FIDLEG-Kontext – Ihr praxisorientierter Nachweis gemäss Art. 6 FIDLEG.
+            Kompakte Ausbildung in der Anlageberatung mit Fachnachweis gemäss Art. 6 FIDLEG.
           </p>
           <div class="space-y-6 text-lg text-slate-600 mb-10 leading-relaxed font-sans">
             <p>
-              Die Anforderungen an Kundenberater im Anlagebereich sind klar definiert: Es reicht nicht mehr aus, lediglich Beratungserfahrung vorzuweisen. Das Schweizer Finanzdienstleistungsgesetz (FIDLEG) fordert einen fundierten, nachweisbaren Kompetenzstand.
+              Wer Kunden zu Anlagen berät, muss sein Fachwissen belegen können. Erfahrung allein genügt nach dem Schweizer Finanzdienstleistungsgesetz (FIDLEG) nicht mehr.
             </p>
             <p class="hidden md:block">
-              Mit dem Zertifizierten Vermögensberater KT erwerben Sie diesen regulatorischen Nachweis hocheffizient – ohne unnötige akademische Umwege, fokussiert auf das Wesentliche und direkt am Beratungstisch umsetzbar.
+              Mit dem Lehrgang Zert. Vermögensberater KT erwerben Sie diesen Nachweis in kurzer Zeit. Der Unterricht konzentriert sich auf das, was Sie im Kundengespräch tatsächlich brauchen.
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-4 font-sans">
-            <a href="/kontakt/" class="btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/20 justify-center">Teilnahme anfragen</a>
-            <a href="/kontakt/" class="btn-secondary text-lg px-8 py-4 justify-center">Beratungsgespräch vereinbaren</a>
+            <a href="/kontakt/" class="btn-primary btn-lg">Teilnahme anfragen</a>
+            <a href="/kontakt/" class="btn-secondary btn-lg">Beratungsgespräch vereinbaren</a>
           </div>
         </div>
 
         <div class="lg:col-span-5">
-          <div class="bg-white p-8 md:p-10 rounded-[2rem] border border-slate-100 shadow-2xl space-y-8 relative">
-            <div class="absolute -top-4 -right-4 w-20 h-20 bg-accent/10 rounded-full blur-2xl"></div>
-            <h3 class="text-2xl font-bold text-navy font-sans">Eckdaten zum Lehrgang</h3>
-            <div class="space-y-6 font-sans">
-              <div class="flex items-center justify-between py-3 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">Dauer</span>
-                <span class="font-bold text-navy">28 Lektionen</span>
-              </div>
-              <div class="flex items-center justify-between py-3 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">Format</span>
-                <span class="font-bold text-navy">Präsenz / Hybrid</span>
-              </div>
-              <div class="flex items-center justify-between py-3 border-b border-slate-100">
-                <span class="text-slate-500 font-medium">Anerkennung</span>
-                <span class="font-bold text-navy">FIDLEG Art. 6</span>
-              </div>
-              <div class="flex items-center justify-between py-3">
-                <span class="text-slate-500 font-medium">Investition</span>
-                <span class="font-bold text-navy">CHF 2’300</span>
-              </div>
-            </div>
-            <div class="pt-4 font-sans">
-              <a href="/kontakt/" class="flex items-center justify-center w-full bg-surface text-navy p-4 rounded-xl font-bold hover:bg-slate-100 transition-colors group">
-                <span>Freie Plätze prüfen</span>
-                <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-            </div>
-          </div>
+          <CourseFacts rows={[
+            { label: 'Dauer', value: '28 Lektionen' },
+            { label: 'Format', value: 'Präsenz oder Hybrid' },
+            { label: 'Anerkennung', value: 'FIDLEG Art. 6' },
+            { label: 'Investition', value: 'CHF 2’300' },
+          ]}>
+            <a href="/kontakt/" class="btn-secondary btn-lg w-full">Freie Plätze prüfen</a>
+          </CourseFacts>
         </div>
       </div>
     </div>
@@ -72,70 +54,62 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 1: FIDLEG VERLANGT NACHWEIS – NICHT NUR ERFAHRUNG -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         
         {/* Left Content */}
         <div class="lg:col-span-7 space-y-6 max-w-3xl">
-          <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
-            Gesetzliche Rahmenbedingungen
-          </div>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy leading-tight tracking-tight font-sans">
-            FIDLEG verlangt echten Kompetenznachweis – nicht nur langjährige Erfahrung.
+          <h2 class="heading-section text-navy">
+            Das FIDLEG verlangt einen Nachweis Ihrer Fachkenntnisse
           </h2>
           <p class="text-slate-600 text-lg md:text-xl font-medium leading-relaxed font-sans">
-            Das Schweizer Finanzdienstleistungsgesetz bewertet nicht, wie viele Jahre Sie bereits in der Finanzbranche tätig sind. Es verlangt von jedem Kundenberater den formalen Nachweis hinreichender Fachkenntnisse.
+            Wie viele Jahre Sie schon in der Finanzbranche arbeiten, spielt für das Gesetz keine Rolle. Alle Kundenberater müssen formell belegen, dass ihre Fachkenntnisse ausreichen.
           </p>
           <div class="space-y-4 text-slate-600 font-sans leading-relaxed text-base">
             <p>
-              Wer im Schweizer Markt anlagebezogen berät, steht unter genauer Aufsicht. Die Pflichten zur Erfassung des Risikoprofils, zur Offenlegung von Kosten und zur bedarfsgerechten Allokation sind gesetzlich verankert.
+              Das Gesetz regelt, wie Sie das Risikoprofil erfassen, Kosten offenlegen und das Vermögen Ihrer Kunden bedarfsgerecht aufteilen.
             </p>
             <p>
-              Unser Lehrgang „Zert. Vermögensberater/in KT“ ist die exakte Antwort darauf: Er dient als kompakter Hebel, um Wissenslücken zu schliessen und Ihre Tätigkeit regulatorisch sauber abzusichern. So verbinden Sie gesetzeskonforme Sicherheit mit spürbarer, praktischer Beratungskompetenz am Tisch.
+              Im Lehrgang Zert. Vermögensberater/in KT schliessen Sie Wissenslücken und sichern Ihre Tätigkeit regulatorisch ab. Gleichzeitig gewinnen Sie Sicherheit für Ihre Beratungsgespräche.
             </p>
           </div>
           <div class="pt-4">
             <blockquote class="border-l-4 border-primary pl-6 py-2 italic text-xl md:text-2xl text-navy font-sans font-semibold">
-              „FIDLEG bewertet nicht deine Erfahrung. Es bewertet deinen nachweisbaren Kompetenzstand.“
+              «Vor dem Gesetz zählt, welche Kenntnisse Sie nachweisen können.»
             </blockquote>
           </div>
         </div>
 
         {/* Right Highlight Box */}
         <div class="lg:col-span-5">
-          <div class="bg-slate-50 border border-slate-200/60 rounded-[2.5rem] p-8 md:p-10 space-y-6 shadow-sm">
+          <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div class="text-center pb-4 border-b border-slate-200/60">
-              <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Regulatorische Kernpflichten</span>
-              <h3 class="text-xl font-extrabold text-navy font-sans">Die gesetzlichen Säulen</h3>
+              <h3 class="heading-card-sm text-navy">Was das Gesetz verlangt</h3>
             </div>
             
             <div class="space-y-4 font-sans">
               <div class="flex gap-3.5 items-start">
-                <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">01</span>
+                <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">01</span>
                 <div>
-                  <h4 class="font-bold text-navy text-sm leading-tight">Nachweisbare Fachkenntnisse</h4>
-                  <p class="text-xs text-slate-500 mt-1">Eindeutige theoretische und praktische Qualifikationen im Anlagebereich.</p>
+                  <h4 class="text-sm text-navy">Nachweisbare Fachkenntnisse</h4>
+                  <p class="text-sm text-slate-500 mt-1">Theoretische und praktische Qualifikation im Anlagebereich</p>
                 </div>
               </div>
 
               <div class="flex gap-3.5 items-start">
-                <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">02</span>
+                <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">02</span>
                 <div>
-                  <h4 class="font-bold text-navy text-sm leading-tight">Einhaltung der Verhaltensregeln</h4>
-                  <p class="text-xs text-slate-500 mt-1">Sorgfaltspflichten, Treuepflichten und Informationspflichten gegenüber Kunden.</p>
+                  <h4 class="text-sm text-navy">Einhaltung der Verhaltensregeln</h4>
+                  <p class="text-sm text-slate-500 mt-1">Sorgfalt, Treue und Information gegenüber den Kunden</p>
                 </div>
               </div>
 
               <div class="flex gap-3.5 items-start">
-                <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">03</span>
+                <span class="w-6 h-6 rounded-lg bg-primary/10 text-primary-dark flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">03</span>
                 <div>
-                  <h4 class="font-bold text-navy text-sm leading-tight">Pflicht zur Registrierung</h4>
-                  <p class="text-xs text-slate-500 mt-1">Eintragung in das Beraterregister für die rechtskonforme Ausübung.</p>
+                  <h4 class="text-sm text-navy">Pflicht zur Registrierung</h4>
+                  <p class="text-sm text-slate-500 mt-1">Eintrag ins Beraterregister, damit Sie rechtskonform beraten</p>
                 </div>
               </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-200/60 text-center text-xs text-slate-500 font-sans font-semibold">
-              Kathiago schliesst Ihre Haftungsrisiken strukturiert und zeitnah.
             </div>
           </div>
         </div>
@@ -149,78 +123,73 @@ import KtCurriculum from '../../../components/KtCurriculum';
     <div class="absolute inset-0 bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.015] pointer-events-none"></div>
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-extrabold text-primary uppercase tracking-[0.2em] mb-3 block">Bedarfsanalyse</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Für wen ist dieser Lehrgang der richtige Hebel?
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy">
+          Für wen eignet sich der Lehrgang?
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Prüfen Sie direkt selbst, ob der „Zert. Vermögensberater KT“ zu Ihrer aktuellen beruflichen Ausgangslage und Ihren Ambitionen passt.
+          So finden Sie heraus, ob der Zert. Vermögensberater KT zu Ihrer Situation und Ihren Zielen passt.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
         
         {/* Passt perfekt */}
-        <div class="bg-white border border-slate-200/80 rounded-[2.5rem] p-8 md:p-10 shadow-sm flex flex-col justify-between">
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-6">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 text-lg">✓</span>
-              <h3 class="text-xl font-extrabold text-navy font-sans">Der Lehrgang passt perfekt, wenn Sie:</h3>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 text-lg"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
+              <h3 class="heading-card-sm text-navy">Der Lehrgang passt, wenn Sie</h3>
             </div>
             
             <ul class="space-y-4 font-sans">
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0 mt-2"></span>
-                <span>Kundenberater/in bei einer Bank, Versicherung oder einem Vermögensverwalter sind.</span>
+                <span>Kunden bei einer Bank, einer Versicherung oder einem Vermögensverwalter beraten</span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0 mt-2"></span>
-                <span>Als Neueinsteiger/in oder Quereinsteiger/in eine schnelle, fundierte Anlageausbildung suchen.</span>
+                <span>neu in die Branche einsteigen und eine kompakte, fundierte Anlageausbildung suchen</span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0 mt-2"></span>
-                <span>Einen gesetzlichen Nachweis gemäss Art. 6 FIDLEG erbringen müssen.</span>
+                <span>einen gesetzlichen Nachweis gemäss Art. 6 FIDLEG erbringen müssen</span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0 mt-2"></span>
-                <span>Bestehende Kenntnisse im Anlagefonds- und Rentenbereich kompakt auffrischen wollen.</span>
+                <span>Ihr Wissen zu Anlagefonds und Renten auffrischen möchten</span>
               </li>
             </ul>
-          </div>
-          
-          <div class="pt-6 border-t border-slate-100 mt-8 text-xs text-slate-500 font-medium">
-            → Perfekt für den gezielten und schnellen Qualifikationserwerb.
           </div>
         </div>
 
         {/* Passt eher nicht */}
-        <div class="bg-white border border-slate-200/80 rounded-[2.5rem] p-8 md:p-10 shadow-sm flex flex-col justify-between">
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-6">
-              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-50 text-red-600 text-lg">✕</span>
-              <h3 class="text-xl font-extrabold text-navy font-sans">Der Lehrgang ist weniger geeignet für Sie, wenn:</h3>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-50 text-red-700 text-lg"><X size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
+              <h3 class="heading-card-sm text-navy">Der Lehrgang passt weniger, wenn Sie</h3>
             </div>
             
             <ul class="space-y-4 font-sans">
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2"></span>
-                <span>Sie bereits eine tiefgehende Wertpapier- und Anlageberatung für hochkomplexe Vermögen betreiben.</span>
+                <span>bereits sehr komplexe Vermögen zu Wertschriften und Anlagen beraten</span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2"></span>
-                <span>Sie einen vollumfänglichen, eidgenössisch anerkannten Diplomabschluss anstreben.</span>
+                <span>einen eidgenössisch anerkannten Diplomabschluss anstreben</span>
               </li>
               <li class="flex items-start gap-3 text-sm text-slate-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2"></span>
-                <span>Ihr Fokus ausschliesslich auf Nicht-Lebensversicherungen (Sach/Haftpflicht) liegt.</span>
+                <span>ausschliesslich mit Sach- und Haftpflichtversicherungen arbeiten</span>
               </li>
             </ul>
           </div>
           
           <div class="pt-6 border-t border-slate-100 mt-8">
-            <a href="/programme/vermoegensberater-iaf/" class="text-primary font-bold text-xs flex items-center gap-1 hover:translate-x-1 transition-transform font-sans">
-              Alternative: Vermögensberater IAF prüfen
+            <a href="/programme/vermoegensberater-iaf/" class="link-arrow">
+              Alternative ansehen: Vermögensberater IAF
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </a>
           </div>
@@ -233,28 +202,27 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 3: NACHWEIS GEMÄSS FIDLEG ART. 6 -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto bg-navy text-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+      <div class="max-w-4xl mx-auto bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
         <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
         <div class="absolute -top-10 -left-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl"></div>
         
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-8 space-y-6">
-            <span class="text-xs font-bold text-accent uppercase tracking-[0.25em] bg-white/10 px-3.5 py-1.5 rounded-full inline-block">Aufsichtsrechtliche Abdeckung</span>
-            <h3 class="text-3xl md:text-4xl font-extrabold tracking-tight font-sans">Nachweis gemäss FIDLEG Art. 6</h3>
+            <h3 class="heading-section">Nachweis gemäss Art. 6 FIDLEG</h3>
             <p class="text-slate-300 font-sans leading-relaxed text-base md:text-lg">
-              Dieser Lehrgang erfüllt die Anforderungen zur Nachweisbarkeit der Fachkenntnisse als Kundenberater gemäss Art. 6 FIDLEG vollumfänglich. Damit sichern Sie Ihre Beratungstätigkeit sowie Ihre Registereintragung lückenlos ab.
+              Mit dem Lehrgang weisen Sie die Fachkenntnisse nach, die Art. 6 FIDLEG von Kundenberatern verlangt. Damit erfüllen Sie auch eine Voraussetzung für den Eintrag ins Beraterregister.
             </p>
             <div class="p-4 bg-white/5 rounded-2xl border border-white/10 flex items-start gap-3">
-              <span class="text-xl">⚠️</span>
-              <p class="text-xs text-slate-300 font-sans leading-relaxed">
-                <strong>Wichtig zur Abgrenzung:</strong> Die reinen Verhaltensregeln (FIDLEG Art. 7–20) sind gesetzlich eine separate Pflicht. Sie sind nicht Bestandteil dieses Fachkenntnis-Moduls, sondern werden in unserem spezifischen Verhaltensregeln-Kurs vermittelt.
+              <Info size={20} className="shrink-0 mt-0.5 text-accent" aria-hidden="true" />
+              <p class="text-sm text-slate-300 font-sans leading-relaxed">
+                <strong>Gut zu wissen:</strong> Die Verhaltensregeln (Art. 7 bis 20 FIDLEG) sind eine eigene gesetzliche Pflicht. Wir vermitteln sie in einem separaten Kurs.
               </p>
             </div>
           </div>
 
           <div class="lg:col-span-4 flex flex-col gap-3 font-sans">
-            <a href="/programme/fidleg-verhaltensregeln/" class="bg-accent hover:bg-amber-600 text-white text-center py-4 rounded-xl font-bold transition-colors shadow-lg shadow-accent/20">Verhaltensregeln ansehen</a>
-            <a href="/kontakt/" class="bg-white/10 hover:bg-white/15 text-white text-center py-4 rounded-xl font-bold border border-white/10 transition-colors">Voraussetzungen klären</a>
+            <a href="/programme/fidleg-verhaltensregeln/" class="btn-accent w-full">Verhaltensregeln ansehen</a>
+            <a href="/kontakt/" class="btn-ghost w-full">Voraussetzungen klären</a>
           </div>
         </div>
       </div>
@@ -264,13 +232,12 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 4: CURRICULUM (KOMPAKT. FOKUSSIERT. UMSETZBAR.) -->
   <section class="section-spacing bg-surface relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-extrabold text-primary uppercase tracking-[0.2em] mb-3 block">Inhaltliches Konzept</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Kompakt. Fokussiert. Umsetzbar.
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy">
+          Das lernen Sie in 28 Lektionen
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Das Curriculum umfasst 28 kompakte Lektionen. Sie haben die Wahl zwischen zwei zeitlich flexiblen Formaten: 4 intensive Ausbildungstage vor Ort oder 8 Halbtages-Sessions im zeitsparenden Hybrid-Format.
+          Sie wählen zwischen 4 Ausbildungstagen vor Ort und 8 Halbtagen in der hybriden Variante.
         </p>
       </div>
 
@@ -281,42 +248,38 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 5: LEISTUNGSNACHWEIS -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-extrabold text-primary uppercase tracking-[0.2em] mb-3 block">Zertifizierungsprozess</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Der Leistungsnachweis: Fair und verständnisorientiert.
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy">
+          Eine Prüfung, die Ihr Verständnis testet
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Wir glauben nicht an sinnloses Auswendiglernen unter künstlichem Stress. Unsere Online-Abschlussprüfung prüft das echte Verständnis und die Fähigkeit zur Einordnung.
+          Auswendiglernen bringt Sie hier nicht weiter. Die Onlineprüfung zeigt, ob Sie die Zusammenhänge verstehen und richtig einordnen.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto font-sans">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto font-sans">
         
         {/* Step 1 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-3xl relative">
-          <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-2.5 py-1 rounded-full mb-6 inline-block">01. Format</span>
-          <h4 class="text-xl font-extrabold text-navy mb-3">Online-Fachprüfung</h4>
+        <div class="p-6 sm:p-8 bg-slate-50 border border-slate-200/50 rounded-3xl relative">
+          <h4 class="heading-card-sm text-navy mb-3">Prüfung am Computer</h4>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Die Prüfung erfolgt vollkommen digital im webbasierten Schulungssystem. Sie lösen praxisorientierte Multiple-Choice-Fragen, die typische Alltagsfälle der Beratung widerspiegeln.
+            Sie lösen die Prüfung online in unserem Schulungssystem. Die Fragen im Multiple-Choice-Format beruhen auf typischen Fällen aus der Beratung.
           </p>
         </div>
 
         {/* Step 2 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-3xl relative">
-          <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-2.5 py-1 rounded-full mb-6 inline-block">02. Rahmen</span>
-          <h4 class="text-xl font-extrabold text-navy mb-3">Nutzung von Unterlagen</h4>
+        <div class="p-6 sm:p-8 bg-slate-50 border border-slate-200/50 rounded-3xl relative">
+          <h4 class="heading-card-sm text-navy mb-3">Unterlagen erlaubt</h4>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Echtes Wissen bedeutet zu wissen, wo es steht. Deshalb ist die Nutzung sämtlicher Kursunterlagen während der Online-Prüfung gestattet („Open Book“-Konzept).
+            Im Beruf schlagen Sie auch nach. Deshalb dürfen Sie während der Prüfung sämtliche Kursunterlagen verwenden.
           </p>
         </div>
 
         {/* Step 3 */}
-        <div class="p-8 bg-slate-50 border border-slate-200/50 rounded-3xl relative">
-          <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-2.5 py-1 rounded-full mb-6 inline-block">03. Flexibilität</span>
-          <h4 class="text-xl font-extrabold text-navy mb-3">Zeitfenster nach Wahl</h4>
+        <div class="p-6 sm:p-8 bg-slate-50 border border-slate-200/50 rounded-3xl relative">
+          <h4 class="heading-card-sm text-navy mb-3">Zeitfenster nach Wahl</h4>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Kein starrer Terminzwang. Sie absolvieren Ihre Prüfung flexibel innerhalb eines vordefinierten Zeitfensters von einer Woche – genau dann, wenn Sie bereit sind.
+            Für die Prüfung steht Ihnen ein Zeitfenster von einer Woche offen. Sie starten, wenn Sie bereit sind.
           </p>
         </div>
 
@@ -327,26 +290,23 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 6: KOSTENSTRUKTUR -->
   <section class="section-spacing bg-surface relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         
         {/* Left side info */}
         <div class="lg:col-span-6 space-y-6 max-w-xl">
-          <div class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest">
-            Investition
-          </div>
-          <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy leading-tight tracking-tight font-sans">
-            Transparente Kosten ohne versteckte Gebühren.
+          <h2 class="heading-section text-navy">
+            Was der Lehrgang kostet
           </h2>
           <p class="text-slate-600 text-lg font-sans leading-relaxed">
-            Wir halten die Einstiegshürde bewusst niedrig, um Ihnen den effizienten und rechtssicheren Aufbau Ihrer Anlagekompetenz zu ermöglichen.
+            Im Preis sind der Unterricht, die Lehrmittel und die Prüfung enthalten. Versteckte Gebühren gibt es nicht.
           </p>
           
           <div class="p-5 bg-white border border-slate-200/50 rounded-2xl flex items-start gap-4 font-sans shadow-xs">
-            <span class="text-2xl shrink-0 mt-1">💎</span>
+            <BadgePercent size={24} className="shrink-0 mt-0.5 text-primary" aria-hidden="true" />
             <div>
-              <h4 class="font-bold text-navy text-sm">Kombinations-Vorteil nutzen</h4>
-              <p class="text-xs text-slate-500 mt-1">
-                Kombinieren Sie dieses Fachkenntnis-Modul mit unserem Lehrgang „Verhaltensregeln“ – wir erlassen oder übernehmen in diesem Fall Teile der Prüfungsgebühren für Sie.
+              <h4 class="text-sm text-navy">Beim Kombinieren sparen</h4>
+              <p class="text-sm text-slate-500 mt-1">
+                Wenn Sie den Lehrgang zusammen mit dem Kurs FIDLEG Verhaltensregeln buchen, übernehmen oder erlassen wir einen Teil der Prüfungsgebühren.
               </p>
             </div>
           </div>
@@ -354,34 +314,34 @@ import KtCurriculum from '../../../components/KtCurriculum';
 
         {/* Right side cost break-down card */}
         <div class="lg:col-span-6 flex justify-center">
-          <div class="w-full max-w-md bg-white border border-slate-200/80 rounded-[2.5rem] p-8 md:p-10 shadow-xl relative overflow-hidden">
+          <div class="w-full max-w-md bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
             <div class="absolute -top-10 -right-10 w-32 h-32 bg-accent/5 rounded-full blur-2xl"></div>
             
-            <h3 class="text-2xl font-extrabold text-navy font-sans mb-8">Kostenaufstellung</h3>
+            <h3 class="heading-card text-navy mb-8">Kostenaufstellung</h3>
             
             <div class="space-y-4 font-sans mb-8">
-              <div class="flex justify-between items-center py-3 border-b border-slate-100">
-                <span class="text-slate-500 font-medium text-sm">Lehrgangsgebühr (inkl. Prüfung)</span>
-                <span class="font-extrabold text-navy text-lg">CHF 2’300.-</span>
+              <div class="fact-row py-3 border-b border-slate-100">
+                <span class="text-sm">Lehrgang inkl. Prüfung</span>
+                <span class="font-bold text-navy text-lg">CHF 2’300</span>
               </div>
-              <div class="flex justify-between items-center py-3">
-                <span class="text-slate-600 font-bold text-sm">Gesamtinvestition</span>
-                <span class="font-black text-primary text-xl">CHF 2’300.-</span>
-              </div>
-            </div>
-
-            <div class="space-y-3 mb-8 text-xs text-slate-500 font-sans leading-relaxed">
-              <div class="flex items-center gap-2">
-                <span class="w-1 h-1 rounded-full bg-slate-400"></span>
-                <span>Inklusive aller Lehrmittel und Unterrichtsmaterialien</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1 h-1 rounded-full bg-slate-400"></span>
-                <span>Inklusive Zugang zur Kathiago-E-Learning-Plattform</span>
+              <div class="fact-row py-3">
+                <span class="text-sm">Total</span>
+                <span class="font-bold text-primary text-xl">CHF 2’300</span>
               </div>
             </div>
 
-            <a href="/kontakt/" class="btn-primary w-full text-center justify-center font-bold py-4 rounded-xl shadow-lg shadow-primary/10 font-sans">
+            <div class="space-y-3 mb-8 text-sm text-slate-500 font-sans leading-relaxed">
+              <div class="flex items-center gap-2">
+                <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+                <span>Alle Lehrmittel und Unterrichtsmaterialien inbegriffen</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1 h-1 rounded-full bg-slate-400"></span>
+                <span>Zugang zur Lernplattform inbegriffen</span>
+              </div>
+            </div>
+
+            <a href="/kontakt/" class="btn-primary btn-lg w-full">
               Lehrgang buchen
             </a>
           </div>
@@ -394,75 +354,71 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 7: WO STEHT DER KT IM GESAMTMODELL? (COMPARE MATRIX) -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-extrabold text-primary uppercase tracking-[0.2em] mb-3 block">Modellvergleich</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Wo steht der KT im Gesamtmodell?
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy">
+          Vermögensberater KT oder IAF?
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Es ist wichtig zu verstehen, dass der Zert. Vermögensberater KT kein Ersatz für den vollwertigen Diplomlehrgang Vermögensberater/in IAF ist, sondern eine ganz andere Funktion erfüllt.
+          Die beiden Lehrgänge haben unterschiedliche Ziele. Der KT ersetzt den Diplomlehrgang Vermögensberater/in IAF nicht.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto font-sans">
         
         {/* KT Card */}
-        <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-8 flex flex-col justify-between">
+        <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div class="space-y-6">
             <div class="pb-4 border-b border-slate-200/60">
-              <span class="text-xs font-bold text-primary uppercase tracking-wider block">Kathiago-Baustein</span>
-              <h4 class="text-2xl font-extrabold text-navy mt-1">Zert. Vermögensberater KT</h4>
+              <h4 class="heading-card text-navy mt-1">Zert. Vermögensberater KT</h4>
             </div>
 
             <ul class="space-y-3.5 text-sm text-slate-600">
               <li class="flex items-start gap-2.5">
-                <span class="text-primary text-base">➔</span>
-                <span><strong>Einstieg:</strong> Ideal für den grundlegenden, kompakten Einstieg in die Beratung.</span>
+                <span class="text-primary text-base"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
+                <span><strong>Ziel:</strong> kompakter Einstieg in die Anlageberatung</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-primary text-base">➔</span>
-                <span><strong>Regulatorik:</strong> Konzentrierter Fachkenntnisnachweis gemäss Art. 6 FIDLEG.</span>
+                <span class="text-primary text-base"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
+                <span><strong>Nachweis:</strong> Fachkenntnisse gemäss Art. 6 FIDLEG</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-primary text-base">➔</span>
-                <span><strong>Umfang:</strong> Hocheffiziente 28 Lektionen, ideal berufsbegleitend.</span>
+                <span class="text-primary text-base"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
+                <span><strong>Umfang:</strong> 28 Lektionen, berufsbegleitend</span>
               </li>
             </ul>
           </div>
 
           <div class="pt-6 mt-8 border-t border-slate-200/60">
-            <span class="text-xs font-semibold text-slate-400 block mb-3">Status</span>
-            <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1.5 rounded-full inline-block">Derzeit aktive Ausbildung</span>
+            <a href="/kontakt/" class="link-arrow">Teilnahme anfragen</a>
           </div>
         </div>
 
         {/* IAF Card */}
-        <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-8 flex flex-col justify-between">
+        <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
           <div class="space-y-6">
             <div class="pb-4 border-b border-slate-200/60">
-              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block">Diplomstufe</span>
-              <h4 class="text-2xl font-extrabold text-navy mt-1">Vermögensberater/in IAF</h4>
+              <h4 class="heading-card text-navy mt-1">Vermögensberater/in IAF</h4>
             </div>
 
             <ul class="space-y-3.5 text-sm text-slate-600">
               <li class="flex items-start gap-2.5">
-                <span class="text-slate-400 text-base">➔</span>
-                <span><strong>Analyse:</strong> Tiefgehende, wissenschaftlich fundierte Portfolioanalyse.</span>
+                <span class="text-slate-500 text-base"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
+                <span><strong>Ziel:</strong> vertiefte, wissenschaftlich fundierte Portfolioanalyse</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-slate-400 text-base">➔</span>
-                <span><strong>Diplom:</strong> Umfassender, eidgenössisch anerkannter Fachausweis.</span>
+                <span class="text-slate-500 text-base"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
+                <span><strong>Nachweis:</strong> umfassender, eidgenössisch anerkannter Fachausweis</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="text-slate-400 text-base">➔</span>
-                <span><strong>Komplexität:</strong> Geeignet für anspruchsvollere Mandate und Steuerfälle.</span>
+                <span class="text-slate-500 text-base"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
+                <span><strong>Eignung:</strong> anspruchsvollere Mandate und Steuerfälle</span>
               </li>
             </ul>
           </div>
 
           <div class="pt-6 mt-8 border-t border-slate-200/60">
-            <a href="/programme/vermoegensberater-iaf/" class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">
-              IAF-Programm ansehen
+            <a href="/programme/vermoegensberater-iaf/" class="link-arrow" aria-label="Lehrgang ansehen: IAF">
+              Lehrgang ansehen
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </a>
           </div>
@@ -475,64 +431,60 @@ import KtCurriculum from '../../../components/KtCurriculum';
   <!-- SECTION 8: WIE GEHT ES NACH DEM KT WEITER? (ROADMAP) -->
   <section class="section-spacing bg-surface relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-xs font-extrabold text-primary uppercase tracking-[0.2em] mb-3 block">Lernpfad</span>
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-navy tracking-tight font-sans">
-          Ihre Weiterbildungs-Roadmap nach dem KT.
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy">
+          Wie es nach dem KT weitergeht
         </h2>
         <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Das erworbene Zertifikat ist kein Endpunkt Ihrer beruflichen Entwicklung – es ist das ideale Zwischenplateau für weiterführende, höhere Qualifikationen.
+          Mit dem Zertifikat können Sie direkt an eine höhere Qualifikation anknüpfen.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto font-sans">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto font-sans">
         
         {/* Step 1: Vermoegensberater */}
-        <div class="bg-white border border-slate-200/80 rounded-[2.5rem] p-8 shadow-sm flex flex-col justify-between">
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
           <div class="space-y-4">
-            <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">Stufe 1</span>
-            <h4 class="text-xl font-extrabold text-navy">Vermögensberater/in IAF</h4>
+            <h4 class="heading-card-sm text-navy">Vermögensberater/in IAF</h4>
             <p class="text-sm text-slate-500 leading-relaxed">
-              Bringen Sie Ihre Anlagekenntnisse auf diplomiertes Niveau. Vertiefen Sie Portfoliomanagement und komplexe Anlageberatungen mit schweizweit anerkannter Ausstrahlungskraft.
+              Sie vertiefen Portfoliomanagement und komplexe Anlageberatung und schliessen mit einem schweizweit anerkannten Diplom ab.
             </p>
           </div>
           <div class="pt-6 border-t border-slate-100 mt-6">
-            <a href="/programme/vermoegensberater-iaf/" class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">
-              IAF-Programm entdecken
+            <a href="/programme/vermoegensberater-iaf/" class="link-arrow" aria-label="Lehrgang ansehen: Vermögensberater">
+              Lehrgang ansehen
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </a>
           </div>
         </div>
 
         {/* Step 2: Finanzberater */}
-        <div class="bg-white border border-slate-200/80 rounded-[2.5rem] p-8 shadow-sm flex flex-col justify-between">
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
           <div class="space-y-4">
-            <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">Stufe 2</span>
-            <h4 class="text-xl font-extrabold text-navy">Finanzberater/in IAF</h4>
+            <h4 class="heading-card-sm text-navy">Finanzberater/in IAF</h4>
             <p class="text-sm text-slate-500 leading-relaxed">
-              Erweitern Sie Ihr Portfolio um Ganzheitlichkeit. Verknüpfen Sie Anlagekompetenz mit Steuern, Vorsorge, Immobilien und rechtlichen Nachlassfragen.
+              Sie verbinden Ihr Anlagewissen mit Steuern, Vorsorge, Immobilien und rechtlichen Fragen rund um den Nachlass.
             </p>
           </div>
           <div class="pt-6 border-t border-slate-100 mt-6">
-            <a href="/programme/finanzberater-iaf/" class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">
-              Finanzberater-Pfad ansehen
+            <a href="/programme/finanzberater-iaf/" class="link-arrow" aria-label="Lehrgang ansehen: Finanzberater">
+              Lehrgang ansehen
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </a>
           </div>
         </div>
 
         {/* Step 3: Finanzplaner */}
-        <div class="bg-white border border-slate-200/80 rounded-[2.5rem] p-8 shadow-sm flex flex-col justify-between">
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
           <div class="space-y-4">
-            <span class="text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3 py-1 rounded-full">Stufe 3</span>
-            <h4 class="text-xl font-extrabold text-navy">Eidg. Finanzplaner/in</h4>
+            <h4 class="heading-card-sm text-navy">Eidg. Finanzplaner/in</h4>
             <p class="text-sm text-slate-500 leading-relaxed">
-              Die höchste eidgenössische Stufe für anspruchsvolle, strategische Planungen, Nachfolgeplanungen und hochvolumige Firmenkundenberatungen.
+              Die höchste Stufe, ausgerichtet auf strategische Finanzplanung, Nachfolgeregelungen und die Beratung grosser Firmenkunden.
             </p>
           </div>
           <div class="pt-6 border-t border-slate-100 mt-6">
-            <a href="/programme/eidg-finanzplaner/" class="text-primary font-bold text-sm flex items-center gap-1 hover:translate-x-1 transition-transform">
-              Meisterklasse ansehen
+            <a href="/programme/eidg-finanzplaner/" class="link-arrow" aria-label="Lehrgang ansehen: Finanzplaner">
+              Lehrgang ansehen
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </a>
           </div>
@@ -543,19 +495,19 @@ import KtCurriculum from '../../../components/KtCurriculum';
   </section>
 
   <!-- SECTION 9: KOMPETENZ BEGINNT MIT KLARHEIT -->
-  <section class="py-24 bg-navy text-white text-center relative overflow-hidden">
+  <section class="section-spacing bg-navy text-white text-center relative overflow-hidden">
     <div class="absolute inset-0 bg-primary/10 mix-blend-color-dodge pointer-events-none"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <h2 class="text-4xl md:text-5xl font-black mb-8 text-white font-sans tracking-tight">
-        Kompetenz beginnt mit Klarheit.
+      <h2 class="heading-section mb-6 text-white">
+        Holen Sie sich den Nachweis für Ihre Anlageberatung
       </h2>
       <div class="max-w-2xl mx-auto space-y-6 mb-12 text-slate-300 font-sans leading-relaxed text-base md:text-lg">
-        <p>Gute Anlageberatung beruht auf sauberer, transparenter Struktur – nicht auf blosser Meinung oder Gefühl.</p>
-        <p>Wer Schweizer Kunden kompetent und rechtssicher durch Portfoliorisiken und Produktstrukturen navigieren will, benötigt ein felsenfestes Fundament. Machen Sie den ersten Schritt zu absoluter regulatorischer Sicherheit am Tisch.</p>
+        <p>Gute Anlageberatung stützt sich auf eine saubere Analyse und lässt sich jederzeit erklären.</p>
+        <p>Im Lehrgang erwerben Sie das Wissen, um Kunden kompetent und rechtssicher zu Risiken und Produkten zu beraten.</p>
       </div>
       <div class="flex flex-col sm:flex-row justify-center gap-4 font-sans">
-        <a href="/kontakt/" class="bg-accent hover:bg-amber-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg shadow-accent/20 justify-center">Teilnahme anfragen</a>
-        <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors justify-center">Beratungsgespräch vereinbaren</a>
+        <a href="/kontakt/" class="btn-accent btn-lg">Teilnahme anfragen</a>
+        <a href="/kontakt/" class="btn-ghost btn-lg">Beratungsgespräch vereinbaren</a>
       </div>
     </div>
   </section>

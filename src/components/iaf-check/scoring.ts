@@ -121,18 +121,26 @@ export function evaluateIafCheck(answers: IafCheckAnswers): IafEvaluationResult 
 
   // 4. Personalized Result Text: DEINE AUSGANGSLAGE
   let ausgangslageText = '';
-  const roleName = current_professional_situation ? current_professional_situation : 'in der Finanzbranche';
+  // Anzeigeformen: Die Antwortwerte selbst gehen unverändert an n8n und eignen sich nicht für Fliesstext.
+  const roleSentences: Record<string, string> = {
+    'Selbstständig in der Finanzbranche': 'Du bist selbstständig in der Finanzbranche',
+    'In Ausbildung / Berufseinstieg': 'Du stehst am Anfang deiner beruflichen Laufbahn',
+    'Andere Tätigkeit': 'Du arbeitest heute in einer anderen Tätigkeit'
+  };
+  const roleSentence = current_professional_situation
+    ? roleSentences[current_professional_situation] ?? `Du arbeitest als ${current_professional_situation}`
+    : 'Du arbeitest in der Finanzbranche';
 
   if (existing_qualification === 'VBV abgeschlossen') {
-    ausgangslageText = `Du arbeitest als ${roleName} und bringst mit deinem VBV-Abschluss ein ideales Fundament mit, um deine Beratungskompetenz auf die nächste Stufe zu heben.`;
+    ausgangslageText = `${roleSentence} und bringst mit dem VBV-Abschluss eine sehr gute Grundlage für den Lehrgang mit.`;
   } else if (existing_qualification === 'VBV aktuell in Ausbildung') {
-    ausgangslageText = `Du bist als ${roleName} tätig und absolvierst aktuell die VBV-Ausbildung. Damit planst du deinen nächsten Qualifikationsschritt vorausschauend.`;
+    ausgangslageText = `${roleSentence} und absolvierst zurzeit die VBV-Ausbildung. Damit planst du frühzeitig, wie es danach weitergeht.`;
   } else if (existing_qualification === 'Andere finanzspezifische Weiterbildung') {
-    ausgangslageText = `Du bringst bereits berufliche Erfahrung als ${roleName} sowie finanzspezifische Weiterbildungskenntnisse mit, was dir den Einstieg in den IAF-Lehrgang spürbar erleichtert.`;
+    ausgangslageText = `${roleSentence} und hast bereits eine Weiterbildung im Finanzbereich absolviert. Das erleichtert dir den Einstieg in den IAF-Lehrgang.`;
   } else if (existing_qualification === 'Noch keine entsprechende Qualifikation') {
-    ausgangslageText = `Du bist aktuell als ${roleName} tätig und möchtest deine Kompetenzen im Finanzbereich strukturiert und fundiert aufbauen.`;
+    ausgangslageText = `${roleSentence} und möchtest dir fundiertes Wissen im Finanzbereich aufbauen.`;
   } else {
-    ausgangslageText = `Du bist als ${roleName} tätig und möchtest deine individuellen Weiterbildungsmöglichkeiten im Bereich der ganzheitlichen Finanzberatung prüfen.`;
+    ausgangslageText = `${roleSentence} und möchtest herausfinden, welche Weiterbildung in der Finanzberatung zu dir passt.`;
   }
 
   // 5. Personalized Result Text: DEIN ENTWICKLUNGSPOTENZIAL
@@ -142,42 +150,51 @@ export function evaluateIafCheck(answers: IafCheckAnswers): IafEvaluationResult 
   const missingTopics = allCoreTopics.filter((t) => !coveredTopics.includes(t as any));
 
   let entwicklungspotenzialText = '';
+  const goalSentences: Record<string, string> = {
+    'Meine Kunden ganzheitlicher beraten': 'Du möchtest deine Kunden ganzheitlicher beraten. ',
+    'Meine fachliche Kompetenz erweitern': 'Du möchtest dein Fachwissen erweitern. ',
+    'Den IAF-Abschluss erwerben': 'Du möchtest den IAF-Abschluss erwerben. ',
+    'Mich beruflich weiterentwickeln': 'Du möchtest dich beruflich weiterentwickeln. ',
+    'Mich auf den eidg. Finanzplaner vorbereiten': 'Du möchtest dich auf den eidg. Finanzplaner vorbereiten. ',
+    'Mein eigenes Beratungsangebot ausbauen': 'Du möchtest dein eigenes Beratungsangebot ausbauen. ',
+    'Ich orientiere mich aktuell noch': 'Du orientierst dich im Moment noch. '
+  };
   if (primary_motivation) {
-    entwicklungspotenzialText += `Dein Ziel ist es, ${primary_motivation.toLowerCase()}. `;
+    entwicklungspotenzialText += goalSentences[primary_motivation] ?? '';
   }
 
   if (coveredTopics.includes('Noch keine Beratungstätigkeit') || coveredTopics.length === 0) {
     entwicklungspotenzialText +=
-      'Mit dem Dipl. Finanzberater IAF baust du von Grund auf eine vernetzte Beratungskompetenz in den fünf Kernbereichen Vermögen, Vorsorge, Steuern, Versicherungen und Immobilien auf.';
+      'Im Lehrgang erarbeitest du dir von Grund auf Wissen zu Vermögen, Vorsorge, Steuern, Versicherungen und Immobilien.';
   } else if (missingTopics.length > 0 && missingTopics.length <= 3) {
-    entwicklungspotenzialText += `Besonders die gezielte Erweiterung um ${missingTopics.join(' und ')} kann dein heutiges Beratungsprofil entscheidend stärken und neue Beratungsmandate erschliessen.`;
+    entwicklungspotenzialText += `Wenn du dein Angebot um die folgenden Themen erweiterst, kannst du neue Mandate gewinnen: ${missingTopics.map((t) => t.replace(' / ', ' und ')).join(', ')}.`;
   } else if (coveredTopics.includes('Versicherungen') && coveredTopics.includes('Vorsorge')) {
     entwicklungspotenzialText +=
-      'Besonders die Vernetzung von Vermögen, Steuern und Immobilien kann dein heutiges Profil sinnvoll erweitern und dir ermöglichen, Kunden über die reine Risikoabsicherung hinaus ganzheitlich zu begleiten.';
+      'Mit Wissen zu Vermögen, Steuern und Immobilien ergänzt du dein heutiges Profil und kannst Kunden über die Absicherung von Risiken hinaus begleiten.';
   } else {
     entwicklungspotenzialText +=
-      'Durch die vertiefte Verknüpfung aller fünf Fachdisziplinen gewinnst du spürbar an Sicherheit in komplexen Mandaten und hebst dich klar von reinen Produktvermittlern ab.';
+      'Wenn du alle fünf Fachbereiche verbindest, gewinnst du Sicherheit in komplexen Mandaten.';
   }
 
   if (primary_motivation === 'Mich auf den eidg. Finanzplaner vorbereiten') {
     entwicklungspotenzialText +=
-      ' Der IAF-Lehrgang gilt dabei als optimale, nahtlose Vorstufe zum eidg. Diplom mit 50 % Bundesbeiträgen.';
+      ' Der IAF-Lehrgang ist eine gute Vorstufe zum eidg. Fachausweis. Der Bund kann bis zu 50 % der Kurskosten übernehmen.';
   }
 
   // 6. Personalized Result Text: DEIN NÄCHSTER SCHRITT
   let naechsterSchrittText = '';
   if (existing_qualification === 'VBV abgeschlossen') {
     naechsterSchrittText =
-      'Der Dipl. Finanzberater/in IAF passt grundsätzlich gut zu deiner Zielsetzung. Im nächsten Schritt empfehlen wir, deine Ausgangslage, die formalen Voraussetzungen und den passenden Kursstart persönlich mit Kathiago zu klären.';
+      'Der Lehrgang passt grundsätzlich gut zu deinen Zielen. Wir empfehlen dir, die Voraussetzungen und den Kursstart in einem persönlichen Gespräch mit uns zu klären.';
   } else if (
     existing_qualification === 'Noch keine entsprechende Qualifikation' ||
     existing_qualification === 'Ich bin mir nicht sicher'
   ) {
     naechsterSchrittText =
-      'Für deine aktuelle Ausgangslage sollte zuerst geprüft werden, welcher Weiterbildungsschritt für dich am sinnvollsten ist. Kathiago kann dir im persönlichen Gespräch den passenden Weg aufzeigen.';
+      'Wir sollten zuerst prüfen, welche Weiterbildung für dich am sinnvollsten ist. Im persönlichen Gespräch zeigen wir dir den passenden Weg.';
   } else {
     naechsterSchrittText =
-      'Auf Basis deiner Angaben passt der Lehrgang grundsätzlich gut zu deiner aktuellen Ausgangslage. Im persönlichen Gespräch klären wir deine Details, die Anrechnung deiner Vorkenntnisse sowie das für dich optimale Lernformat.';
+      'Nach deinen Angaben passt der Lehrgang grundsätzlich gut zu dir. Im persönlichen Gespräch klären wir deine Vorkenntnisse und das passende Format.';
   }
 
   return {
@@ -189,3 +206,14 @@ export function evaluateIafCheck(answers: IafCheckAnswers): IafEvaluationResult 
     score
   };
 }
+
+/**
+ * Anzeigetexte der Ergebniskategorien. Die Kategoriewerte selbst sind Teil des
+ * Datenvertrags mit n8n und dürfen nicht geändert werden.
+ */
+export const CATEGORY_LABELS: Record<ResultCategory, string> = {
+  'Sehr gute Ausgangslage': 'Sehr gute Ausgangslage',
+  'Gute Ausgangslage': 'Gute Ausgangslage',
+  'Grundsätzlich passend – persönliche Voraussetzungen prüfen': 'Grundsätzlich passend, Voraussetzungen persönlich klären',
+  'Ein vorgelagerter Weiterbildungsschritt könnte sinnvoll sein': 'Eine andere Weiterbildung könnte vorher sinnvoll sein'
+};

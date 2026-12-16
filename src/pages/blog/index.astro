@@ -6,10 +6,10 @@ const posts = await ContentService.getBlogPosts();
 ---
 
 <Layout title="Blog">
-  <section class="bg-surface py-20">
+  <section class="bg-surface hero-spacing">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="text-4xl md:text-6xl mb-6">Kathiago <span class="text-primary">Insights</span></h1>
-      <p class="text-xl text-slate-600 max-w-2xl">Aktuelle Analysen, News und Praxistipps für die Finanzbranche.</p>
+      <h1 class="heading-hero mb-6">Kathiago <span class="text-primary">Insights</span></h1>
+      <p class="text-xl text-slate-600 max-w-2xl">Analysen, Neuigkeiten und Tipps für die Finanzbranche.</p>
     </div>
   </section>
 
@@ -19,13 +19,10 @@ const posts = await ContentService.getBlogPosts();
         {posts.map(post => (
           <article class="card flex flex-col">
             <div class="p-6 flex-grow">
-              <div class="text-xs font-bold text-primary uppercase mb-2">{post.data.category}</div>
-              <h2 class="text-xl mb-4 hover:text-primary transition-colors">
-                <a href={`/blog/${post.data.category.toLowerCase()}/${post.data.slug || post.id}/`}>{post.data.title}</a>
-              </h2>
+              <h2 class="heading-card mb-4">{post.data.title}</h2>
               <p class="text-slate-600 text-sm mb-6">{post.data.metaDescription}</p>
             </div>
-            <div class="p-6 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+            <div class="p-6 border-t border-slate-100 flex justify-between items-center text-sm text-slate-500">
               <span>Von {post.data.author}</span>
               <span>{post.data.publishDate.toLocaleDateString('de-CH')}</span>
             </div>

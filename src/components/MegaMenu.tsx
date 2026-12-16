@@ -17,8 +17,8 @@ const menuSections = [
     title: 'Services',
     links: [
       { label: 'Firmenaufbau', href: '/services/firmenaufbau/' },
-      { label: 'FINMA-Registrierung & Regulatorik', href: '/services/finma-registrierung-regulatorik/' },
-      { label: 'Back-Office & Prozesse', href: '/services/back-office-prozesse/' },
+      { label: 'FINMA-Registrierung und Regulatorik', href: '/services/finma-registrierung-regulatorik/' },
+      { label: 'Backoffice und Prozesse', href: '/services/back-office-prozesse/' },
       { label: 'Mentoring', href: '/services/mentoring/' },
     ]
   },
@@ -106,7 +106,7 @@ export default function MegaMenu() {
         ref={triggerRef}
         onClick={toggleMenu}
         className="z-[100] p-2 text-slate-600 hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary/20 rounded-lg"
-        aria-label={isOpen ? 'Menü schließen' : 'Menü öffnen'}
+        aria-label={isOpen ? 'Menü schliessen' : 'Menü öffnen'}
         aria-expanded={isOpen}
       >
         {isOpen ? <X size={32} /> : <Menu size={32} />}
@@ -125,21 +125,21 @@ export default function MegaMenu() {
             aria-modal="true"
           >
             {/* Header inside Overlay */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between border-b border-slate-100">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between border-b border-slate-100">
               <a href="/" className="flex items-center">
-                <img src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Kathiago%20Logo%20Transparent.png" alt="Kathiago Logo" className="h-16 w-auto" />
+                <img src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Kathiago%20Logo%20Transparent.png" alt="Kathiago Logo" className="h-12 md:h-14 w-auto" />
               </a>
               {/* The button is fixed outside but we keep a placeholder or just rely on the fixed button */}
               <div className="w-8 h-8"></div> 
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-16">
                 {/* Left Column: Main Navigation Sections */}
                 <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-12">
                   {menuSections.map((section) => (
                     <div key={section.title} className="space-y-6">
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">
+                      <h3 className="text-sm text-slate-500 border-b border-slate-100 pb-2">
                         {section.title}
                       </h3>
                       <ul className="space-y-4">
@@ -161,8 +161,8 @@ export default function MegaMenu() {
 
                 {/* Right Column: CTAs & Featured */}
                 <div className="space-y-12">
-                  <div className="bg-surface p-8 rounded-3xl border border-slate-100 space-y-8">
-                    <h3 className="text-xl font-bold text-navy">Die Köpfe dahinter</h3>
+                  <div className="bg-surface p-6 sm:p-8 rounded-3xl border border-slate-100 space-y-8">
+                    <h3 className="heading-card-sm text-navy">Die Köpfe dahinter</h3>
                     <div className="space-y-6">
                       <div className="flex items-center space-x-4">
                         <img src="https://cuirapartners.ch/wp-content/uploads/2025/01/4.png" alt="Kathir" className="w-20 h-20 rounded-full object-cover" />
@@ -183,9 +183,9 @@ export default function MegaMenu() {
                     </div>
                   </div>
 
-                  <div className="p-8 bg-navy text-white rounded-3xl space-y-4">
-                    <h4 className="font-bold">Beratung benötigt?</h4>
-                    <p className="text-sm text-slate-400">Sprechen Sie mit unseren Experten über Ihre individuelle Weiterbildung.</p>
+                  <div className="p-6 sm:p-8 bg-navy text-white rounded-3xl space-y-4">
+                    <h4 className="">Welcher Lehrgang passt?</h4>
+                    <p className="text-sm text-slate-400">Wir beraten Sie gerne persönlich zu Ihrer Weiterbildung.</p>
                     <a href="/kontakt/" className="inline-flex items-center text-accent font-bold hover:underline">
                       Kontakt aufnehmen <ArrowRight size={16} className="ml-2" />
                     </a>

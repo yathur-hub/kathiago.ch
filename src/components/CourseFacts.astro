@@ -1,0 +1,26 @@
+---
+interface Props {
+  title?: string;
+  rows: { label: string; value: string; note?: string }[];
+}
+
+const { title = 'Eckdaten zum Lehrgang', rows } = Astro.props;
+---
+
+<aside class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-xl">
+  <h2 class="heading-card text-navy mb-4">{title}</h2>
+  <dl class="divide-y divide-slate-100">
+    {rows.map((row) => (
+      <div class="fact-row py-4">
+        <dt>{row.label}</dt>
+        <dd>
+          {row.value}
+          {row.note && <span class="block text-sm font-normal text-slate-500">{row.note}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <div class="mt-6">
+    <slot />
+  </div>
+</aside>

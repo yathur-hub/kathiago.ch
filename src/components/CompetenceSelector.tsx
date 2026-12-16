@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 
 // Define strict, clean types for state management
 type StartingPoint = 'starting' | 'insurance' | 'wealth' | 'holistic' | 'regulatory';
@@ -31,7 +32,7 @@ const GOAL_OPTIONS: QuestionOption<Goal>[] = [
   { id: 'regulatory_safety', label: 'Regulatorisch sicher handeln' },
   { id: 'skills_expansion', label: 'Beratungskompetenz ausbauen' },
   { id: 'complex_mandates', label: 'Komplexere Mandate betreuen' },
-  { id: 'next_step', label: 'Beruflichen nächsten Schritt planen' },
+  { id: 'next_step', label: 'Den nächsten beruflichen Schritt planen' },
 ];
 
 const DECISION_LOGIC: Record<StartingPoint, Record<Goal, string>> = {
@@ -76,71 +77,71 @@ const RECOMMENDATIONS: Record<string, ProgramRecommendation> = {
   vbv: {
     id: 'vbv',
     title: 'Versicherungsvermittler VBV',
-    description: 'Die passende Grundlage für professionelle Versicherungsvermittlung und regulatorische Sicherheit.',
+    description: 'Der anerkannte Einstieg in die Versicherungsvermittlung.',
     benefits: [
       'Praxisnahe Prüfungsvorbereitung',
       'Fachliche Grundlage für Versicherungsberatung',
-      'Relevanz für Vermittlung und Kundenberatung',
+      'Direkt anwendbar in der Kundenberatung',
     ],
-    ctaText: 'Programm ansehen',
+    ctaText: 'Lehrgang ansehen',
     link: '/programme/versicherungsvermittler-vbv/',
   },
   kt: {
     id: 'kt',
     title: 'Vermögensberater KT',
-    description: 'Für Berater, die Anlagekompetenz im FIDLEG-Kontext aufbauen und Vermögensfragen strukturierter begleiten möchten.',
+    description: 'Für Berater, die ihr Anlagewissen ausbauen und den Nachweis gemäss FIDLEG erbringen möchten.',
     benefits: [
       'Anlagekompetenz praxisnah vertiefen',
-      'FIDLEG-Kontext verstehen',
-      'Vermögensberatung professioneller strukturieren',
+      'Vorgaben des FIDLEG verstehen',
+      'Vermögensberatung klar strukturieren',
     ],
-    ctaText: 'Programm ansehen',
+    ctaText: 'Lehrgang ansehen',
     link: '/programme/zert-vermoegensberater-kt/',
   },
   fidleg: {
     id: 'fidleg',
     title: 'FIDLEG Verhaltensregeln',
-    description: 'Für Berater, die regulatorische Sicherheit im Kundengespräch, bei Informationspflichten und in der Dokumentation benötigen.',
+    description: 'Für Berater, die ihre gesetzlichen Pflichten im Kundengespräch und in der Dokumentation sicher erfüllen möchten.',
     benefits: [
       'Verhaltensregeln sicher anwenden',
       'Informationspflichten verstehen',
-      'Dokumentation und Rechenschaft stärken',
+      'Beratungen korrekt dokumentieren',
     ],
-    ctaText: 'Programm ansehen',
+    ctaText: 'Lehrgang ansehen',
     link: '/programme/fidleg-verhaltensregeln/',
   },
   iaf: {
     id: 'iaf',
     title: 'Finanzberater IAF',
-    description: 'Für Berater, die ganzheitlicher arbeiten und ihre Kompetenzen in Vorsorge, Versicherung, Vermögen, Steuern und Immobilienfinanzierung ausbauen möchten.',
+    description: 'Für Berater, die ihre Kunden zu Vorsorge, Versicherung, Vermögen, Steuern und Immobilien umfassend beraten möchten.',
     benefits: [
-      'Breite Finanzberatung aufbauen',
-      'Anerkannten Abschluss anstreben',
-      'Beratungskompetenz systematisch erweitern',
+      'Fünf Fachbereiche verbinden',
+      'Anerkannten Abschluss erwerben',
+      'Beratung Schritt für Schritt ausbauen',
     ],
-    ctaText: 'Programm ansehen',
+    ctaText: 'Lehrgang ansehen',
     link: '/programme/finanzberater-iaf/',
   },
   planer: {
     id: 'planer',
     title: 'Eidg. Finanzplaner',
-    description: 'Für erfahrene Berater, die komplexe Lebenssituationen, Pensionierung, Vermögensstrukturierung, Steuern und Nachlass professionell begleiten möchten.',
+    description: 'Für erfahrene Berater, die Kunden auch bei Pensionierung, Nachlass und komplexen Vermögensfragen begleiten möchten.',
     benefits: [
       'Komplexe Mandate begleiten',
-      'Lebenszyklusplanung vertiefen',
-      'Höhere fachliche Qualifikation erreichen',
+      'Planung über alle Lebensphasen vertiefen',
+      'Eidgenössischen Fachausweis anstreben',
     ],
-    ctaText: 'Programm ansehen',
+    ctaText: 'Lehrgang ansehen',
     link: '/programme/eidg-finanzplaner/',
   },
   strategiegespraech: {
     id: 'strategiegespraech',
     title: 'Strategiegespräch',
-    description: 'Ihre Ausgangslage ist individuell. In einem kurzen Gespräch klären wir, welcher Bildungsweg fachlich, regulatorisch und beruflich am besten passt.',
+    description: 'In einem kurzen Gespräch klären wir, welcher Bildungsweg zu Ihrer Situation und Ihren Zielen passt.',
     benefits: [
       'Persönliche Ausgangslage klären',
       'Passenden Bildungsweg bestimmen',
-      'Nächsten Schritt strukturiert planen',
+      'Nächsten Schritt planen',
     ],
     ctaText: 'Strategiegespräch buchen',
     link: '/kontakt/',
@@ -252,14 +253,14 @@ export default function CompetenceSelector() {
         {/* HEADER */}
         {step !== 3 && (
           <div className="space-y-2">
-            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-navy">
-              Ihr nächster Kompetenzschritt
+            <h3 className="heading-card text-navy">
+              Welcher Lehrgang passt zu Ihnen?
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Beantworten Sie zwei kurze Fragen und erhalten Sie eine passende Empfehlung aus unseren Bildungsprogrammen.
+              Beantworten Sie zwei kurze Fragen. Wir empfehlen Ihnen den passenden Lehrgang.
             </p>
-            <p className="text-xs text-slate-400 font-medium">
-              Orientierung in weniger als einer Minute. Ohne Anmeldung.
+            <p className="text-sm text-slate-500">
+              Dauert weniger als eine Minute, ohne Anmeldung.
             </p>
           </div>
         )}
@@ -267,9 +268,9 @@ export default function CompetenceSelector() {
         {/* STEP 1: Starting point */}
         {step === 1 && (
           <div className="space-y-4 animate-fade-in">
-            <label className="block text-xs font-bold uppercase tracking-wider text-primary">
-              Frage 1: Wo stehen Sie heute?
-            </label>
+            <p className="font-semibold text-navy">
+              1. Wo stehen Sie heute?
+            </p>
             <div className="space-y-2.5">
               {STARTING_OPTIONS.map((option) => (
                 <button
@@ -278,7 +279,7 @@ export default function CompetenceSelector() {
                   className="w-full text-left px-4 py-3.5 border border-slate-200 rounded-xl hover:border-primary hover:bg-slate-50/50 hover:shadow-xs hover:-translate-y-[1px] focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-150 text-slate-700 font-medium text-sm sm:text-base cursor-pointer flex justify-between items-center group"
                 >
                   <span className="group-hover:text-navy transition-colors">{option.label}</span>
-                  <span className="text-slate-300 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150">→</span>
+                  <span className="text-slate-500 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
                 </button>
               ))}
             </div>
@@ -289,15 +290,15 @@ export default function CompetenceSelector() {
         {step === 2 && (
           <div className="space-y-4 animate-fade-in">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-primary">
-                Frage 2: Was ist Ihr nächstes Ziel?
-              </label>
+              <p className="font-semibold text-navy">
+                2. Was ist Ihr nächstes Ziel?
+              </p>
               <button
                 onClick={handleBack}
-                className="text-xs font-bold text-slate-500 hover:text-primary transition-colors focus:underline outline-none flex items-center gap-1 cursor-pointer"
+                className="text-sm font-bold text-slate-500 hover:text-primary transition-colors focus:underline outline-none flex items-center gap-1 cursor-pointer"
                 aria-label="Zurück zur vorherigen Frage"
               >
-                ← Zurück
+                <ArrowLeft size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /> Zurück
               </button>
             </div>
             <div className="space-y-2.5">
@@ -308,7 +309,7 @@ export default function CompetenceSelector() {
                   className="w-full text-left px-4 py-3.5 border border-slate-200 rounded-xl hover:border-primary hover:bg-slate-50/50 hover:shadow-xs hover:-translate-y-[1px] focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all duration-150 text-slate-700 font-medium text-sm sm:text-base cursor-pointer flex justify-between items-center group"
                 >
                   <span className="group-hover:text-navy transition-colors">{option.label}</span>
-                  <span className="text-slate-300 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150">→</span>
+                  <span className="text-slate-500 group-hover:text-primary transition-colors text-lg transform group-hover:translate-x-1 duration-150"><ArrowRight size={16} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" /></span>
                 </button>
               ))}
             </div>
@@ -319,10 +320,7 @@ export default function CompetenceSelector() {
         {step === 3 && recommendation && (
           <div className="space-y-5 animate-fade-in text-white">
             <div className="space-y-1">
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-accent bg-accent/10 py-1 px-3.5 rounded-full">
-                Empfohlener nächster Schritt
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1 pt-1">
+              <h3 className="heading-section text-white mt-1 pt-1">
                 {recommendation.title}
               </h3>
             </div>
@@ -335,7 +333,7 @@ export default function CompetenceSelector() {
             <ul className="space-y-2.5 py-1" aria-label="Nutzenpunkte des Programms">
               {recommendation.benefits.map((benefit, i) => (
                 <li key={i} className="flex items-start text-sm text-slate-100 leading-tight">
-                  <span className="text-accent font-bold mr-2 flex-shrink-0" aria-hidden="true">✓</span>
+                  <span className="text-accent font-bold mr-2 flex-shrink-0" aria-hidden="true"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -349,7 +347,7 @@ export default function CompetenceSelector() {
                   recommended_program: recommendation.id,
                   cta_clicked: 'programm_ansehen',
                 })}
-                className="w-full text-center px-6 py-3.5 rounded-xl font-bold text-sm bg-accent text-white hover:bg-accent-dark active:scale-[0.99] transition-all flex items-center justify-center gap-1 shadow-md shadow-accent/20"
+                className="w-full text-center px-6 py-3.5 rounded-xl font-bold text-sm bg-accent text-navy hover:bg-amber-400 active:scale-[0.99] transition-all flex items-center justify-center gap-1 shadow-md shadow-accent/20"
               >
                 {recommendation.ctaText}
               </a>
@@ -370,7 +368,7 @@ export default function CompetenceSelector() {
             </div>
 
             {/* Bottom Actions */}
-            <div className="flex flex-col gap-3 items-center pt-3 border-t border-white/10 text-xs">
+            <div className="flex flex-col gap-3 items-center pt-3 border-t border-white/10 text-sm">
               <button
                 onClick={handleReset}
                 className="text-slate-300 hover:text-white transition-colors underline focus:ring-1 focus:ring-accent outline-none cursor-pointer"
@@ -382,7 +380,7 @@ export default function CompetenceSelector() {
                 href="/programme/"
                 className="text-slate-400 hover:text-white transition-colors focus:ring-1 focus:ring-accent outline-none font-medium mt-1"
               >
-                Alle Bildungsprogramme ansehen
+                Alle Lehrgänge ansehen
               </a>
             </div>
           </div>

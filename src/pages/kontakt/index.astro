@@ -1,36 +1,40 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { Mail, Phone } from 'lucide-react';
 import ContactForm from '../../components/ContactForm';
 ---
 
-<Layout title="Kontakt">
+<Layout
+  title="Kontakt"
+  description="Kontaktieren Sie Kathiago bei Fragen zu Lehrgängen, Zulassung, Terminen oder Schulungen für Ihr Unternehmen."
+>
   <section class="section-spacing">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
         <div>
-          <h1 class="text-4xl md:text-6xl mb-6">Lassen Sie uns <span class="text-primary">sprechen</span>.</h1>
+          <h1 class="heading-hero mb-6">Lassen Sie uns <span class="text-primary">sprechen</span>.</h1>
           <p class="text-xl text-slate-600 mb-10">
-            Haben Sie Fragen zu unseren Programmen oder benötigen Sie eine massgeschneiderte Lösung für Ihr Unternehmen? Wir sind für Sie da.
+            Haben Sie Fragen zu unseren Lehrgängen oder möchten Sie Ihr Team weiterbilden? Wir helfen Ihnen gerne weiter.
           </p>
           
           <div class="space-y-6">
             <div class="flex items-center space-x-4">
-              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
-                &phone;
+              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark">
+                <Phone size={18} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" />
               </div>
               <span class="font-medium">+41 78 900 88 10</span>
             </div>
             <div class="flex items-center space-x-4">
-              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
-                &commat;
+              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark">
+                <Mail size={18} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" />
               </div>
               <span class="font-medium">info@kathiago.ch</span>
             </div>
           </div>
         </div>
         
-        <div class="card p-8 bg-surface">
-          <h2 class="text-2xl mb-6">Kontaktformular</h2>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h2 class="heading-card mb-6">Kontaktformular</h2>
           <ContactForm client:load />
         </div>
       </div>
