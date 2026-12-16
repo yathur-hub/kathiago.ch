@@ -1,73 +1,52 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import CourseFacts from '../../../components/CourseFacts.astro';
 ---
 
-<Layout title="Vermögensberater/in IAF">
+<Layout
+  title="Vermögensberater/in IAF"
+  description="Lehrgang Vermögensberater/in IAF: 28 Lektionen vertiefte Anlagekompetenz im Kontext des FIDLEG, in Präsenz oder hybrid, für CHF 2’150."
+>
   <!-- 1. HERO -->
-  <section class="relative bg-surface pt-20 pb-24 md:pt-28 md:pb-32 overflow-hidden">
+  <section class="relative bg-surface hero-spacing overflow-hidden">
     <!-- Decorative background -->
     <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 -skew-x-12 transform translate-x-1/4 pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div class="lg:col-span-7">
-          <div class="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-            Programm
-          </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-4xl xl:text-7xl font-bold mb-8 text-navy leading-[1.1] tracking-tight break-words">
-            Vermögens&shy;berater/in IAF
+          <h1 class="heading-hero mb-6 text-navy">
+            <span class="keep-word">Vermögens&shy;berater/in</span> IAF
           </h1>
           <p class="text-xl md:text-2xl text-primary font-medium mb-8 leading-relaxed">
-            Vertiefte Anlagekompetenz im FIDLEG-Kontext – analytisch, strukturiert und regulatorisch fundiert.
+            Vertiefte Ausbildung in der Anlageberatung, fachlich fundiert und auf das FIDLEG abgestimmt.
           </p>
           <div class="space-y-6 text-lg text-slate-600 mb-10 leading-relaxed">
             <p>
-              Anlageberatung ist kein Verkaufsgespräch.
-              Sie ist eine strukturierte Analyseentscheidung unter Berücksichtigung von Risiko, Rendite, Liquidität, Steuerfolgen und regulatorischen Rahmenbedingungen.
+              Eine gute Anlageempfehlung berücksichtigt Risiko, Rendite, Liquidität, Steuern und die gesetzlichen Vorgaben.
             </p>
             <p>
-              Seit Inkrafttreten des Finanzdienstleistungsgesetzes (FIDLEG) ist klar:
-              Anlageberatung erfordert nicht nur Produktkenntnis, sondern dokumentationsfähige Fachkompetenz.
+              Seit das Finanzdienstleistungsgesetz (FIDLEG) in Kraft ist, müssen Sie Ihr Fachwissen zudem belegen und Ihre Beratung dokumentieren können.
             </p>
             <p class="hidden md:block">
-              Der Lehrgang Vermögensberater/in IAF vermittelt genau diese analytische Tiefe – mit klarer Systematik und sauberer Einordnung im regulatorischen Umfeld.
+              Im Lehrgang Vermögensberater/in IAF lernen Sie, Anlagen systematisch zu analysieren und regulatorisch richtig einzuordnen.
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-4">
-            <a href="/kontakt/" class="btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/20">Teilnahme anfragen</a>
-            <a href="/kontakt/" class="btn-secondary text-lg px-8 py-4">Weiterbildungsstrategie besprechen</a>
+            <a href="/kontakt/" class="btn-primary btn-lg">Teilnahme anfragen</a>
+            <a href="/kontakt/" class="btn-secondary btn-lg">Beratungsgespräch vereinbaren</a>
           </div>
         </div>
 
         <div class="lg:col-span-5">
-          <div class="bg-white p-8 md:p-10 rounded-[2rem] border border-slate-100 shadow-2xl space-y-8 relative">
-            <div class="absolute -top-4 -right-4 w-20 h-20 bg-accent/10 rounded-full blur-2xl"></div>
-            <h3 class="text-2xl font-bold text-navy">Eckdaten zum Lehrgang</h3>
-            <div class="space-y-6">
-              <div class="flex items-center justify-between py-3 border-b border-slate-100">
-                <span class="text-slate-500">Dauer</span>
-                <span class="font-bold text-navy">28 Lektionen</span>
-              </div>
-              <div class="flex items-center justify-between py-3 border-b border-slate-100">
-                <span class="text-slate-500">Format</span>
-                <span class="font-bold text-navy">Präsenz / Hybrid</span>
-              </div>
-              <div class="flex items-center justify-between py-3 border-b border-slate-100">
-                <span class="text-slate-500">Anerkennung</span>
-                <span class="font-bold text-navy">IAF / FIDLEG</span>
-              </div>
-              <div class="flex items-center justify-between py-3">
-                <span class="text-slate-500">Investition</span>
-                <span class="font-bold text-navy">CHF 2’150</span>
-              </div>
-            </div>
-            <div class="pt-4">
-              <a href="/kontakt/" class="flex items-center justify-center w-full bg-surface text-navy p-4 rounded-xl font-bold hover:bg-slate-100 transition-colors group">
-                <span>Jetzt Platz prüfen</span>
-                <svg class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </a>
-            </div>
-          </div>
+          <CourseFacts rows={[
+            { label: 'Dauer', value: '28 Lektionen' },
+            { label: 'Format', value: 'Präsenz oder Hybrid' },
+            { label: 'Anerkennung', value: 'IAF / FIDLEG' },
+            { label: 'Investition', value: 'CHF 2’150' },
+          ]}>
+            <a href="/kontakt/" class="btn-secondary btn-lg w-full">Freie Plätze prüfen</a>
+          </CourseFacts>
         </div>
       </div>
     </div>
@@ -77,10 +56,10 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">Anlageberatung braucht Struktur – nicht Meinungen.</h2>
+        <h2 class="heading-section mb-6 text-navy">Warum Anlageberatung eine klare Methode braucht</h2>
         <div class="space-y-6 text-slate-600 mb-12">
-          <p>Die Herausforderung moderner Anlageberatung liegt nicht in der Vielzahl von Produkten. Sie liegt in der strukturierten Einordnung.</p>
-          <p>Berater müssen:</p>
+          <p>Es gibt unzählige Anlageprodukte. Anspruchsvoll ist es, sie richtig einzuordnen.</p>
+          <p>Berater müssen</p>
           <ul class="list-disc pl-5 space-y-2">
             <li>Risikoprofile korrekt erstellen</li>
             <li>Anlageklassen differenziert bewerten</li>
@@ -89,11 +68,11 @@ import Layout from '../../../layouts/Layout.astro';
             <li>regulatorische Vorgaben berücksichtigen</li>
             <li>Anlageentscheide nachvollziehbar dokumentieren</li>
           </ul>
-          <p>Der Vermögensberater IAF vertieft genau diese Kompetenz.</p>
-          <p>Er ersetzt keine Erfahrung. Er strukturiert sie.</p>
+          <p>Diese Fähigkeiten vertiefen Sie im Lehrgang.</p>
+          <p>Ihre Erfahrung bleibt wertvoll, und Sie lernen, sie systematisch einzusetzen.</p>
         </div>
         <blockquote class="border-l-4 border-primary pl-6 py-2 italic text-2xl text-navy font-display">
-          „Kompetente Anlageberatung beginnt mit Analyse – nicht mit Produktpräferenz.“
+          «Kompetente Anlageberatung beginnt mit der Analyse.»
         </blockquote>
       </div>
     </div>
@@ -103,19 +82,19 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">Für wen ist dieser Lehrgang geeignet?</h2>
+        <h2 class="heading-section mb-6 text-navy">Für wen eignet sich der Lehrgang?</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Der Vermögensberater IAF richtet sich an:</p>
+          <p>Der Lehrgang richtet sich an</p>
           <ul class="list-disc pl-5 space-y-2">
             <li>Finanzberater mit Anlagefokus</li>
             <li>Kundenberater in Banken oder Vermögensverwaltungen</li>
             <li>Absolventen des Finanzberater IAF</li>
-            <li>Selbständige mit Schwerpunkt Vermögensberatung</li>
+            <li>Selbstständige mit Schwerpunkt Vermögensberatung</li>
           </ul>
-          <p>Er eignet sich für Berater, die ihre Anlagekompetenz vertiefen und im FIDLEG-Kontext professionell absichern möchten.</p>
-          <p>Nicht geeignet ist er für reine Einsteiger ohne grundlegende Beratungserfahrung.</p>
+          <p>Er passt, wenn Sie Ihr Anlagewissen vertiefen und Ihre Beratung nach den Vorgaben des FIDLEG absichern möchten.</p>
+          <p>Für Einsteiger ohne Beratungserfahrung ist er nicht geeignet.</p>
         </div>
-        <a href="/kontakt/" class="btn-primary">Passende Weiterbildung prüfen</a>
+        <a href="/kontakt/" class="btn-primary">Passende Weiterbildung finden</a>
       </div>
     </div>
   </section>
@@ -123,16 +102,16 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 4. KOMPETENZPROFIL NACH ABSCHLUSS -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-8 text-navy">Welche Kompetenzen du entwickelst</h2>
+      <h2 class="heading-section mb-6 text-navy">Was Sie lernen</h2>
       <div class="max-w-3xl space-y-6 text-slate-600 mb-12">
-        <p>Nach Abschluss des Lehrgangs verfügst du über vertiefte Kenntnisse in der Analyse und Beurteilung von Anlageinstrumenten und Portfolios.</p>
-        <p>Die Kompetenzbereiche gliedern sich wie folgt:</p>
+        <p>Nach dem Lehrgang können Sie Anlageinstrumente und Portfolios fundiert analysieren und beurteilen.</p>
+        
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
         <!-- 1. Zinsanlagen -->
-        <div class="card p-8 bg-surface">
-          <h3 class="text-xl font-bold mb-4 text-primary">1. Zinsanlagen</h3>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h3 class="heading-card-sm mb-4 text-primary">1. Zinsanlagen</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
             <li>Obligationenarten</li>
             <li>Zinsusancen</li>
@@ -141,8 +120,8 @@ import Layout from '../../../layouts/Layout.astro';
           </ul>
         </div>
         <!-- 2. Aktienanlagen -->
-        <div class="card p-8 bg-surface">
-          <h3 class="text-xl font-bold mb-4 text-primary">2. Aktienanlagen</h3>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h3 class="heading-card-sm mb-4 text-primary">2. Aktienanlagen</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
             <li>Bewertung von Aktien</li>
             <li>Bezugsrechte berechnen</li>
@@ -151,39 +130,39 @@ import Layout from '../../../layouts/Layout.astro';
           </ul>
         </div>
         <!-- 3. Alternative Anlagen -->
-        <div class="card p-8 bg-surface">
-          <h3 class="text-xl font-bold mb-4 text-primary">3. Alternative Anlagen</h3>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h3 class="heading-card-sm mb-4 text-primary">3. Alternative Anlagen</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
             <li>Struktur und Charakteristik</li>
-            <li>Risiko-/Rendite-Profile</li>
+            <li>Risiko und Rendite</li>
             <li>Abgrenzung zu klassischen Anlageformen</li>
           </ul>
         </div>
         <!-- 4. Kollektive Kapitalanlagen -->
-        <div class="card p-8 bg-surface">
-          <h3 class="text-xl font-bold mb-4 text-primary">4. Kollektive Kapitalanlagen</h3>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h3 class="heading-card-sm mb-4 text-primary">4. Kollektive Kapitalanlagen</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
             <li>Fondsarten</li>
             <li>Kostenstrukturen</li>
             <li>Fondsanalyse</li>
-            <li>Einordnung in Asset Allocation</li>
+            <li>Einordnung in die Asset Allocation</li>
           </ul>
         </div>
         <!-- 5. Strukturierte Produkte -->
-        <div class="card p-8 bg-surface">
-          <h3 class="text-xl font-bold mb-4 text-primary">5. Strukturierte Produkte</h3>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h3 class="heading-card-sm mb-4 text-primary">5. Strukturierte Produkte</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
             <li>Grundlagen</li>
-            <li>Pay-Off-Diagramme verstehen</li>
+            <li>Auszahlungsdiagramme verstehen</li>
             <li>Risikocharakteristika</li>
             <li>Praxisbeispiele</li>
           </ul>
         </div>
         <!-- 6. Portfolioanalyse -->
-        <div class="card p-8 bg-surface">
-          <h3 class="text-xl font-bold mb-4 text-primary">6. Portfolioanalyse</h3>
+        <div class="card p-6 sm:p-8 bg-surface">
+          <h3 class="heading-card-sm mb-4 text-primary">6. Portfolioanalyse</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
-            <li>Risikoprofil-Erstellung</li>
+            <li>Risikoprofil erstellen</li>
             <li>Asset Allocation</li>
             <li>Kostenarten</li>
             <li>Allgemeine Berechnungen</li>
@@ -191,7 +170,6 @@ import Layout from '../../../layouts/Layout.astro';
           </ul>
         </div>
       </div>
-      <p class="text-slate-600 max-w-3xl">Ziel ist nicht Produktkenntnis. Ziel ist analytische Klarheit.</p>
     </div>
   </section>
 
@@ -199,19 +177,19 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">FIDLEG als Rahmen – nicht als Hindernis</h2>
+        <h2 class="heading-section mb-6 text-navy">Das FIDLEG in der Anlageberatung</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Anlageberatung unterliegt klaren regulatorischen Vorgaben.</p>
-          <p>Berater müssen:</p>
+          <p>Für die Anlageberatung gelten klare gesetzliche Vorgaben.</p>
+          <p>Berater müssen</p>
           <ul class="list-disc pl-5 space-y-2">
             <li>Verhaltensregeln einhalten</li>
             <li>Kundeneignung prüfen</li>
             <li>Dokumentationspflichten erfüllen</li>
             <li>Informationspflichten beachten</li>
           </ul>
-          <p>Der Vermögensberater IAF integriert diese regulatorische Perspektive in die fachliche Ausbildung.</p>
-          <p>FIDLEG wird nicht isoliert gelehrt – es wird im Kontext realer Anlageberatung eingeordnet.</p>
-          <p>Das schafft Sicherheit im Beratungsprozess.</p>
+          <p>Diese Pflichten sind Teil des Fachunterrichts.</p>
+          <p>Wir behandeln sie anhand realer Beratungssituationen, damit Sie im Alltag sicher damit umgehen.</p>
+          
         </div>
       </div>
     </div>
@@ -221,22 +199,22 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">28 Lektionen mit klarer Systematik</h2>
+        <h2 class="heading-section mb-6 text-navy">So sind die 28 Lektionen aufgebaut</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Der Lehrgang umfasst 28 Lektionen.</p>
+          <p>Sie wählen zwischen zwei Varianten:</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li>Variante 1: 4 Ausbildungstage à 7 Lektionen</li>
-            <li>Variante 2: 8 Sessions à 3.5 Lektionen</li>
+            <li>4 Ausbildungstage à 7 Lektionen</li>
+            <li>8 Halbtage à 3.5 Lektionen</li>
           </ul>
-          <p>Die Struktur folgt vier inhaltlichen Blöcken:</p>
+          <p>Der Stoff ist in vier Blöcke gegliedert:</p>
           <ul class="list-disc pl-5 space-y-2">
             <li>Risikoprofil, Obligationen, Aktien, Kennziffern</li>
             <li>Kollektive Kapitalanlagen, Kostenarten, Asset Allocation</li>
-            <li>Strukturierte Produkte, Pay-Off-Diagramme, Berechnungen</li>
-            <li>FIDLEG-Einordnung, Praxisbeispiele, Prüfungsvorbereitung</li>
+            <li>Strukturierte Produkte, Auszahlungsdiagramme, Berechnungen</li>
+            <li>Einordnung des FIDLEG, Praxisbeispiele, Prüfungsvorbereitung</li>
           </ul>
-          <p>Repetition ist fester Bestandteil.</p>
-          <p>Der Fokus liegt auf Verständnis – nicht auf isolierter Theorie.</p>
+          <p>Repetitionen gehören fest dazu.</p>
+          <p>Wir legen Wert darauf, dass Sie die Zusammenhänge verstehen.</p>
         </div>
       </div>
     </div>
@@ -246,10 +224,10 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">Leistungsnachweis</h2>
+        <h2 class="heading-section mb-6 text-navy">Leistungsnachweis</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Der Leistungsnachweis erfolgt durch eine Online-Prüfung (Multiple-Choice), durchgeführt durch die IAF.</p>
-          <p>Das Benützen von Schulungsunterlagen ist erlaubt.</p>
+          <p>Die IAF führt die Prüfung online durch. Sie beantworten Fragen im Multiple-Choice-Format.</p>
+          <p>Ihre Schulungsunterlagen dürfen Sie verwenden.</p>
           <p>Geprüft wird:</p>
           <ul class="list-disc pl-5 space-y-2">
             <li>Verständnis der Anlageinstrumente</li>
@@ -257,7 +235,7 @@ import Layout from '../../../layouts/Layout.astro';
             <li>Berechnungslogik</li>
             <li>regulatorische Grundkenntnisse</li>
           </ul>
-          <p>Die Prüfung misst nicht kurzfristige Reproduktion. Sie prüft strukturiertes Verständnis.</p>
+          <p>Auswendiglernen genügt nicht. Gefragt ist, dass Sie die Zusammenhänge verstehen.</p>
         </div>
       </div>
     </div>
@@ -267,11 +245,11 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">Kostenstruktur</h2>
+        <h2 class="heading-section mb-6 text-navy">Was der Lehrgang kostet</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Seminarkosten: CHF 2’150</p>
-          <p>Prüfungskosten: durch die Teilnehmenden übernommen (IAF)</p>
-          <p>Die Investition steht im Verhältnis zur fachlichen Vertiefung und zur regulatorischen Absicherung im Anlagebereich.</p>
+          <p>Seminarkosten: CHF 2’150</p>
+          <p>Die Prüfungskosten der IAF tragen die Teilnehmenden.</p>
+          <p>Dafür erhalten Sie eine fachliche Vertiefung und den Nachweis für Ihre Tätigkeit im Anlagebereich.</p>
         </div>
       </div>
     </div>
@@ -281,24 +259,24 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">Warum dieser Lehrgang marktrelevant ist</h2>
+        <h2 class="heading-section mb-6 text-navy">Warum sich der Lehrgang lohnt</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Anlageberatung ist ein sensibler Bereich.</p>
-          <p>Fehleinschätzungen können:</p>
+          
+          <p>Fehleinschätzungen in der Anlageberatung können</p>
           <ul class="list-disc pl-5 space-y-2">
             <li>Vermögensverluste verursachen</li>
             <li>regulatorische Risiken schaffen</li>
             <li>Reputationsschäden auslösen</li>
           </ul>
-          <p>Strukturierte Analyse reduziert Unsicherheit.</p>
-          <p>Der Vermögensberater IAF stärkt:</p>
+          <p>Eine saubere Analyse verringert diese Risiken.</p>
+          <p>Der Lehrgang stärkt</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li>Fachkompetenz</li>
-            <li>Argumentationsfähigkeit</li>
-            <li>regulatorische Sicherheit</li>
-            <li>Glaubwürdigkeit gegenüber Kunden</li>
+            <li>Ihr Fachwissen</li>
+            <li>Ihre Argumentation</li>
+            <li>Ihre Sicherheit in regulatorischen Fragen</li>
+            <li>Ihre Glaubwürdigkeit gegenüber Kunden</li>
           </ul>
-          <p>Er ist kein Marketingtitel. Er ist ein Kompetenznachweis.</p>
+          
         </div>
       </div>
     </div>
@@ -308,33 +286,33 @@ import Layout from '../../../layouts/Layout.astro';
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <h2 class="text-3xl md:text-4xl mb-8 text-navy">Wie geht es weiter?</h2>
+        <h2 class="heading-section mb-6 text-navy">Wie es nach dem Lehrgang weitergeht</h2>
         <div class="space-y-6 text-slate-600 mb-10">
-          <p>Der Vermögensberater IAF kann Teil eines grösseren Entwicklungspfades sein.</p>
+          <p>Auf dem Abschluss können Sie weiter aufbauen.</p>
           <p>Mögliche nächste Schritte:</p>
           <ul class="list-disc pl-5 space-y-2">
-            <li><a href="/programme/eidg-finanzplaner/" class="text-primary hover:underline">Eidg. Finanzplaner</a> (höhere Komplexität)</li>
-            <li>Master Class (Beratungsprozess-Vertiefung)</li>
+            <li><a href="/programme/eidg-finanzplaner/" class="text-primary hover:underline">Eidg. Finanzplaner</a> für komplexere Mandate</li>
+            <li>Masterclass zur Vertiefung des Beratungsprozesses</li>
           </ul>
-          <p>Weiterbildung ist nicht statisch. Sie ist strategisch.</p>
+          
         </div>
-        <a href="/programme/eidg-finanzplaner/" class="btn-primary">Eidg. Finanzplaner entdecken</a>
+        <a href="/programme/eidg-finanzplaner/" class="btn-primary">Lehrgang Finanzplaner ansehen</a>
       </div>
     </div>
   </section>
 
   <!-- 11. ABSCHLUSS -->
-  <section class="py-24 bg-navy text-white text-center">
+  <section class="section-spacing bg-navy text-white text-center">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl md:text-5xl mb-8 text-white">Anlageberatung braucht Substanz.</h2>
+      <h2 class="heading-section mb-6 text-white">Vertiefen Sie Ihr Wissen in der Anlageberatung</h2>
       <div class="max-w-2xl mx-auto space-y-6 mb-12 opacity-90">
-        <p>Märkte verändern sich. Produkte entwickeln sich weiter. Regulierung bleibt.</p>
-        <p>Kompetenz entsteht nicht durch Meinung – sondern durch Struktur.</p>
-        <p>Der Vermögensberater IAF schafft diese Struktur.</p>
+        <p>Märkte und Produkte verändern sich laufend. Eine gute Analyse hilft Ihnen, den Überblick zu behalten.</p>
+        <p>Mit dem Lehrgang Vermögensberater/in IAF eignen Sie sich das nötige Handwerk an.</p>
+        
       </div>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="/kontakt/" class="bg-accent hover:bg-amber-600 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors">Teilnahme anfragen</a>
-        <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 px-8 py-4 rounded-md font-bold text-lg transition-colors">Beratungsgespräch vereinbaren</a>
+        <a href="/kontakt/" class="btn-accent btn-lg">Teilnahme anfragen</a>
+        <a href="/kontakt/" class="btn-ghost btn-lg">Beratungsgespräch vereinbaren</a>
       </div>
     </div>
   </section>

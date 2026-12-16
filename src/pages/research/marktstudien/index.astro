@@ -2,25 +2,25 @@
 import Layout from '../../../layouts/Layout.astro';
 ---
 
-<Layout title="Marktstudien zur Finanzberatung in der Schweiz">
+<Layout
+  title="Marktstudien zur Finanzberatung in der Schweiz"
+  description="Marktstudien von Kathiago: Entwicklungen, Trends und Veränderungen in der Schweizer Finanzberatung, verständlich eingeordnet."
+>
   <!-- 1) HERO -->
-  <section class="relative bg-navy pt-20 pb-24 md:pt-28 md:pb-32 overflow-hidden text-white">
+  <section class="relative bg-navy hero-spacing overflow-hidden text-white">
     <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/10 -skew-x-12 transform translate-x-1/4 pointer-events-none"></div>
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="max-w-3xl">
-        <div class="inline-block px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-          Research
-        </div>
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-7xl font-bold mb-8 leading-[1.1] md:leading-[1.15] tracking-tight">
+        <h1 class="heading-hero mb-6">
           Marktstudien zur Finanzberatung in der Schweiz
         </h1>
         <p class="text-xl md:text-2xl font-medium mb-10 leading-relaxed opacity-90">
-          Datenbasierte Einordnung von Entwicklungen, Trends und strukturellen Veränderungen im Beratungsmarkt.
+          Wir untersuchen, wie sich der Beratungsmarkt entwickelt, und ordnen die Ergebnisse für Sie ein.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/insights/" class="btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/20">Aktuelle Studie herunterladen</a>
-          <a href="/insights/" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors">Alle Studien ansehen</a>
+          <a href="/insights/" class="btn-primary btn-lg">Aktuelle Studie herunterladen</a>
+          <a href="/insights/" class="btn-ghost btn-lg">Alle Studien ansehen</a>
         </div>
       </div>
     </div>
@@ -29,26 +29,26 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 2) WARUM MARKTSTUDIEN? -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="grid md:grid-cols-2 gap-10 lg:gap-12 items-center">
         <div>
-          <h2 class="text-3xl md:text-4xl mb-8 text-navy">Orientierung in einem fragmentierten Markt</h2>
+          <h2 class="heading-section mb-6 text-navy">Den Überblick behalten</h2>
           <div class="space-y-6 text-slate-600">
-            <p>Der Finanzmarkt ist geprägt von Einzelmeinungen, Produktfokus und kurzfristigen Trends. Was fehlt, ist eine strukturierte Sicht auf das Gesamtbild.</p>
-            <p>Marktstudien schaffen Kontext, Klarheit und eine fundierte Basis für strategische Entscheidungen.</p>
+            <p>Im Finanzmarkt kursieren viele Meinungen und kurzfristige Trends. Unsere Studien zeigen das Gesamtbild.</p>
+            <p>So erhalten Sie eine fundierte Grundlage für strategische Entscheidungen.</p>
           </div>
         </div>
-        <div class="bg-surface p-8 rounded-2xl border border-primary/10">
-          <h3 class="font-bold text-navy mb-4">Marktstudien schaffen:</h3>
+        <div class="bg-surface p-6 sm:p-8 rounded-2xl border border-primary/10">
+          <h3 class="text-navy mb-4">Das bieten die Studien</h3>
           <ul class="grid grid-cols-2 gap-4 text-slate-600">
-            {["Kontext", "Einordnung", "Klarheit", "Entscheidungsgrundlagen"].map(item => (
-              <li class="flex items-center gap-2"><span class="text-accent">✓</span> {item}</li>
+            {["Kontext", "Einordnung", "Überblick", "Grundlagen für Entscheide"].map(item => (
+              <li class="flex items-center gap-2"><span class="text-primary font-bold">✓</span> {item}</li>
             ))}
           </ul>
         </div>
       </div>
       <div class="mt-12">
         <blockquote class="border-l-4 border-primary pl-6 py-2 italic text-2xl text-navy font-display">
-          „Ohne Kontext sind Informationen wertlos.“
+          «Informationen werden erst im Zusammenhang wertvoll.»
         </blockquote>
       </div>
     </div>
@@ -57,15 +57,15 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 3) POSITIONIERUNG IM SYSTEM -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Research als strategischer Layer</h2>
-      <div class="grid md:grid-cols-3 gap-8">
+      <h2 class="heading-section mb-8 md:mb-10 text-navy text-center">Wofür Sie die Studien nutzen können</h2>
+      <div class="grid lg:grid-cols-3 gap-8">
         {[
-          { title: "Funktion", items: ["Thought Leadership", "Lead Magnet", "Content Basis"] },
-          { title: "Wirkung", items: ["Vertrauen", "Sichtbarkeit", "Differenzierung"] },
-          { title: "Grundlage für", items: ["Blog-Inhalte", "Social Content", "Beratungsgespräche"] }
+          { title: "Wissen vertiefen", items: ["Entwicklungen im Markt verstehen", "Fachwissen aktuell halten"] },
+          { title: "Kunden überzeugen", items: ["Aussagen mit Daten belegen", "Vertrauen im Gespräch aufbauen"] },
+          { title: "Beiträge verfassen", items: ["Eigene Fachbeiträge stützen", "Beratungsgespräche vorbereiten"] }
         ].map(item => (
-          <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
-            <h3 class="font-bold text-navy mb-4">{item.title}</h3>
+          <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+            <h3 class="text-navy mb-4">{item.title}</h3>
             <ul class="space-y-2 text-slate-600">
               {item.items.map(sub => <li>{sub}</li>)}
             </ul>
@@ -78,17 +78,17 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 4) THEMENFELDER -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Was analysiert wird</h2>
+      <h2 class="heading-section mb-8 md:mb-10 text-navy text-center">Die Themen</h2>
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
-          { title: "Regulierung & Compliance", desc: "FIDLEG / FINIG Entwicklungen" },
+          { title: "Regulierung und Compliance", desc: "Neues zu FIDLEG und FINIG" },
           { title: "Beratungsmodelle", desc: "Veränderungen im Kundenverhalten" },
-          { title: "Digitale Assets", desc: "Integration in Beratung" },
-          { title: "Marktstruktur", desc: "Wettbewerbssituation" },
-          { title: "Technologie", desc: "Digitalisierung & Automatisierung" }
+          { title: "Digitale Vermögenswerte", desc: "Ihre Rolle in der Beratung" },
+          { title: "Marktstruktur", desc: "Wettbewerb und Anbieter" },
+          { title: "Technologie", desc: "Digitalisierung und Automatisierung" }
         ].map(item => (
           <div class="p-6 bg-surface rounded-xl border border-slate-100 flex flex-col">
-            <h3 class="font-bold text-navy mb-2">{item.title}</h3>
+            <h3 class="text-navy mb-2">{item.title}</h3>
             <p class="text-slate-600 text-sm">{item.desc}</p>
           </div>
         ))}
@@ -99,20 +99,20 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 5) AUFBAU EINER MARKTSTUDIE -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Strukturiert und nachvollziehbar</h2>
+      <h2 class="heading-section mb-8 md:mb-10 text-navy text-center">So sind die Studien aufgebaut</h2>
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
-          <h3 class="font-bold text-navy mb-4">Struktur</h3>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+          <h3 class="text-navy mb-4">Struktur</h3>
           <ul class="list-decimal pl-5 space-y-2 text-slate-600">
-            <li>Executive Summary</li>
+            <li>Zusammenfassung</li>
             <li>Marktanalyse</li>
             <li>Vertiefung</li>
-            <li>Implikationen für Berater</li>
+            <li>Bedeutung für Berater</li>
             <li>Fazit</li>
           </ul>
         </div>
-        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm flex items-center">
-          <p class="text-lg text-slate-600 italic">Ziel ist Verständlichkeit – nicht Komplexität.</p>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm flex items-center">
+          <p class="text-lg text-slate-600 italic">Wir schreiben so, dass Sie die Ergebnisse schnell verstehen.</p>
         </div>
       </div>
     </div>
@@ -121,15 +121,15 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 6) DATENGRUNDLAGE -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Worauf die Studien basieren</h2>
-      <div class="grid md:grid-cols-3 gap-8">
+      <h2 class="heading-section mb-8 md:mb-10 text-navy text-center">Worauf die Studien basieren</h2>
+      <div class="grid lg:grid-cols-3 gap-8">
         {[
-          { title: "Primärdaten", items: ["Interviews", "Praxisbeobachtungen", "eigene Analysen"] },
-          { title: "Sekundärdaten", items: ["Studien", "Marktberichte", "regulatorische Dokumente"] },
-          { title: "Interpretation", items: ["Einordnung durch Erfahrung", "Verbindung von Datenpunkten"] }
+          { title: "Primärdaten", items: ["Interviews", "Praxisbeobachtungen", "Eigene Analysen"] },
+          { title: "Sekundärdaten", items: ["Studien", "Marktberichte", "Regulatorische Dokumente"] },
+          { title: "Interpretation", items: ["Einordnung aus der Praxis", "Verbindung von Datenpunkten"] }
         ].map(item => (
-          <div class="p-8 bg-surface rounded-2xl border border-slate-100">
-            <h3 class="font-bold text-navy mb-4">{item.title}</h3>
+          <div class="p-6 sm:p-8 bg-surface rounded-2xl border border-slate-100">
+            <h3 class="text-navy mb-4">{item.title}</h3>
             <ul class="space-y-2 text-slate-600 text-sm">
               {item.items.map(sub => <li>{sub}</li>)}
             </ul>
@@ -142,18 +142,18 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 7) NUTZEN FÜR DEN LESER -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Was du konkret daraus ziehst</h2>
+      <h2 class="heading-section mb-8 md:mb-10 text-navy text-center">Was Ihnen die Studien bringen</h2>
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
-          <h3 class="font-bold text-navy mb-4">Konkreter Nutzen</h3>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+          <h3 class="text-navy mb-4">Konkreter Nutzen</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600">
             <li>besseres Verständnis des Marktes</li>
             <li>fundierte Argumentationsbasis</li>
             <li>Unterstützung bei strategischen Entscheidungen</li>
           </ul>
         </div>
-        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
-          <h3 class="font-bold text-navy mb-4">Für Berater bedeutet das:</h3>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+          <h3 class="text-navy mb-4">Im Beratungsalltag</h3>
           <ul class="list-disc pl-5 space-y-2 text-slate-600">
             <li>sicherere Gespräche</li>
             <li>klarere Positionierung</li>
@@ -167,24 +167,24 @@ import Layout from '../../../layouts/Layout.astro';
   <!-- 8) DOWNLOAD & ZUGANG -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl mb-8 text-navy">Wie du Zugang erhältst</h2>
-      <p class="text-lg text-slate-600 mb-12 max-w-2xl mx-auto">Die Marktstudien werden als Download bereitgestellt. Einfach auswählen, Kontaktdaten eingeben und sofortigen Zugriff erhalten.</p>
-      <a href="/insights/" class="btn-primary text-lg px-8 py-4">Studie herunterladen</a>
+      <h2 class="heading-section mb-6 text-navy">So erhalten Sie die Studien</h2>
+      <p class="text-lg text-slate-600 mb-12 max-w-2xl mx-auto">Sie können die Studien herunterladen. Wählen Sie eine Studie aus, und geben Sie Ihre Kontaktdaten ein.</p>
+      <a href="/insights/" class="btn-primary btn-lg">Studie herunterladen</a>
     </div>
   </section>
 
   <!-- 9) WEITERE INHALTE -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Mehr als nur Studien</h2>
-      <div class="grid md:grid-cols-3 gap-8">
+      <h2 class="heading-section mb-8 md:mb-10 text-navy text-center">Weitere Inhalte</h2>
+      <div class="grid lg:grid-cols-3 gap-8">
         {[
-          { title: "Blog", items: ["vertiefende Artikel", "Einzelthemen"] },
-          { title: "Updates", items: ["neue Entwicklungen", "kurzfristige Einordnungen"] },
-          { title: "Formate", items: ["kompakte Insights", "Zusammenfassungen"] }
+          { title: "Blog", items: ["Vertiefende Artikel", "Einzelne Themen im Detail"] },
+          { title: "Updates", items: ["Neue Entwicklungen", "Kurze Einordnungen"] },
+          { title: "Formate", items: ["Kurze Einblicke", "Zusammenfassungen"] }
         ].map(item => (
-          <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
-            <h3 class="font-bold text-navy mb-4">{item.title}</h3>
+          <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+            <h3 class="text-navy mb-4">{item.title}</h3>
             <ul class="space-y-2 text-slate-600 text-sm">
               {item.items.map(sub => <li>{sub}</li>)}
             </ul>
@@ -194,34 +194,19 @@ import Layout from '../../../layouts/Layout.astro';
     </div>
   </section>
 
-  <!-- 10) STRATEGISCHE RELEVANZ -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl mb-12 text-navy text-center">Warum Marktstudien zentral sind</h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {["Thought Leadership", "Lead Generation", "Content Engine", "Vertrauensaufbau"].map(item => (
-          <div class="p-6 bg-surface rounded-xl border border-slate-100 text-center font-bold text-navy">
-            {item}
-          </div>
-        ))}
-      </div>
-      <p class="mt-12 text-center text-xl font-bold text-navy">Ohne Studien bleibst du Anbieter. Mit Studien wirst du Referenz.</p>
-    </div>
-  </section>
-
   <!-- 11) ABSCHLUSS -->
-  <section class="py-24 bg-navy text-white text-center">
+  <section class="section-spacing bg-navy text-white text-center">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl md:text-5xl mb-8 text-white">Verstehen, bevor man entscheidet</h2>
+      <h2 class="heading-section mb-6 text-white">Entscheiden Sie auf solider Grundlage</h2>
       <div class="max-w-2xl mx-auto space-y-6 mb-12 opacity-90">
-        <p>Der Finanzmarkt wird komplexer. Einzelinformationen reichen nicht mehr aus.</p>
-        <p>Wer fundierte Entscheidungen treffen will, braucht Kontext, Struktur und Einordnung.</p>
-        <p>Die Marktstudien liefern genau das.</p>
+        <p>Der Finanzmarkt wird komplexer. Unsere Studien helfen Ihnen, Entwicklungen richtig einzuordnen.</p>
+        
+        
       </div>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="/insights/" class="bg-accent hover:bg-amber-600 text-white px-8 py-4 rounded-md font-bold text-lg transition-colors">Aktuelle Studie herunterladen</a>
-        <a href="/insights/" class="bg-white/10 hover:bg-white/20 px-8 py-4 rounded-md font-bold text-lg transition-colors">Alle Studien ansehen</a>
-        <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 px-8 py-4 rounded-md font-bold text-lg transition-colors">Über neue Studien informiert werden</a>
+        <a href="/insights/" class="btn-accent btn-lg">Aktuelle Studie herunterladen</a>
+        <a href="/insights/" class="btn-ghost btn-lg">Alle Studien ansehen</a>
+        <a href="/kontakt/" class="btn-ghost btn-lg">Über neue Studien informiert werden</a>
       </div>
     </div>
   </section>

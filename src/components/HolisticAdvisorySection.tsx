@@ -39,22 +39,19 @@ export default function HolisticAdvisorySection() {
       <div className="absolute top-1/4 right-10 w-[300px] h-[300px] bg-[#376AB2]/10 rounded-full blur-[90px] pointer-events-none z-0"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           
           {/* Left Content Block */}
           <div className="lg:col-span-5 max-w-[540px]">
-            <span className="text-primary text-sm font-bold uppercase tracking-[0.2em] mb-4 block">
-              Warum ganzheitlich
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">
-              Ein Kunde. Sechs Welten.
+            <h2 className="heading-section text-white mb-6">
+              Ein Kunde, sechs Themen
             </h2>
             <div className="space-y-6 text-slate-300 text-base md:text-lg leading-relaxed">
               <p>
-                Im Zentrum jeder Beratung steht nicht das Produkt, sondern der Kunde. Seine Bedürfnisse umfassen sechs Welten: Vorsorge, Versicherungen, Hypotheken, Anlagen, Honorarberatung und Nachlass.
+                Im Zentrum jeder Beratung steht der Kunde. Seine Fragen betreffen Vorsorge, Versicherungen, Hypotheken, Anlagen, Honorarberatung und Nachlass.
               </p>
               <p>
-                Erschlossen werden sie nicht durch Fachwissen allein, sondern durch Beratungs- und Verkaufskompetenz — die Hülle, die den Kunden mit jeder dieser Welten verbindet. Genau hier setzt Kathiago an.
+                Um diese Themen zu verbinden, brauchen Sie neben Fachwissen auch Geschick in Beratung und Verkauf. Beides lernen Sie bei Kathiago.
               </p>
             </div>
           </div>
@@ -116,9 +113,9 @@ export default function HolisticAdvisorySection() {
                     strokeDasharray="3 5"
                   />
                   {/* Curved Envelope Label */}
-                  <text className="font-sans font-bold tracking-[0.24em] text-[8.5px] uppercase fill-white/80">
-                    <textPath href="#orbit-text-path-1" startOffset="0%">
-                      BERATUNGS- &amp; VERKAUFSKOMPETENZ — KATHIAGO —
+                  <text className="font-sans font-semibold text-[12px] fill-white/80">
+                    <textPath href="#orbit-text-path-1" startOffset="0%" textLength={555} lengthAdjust="spacing">
+                      Beratung und Verkauf · Kathiago · Beratung und Verkauf · Kathiago ·
                     </textPath>
                   </text>
                 </g>
@@ -154,19 +151,19 @@ export default function HolisticAdvisorySection() {
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
                   >
-                    <button
+                    <div
                       className={`flex items-center px-3 py-2 sm:px-5 sm:py-3 rounded-2xl bg-[#1A304E] border ${
                         isHovered 
                           ? 'border-primary/60 bg-[#223d63] text-white shadow-[0_0_15px_rgba(55,106,178,0.35)] scale-105' 
                           : 'border-slate-700/60 text-slate-100'
-                      } transition-all duration-300 group cursor-default text-xs sm:text-sm font-semibold tracking-wide`}
-                      aria-label={`Beratungswelt: ${world.name}`}
+                      } transition-all duration-300 group cursor-default text-sm font-semibold tracking-wide`}
+                      
                     >
                       <span className={`w-2 h-2 rounded-full mr-2 shrink-0 transition-colors duration-300 ${
                         isHovered ? 'bg-primary' : 'bg-primary/60'
                       }`} />
                       {world.name}
-                    </button>
+                    </div>
                   </div>
                 );
               })}

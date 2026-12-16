@@ -14,20 +14,20 @@ export const ContentService = {
           slug: "versicherungsvermittler-vbv",
           category: "Basisausbildung",
           seoTitle: "Versicherungsvermittler VBV Zertifizierung | Kathiago",
-          metaDescription: "Werden Sie zertifizierter Versicherungsvermittler VBV. Praxisnahe Vorbereitung auf die eidgenössische Prüfung.",
+          metaDescription: "Der anerkannte Einstieg in die Versicherungsvermittlung mit praxisnaher Vorbereitung auf die Prüfung.",
           publishDate: new Date("2024-01-01"),
           ctaType: "primary" as const,
           ctaLabel: "Jetzt anmelden",
           hero: {
             title: "Versicherungsvermittler VBV",
-            subtitle: "Der Goldstandard für den Einstieg in die Schweizer Versicherungswelt."
+            subtitle: "Der anerkannte Einstieg in die Schweizer Versicherungsbranche."
           },
           modules: [
             "Grundlagen der Versicherung",
             "Personenversicherungen",
             "Sach- und Vermögensversicherungen",
             "Rechtliche Grundlagen",
-            "Kundenberatung & Verkauf"
+            "Kundenberatung und Verkauf"
           ],
           proofModuleType: "Prüfungsstruktur & Themenlandkarte"
         }
@@ -39,19 +39,19 @@ export const ContentService = {
           slug: "zert-vermoegensberater-kt",
           category: "Wealth Management",
           seoTitle: "Zert. Vermögensberater KT | Kathiago",
-          metaDescription: "Kompakte Anlagekompetenz im FIDLEG-Kontext – praxisnah, strukturiert und direkt anwendbar.",
+          metaDescription: "Kompakte Ausbildung in der Anlageberatung mit Fachnachweis gemäss FIDLEG.",
           publishDate: new Date("2024-01-01"),
           ctaType: "primary" as const,
           ctaLabel: "Teilnahme anfragen",
           hero: {
             title: "Zert. Vermögensberater KT",
-            subtitle: "Kompakte Anlagekompetenz im FIDLEG-Kontext."
+            subtitle: "Kompakte Anlagekompetenz gemäss FIDLEG."
           },
           modules: [
-            "Anlageprozess & Portfoliotheorie",
-            "Finanzanalyse & Asset Allocation",
+            "Anlageprozess und Portfoliotheorie",
+            "Finanzanalyse und Asset Allocation",
             "FIDLEG-Verhaltenspflichten",
-            "Kundenprofilierung & Risikoanalyse"
+            "Kundenprofil und Risikoanalyse"
           ],
           proofModuleType: "Lernpfad Flow"
         }
@@ -59,11 +59,11 @@ export const ContentService = {
       {
         id: "fidleg-verhaltensregeln",
         data: {
-          title: "Fidleg Verhaltensregeln",
+          title: "FIDLEG Verhaltensregeln",
           slug: "fidleg-verhaltensregeln",
           category: "Compliance",
           seoTitle: "FIDLEG Verhaltensregeln Kurs | Compliance für Berater",
-          metaDescription: "Erfüllen Sie die gesetzlichen Anforderungen nach FIDLEG. Praxisnaher Kurs für Kundenberater.",
+          metaDescription: "Der Onlinekurs für Kundenberater, die ihre gesetzlichen Pflichten sicher erfüllen möchten.",
           publishDate: new Date("2024-01-01"),
           ctaType: "secondary" as const,
           ctaLabel: "Kurs buchen",
@@ -73,8 +73,8 @@ export const ContentService = {
           },
           modules: [
             "Informationspflichten",
-            "Angemessenheit & Eignung",
-            "Dokumentation & Rechenschaft",
+            "Angemessenheit und Eignung",
+            "Dokumentation und Rechenschaft",
             "Transparenz bei Retrozessionen"
           ],
           proofModuleType: "Compliance Quick-Scan"
@@ -87,7 +87,7 @@ export const ContentService = {
           slug: "finanzberater-iaf",
           category: "Professional",
           seoTitle: "Finanzberater IAF Ausbildung | Kathiago",
-          metaDescription: "Ganzheitliche Finanzberatung lernen. Bereiten Sie sich auf das IAF-Zertifikat vor.",
+          metaDescription: "Sie beraten Kunden in allen Finanzfragen und bereiten sich auf das IAF-Diplom vor.",
           publishDate: new Date("2024-01-01"),
           ctaType: "primary" as const,
           ctaLabel: "Lehrgang starten",
@@ -96,10 +96,10 @@ export const ContentService = {
             subtitle: "Ganzheitliche Beratungskompetenz für anspruchsvolle Privatkunden."
           },
           modules: [
-            "Vorsorge & Versicherung",
+            "Vorsorge und Versicherung",
             "Vermögensbildung",
-            "Immobilien & Finanzierung",
-            "Steuern & Recht"
+            "Immobilien und Finanzierung",
+            "Steuern und Recht"
           ],
           proofModuleType: "Lernpfad Flow"
         }
@@ -111,7 +111,7 @@ export const ContentService = {
           slug: "eidg-finanzplaner",
           category: "Expert",
           seoTitle: "Eidg. Finanzplaner/in mit Fachausweis | Kathiago",
-          metaDescription: "Die Premium-Ausbildung für komplexe Lebenszyklusplanung und anspruchsvolle Mandate.",
+          metaDescription: "Der Lehrgang für erfahrene Berater mit anspruchsvollen Mandaten.",
           publishDate: new Date("2024-01-01"),
           ctaType: "primary" as const,
           ctaLabel: "Aufnahme prüfen",
@@ -121,9 +121,9 @@ export const ContentService = {
           },
           modules: [
             "Ganzheitliche Finanzplanung",
-            "Lebenszyklusplanung",
-            "Unternehmer-Beratung",
-            "Nachfolge & Erbrecht"
+            "Planung über alle Lebensphasen",
+            "Beratung von Unternehmern",
+            "Nachfolge und Erbrecht"
           ],
           proofModuleType: "Lernpfad Flow"
         }

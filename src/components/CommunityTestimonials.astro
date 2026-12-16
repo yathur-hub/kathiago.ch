@@ -8,33 +8,28 @@ const { ctaType = 'home' } = Astro.props;
 const videoTestimonials = [
   {
     id: "urJCaMqSQ-M",
-    title: "Endrit Osmani: Disziplin, Einsatz & Vorbildfunktion",
-    description: "Endrit zeigt, was konsequenter Einsatz, Disziplin und Teamgedanke in der Finanzberatung bewirken können – geprägt durch eine klare Haltung und spürbare Motivation.",
-    label: "Kathiago Talent"
+    title: "Endrit Osmani: Disziplin, Einsatz und Vorbildfunktion",
+    description: "Endrit zeigt, was mit Disziplin und Teamgeist in der Finanzberatung möglich ist. Seine Motivation ist deutlich zu spüren."
   },
   {
     id: "EQcNS_z8rdM",
-    title: "Remzi Bilginer: Klarheit, Disziplin & Leadership",
-    description: "Remzi steht für Fokus, Zielstrebigkeit und Leadership. Sein Weg zeigt, wie klare Entscheidungen und persönliche Disziplin nachhaltige Entwicklung ermöglichen.",
-    label: "Kathiago Talent"
+    title: "Remzi Bilginer: Klarheit, Disziplin und Leadership",
+    description: "Remzi verfolgt seine Ziele konsequent. Sein Weg zeigt, was klare Entscheidungen und persönliche Disziplin bewirken."
   },
   {
     id: "1j2RAO1muEc",
-    title: "Sandro Lapini: Präsenz, Durchhaltewille & Glaubwürdigkeit",
-    description: "Sandro überzeugt durch Präsenz, Aufnahmefähigkeit und innere Stärke. Ein Beispiel dafür, wie Durchhaltewille und Glaubwürdigkeit den eigenen Weg prägen.",
-    label: "Kathiago Talent"
+    title: "Sandro Lapini: Präsenz, Durchhaltewille und Glaubwürdigkeit",
+    description: "Sandro überzeugt mit seiner Präsenz und bleibt dran, auch wenn es anstrengend wird."
   },
   {
     id: "XiQ7BFaO3Ck",
-    title: "Sven Damay: Verständnis, Haltung & Kundenfokus",
-    description: "Sven steht für echtes Verständnis, positive Energie und konsequenten Kundenfokus. Sein Weg zeigt, wie wichtig Haltung in der Finanzberatung ist.",
-    label: "Kathiago Talent"
+    title: "Sven Damay: Verständnis, Haltung und Kundenfokus",
+    description: "Sven hört seinen Kunden zu und stellt ihre Anliegen an die erste Stelle."
   },
   {
     id: "WDisy9A010U",
-    title: "Florian Krasniqi: Authentizität, Drive & Vertrieb",
-    description: "Florian bringt Authentizität, Energie und Vertriebsstärke zusammen. Sein Beispiel zeigt, wie Drive und Echtheit in der Beratung Wirkung entfalten.",
-    label: "Kathiago Talent"
+    title: "Florian Krasniqi: Authentizität, Drive und Vertrieb",
+    description: "Florian bringt viel Energie in den Vertrieb mit und bleibt dabei authentisch."
   }
 ];
 ---
@@ -45,15 +40,12 @@ const videoTestimonials = [
   <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.02] pointer-events-none"></div>
   
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <div class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-4 font-sans">
-        Community & Erfolg
-      </div>
-      <h2 id="testimonials-heading" class="text-3xl md:text-5xl font-bold mb-6 text-navy font-sans tracking-tight">
-        Echte Stimmen aus der Kathiago-Community
+    <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+      <h2 id="testimonials-heading" class="heading-section mb-6 text-navy">
+        Stimmen aus unserer Community
       </h2>
       <p class="text-lg md:text-xl text-slate-600 leading-relaxed font-sans">
-        Unsere Talents erzählen, wie sie ihren Weg in der Finanzberatung gehen – mit Haltung, Praxisnähe und Verantwortung.
+        Fünf Berater erzählen im Video, wie sie ihren Weg in der Finanzberatung gehen.
       </p>
     </div>
 
@@ -102,12 +94,7 @@ const videoTestimonials = [
               
               <!-- Info details -->
               <div class="p-6 md:p-8 flex flex-col flex-grow">
-                <div class="flex items-center space-x-2 mb-3">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary">
-                    {testimonial.label}
-                  </span>
-                </div>
-                <h3 class="text-lg md:text-xl font-bold text-navy mb-3 leading-snug">
+                <h3 class="heading-card-sm text-navy mb-3">
                   {testimonial.title}
                 </h3>
                 <p class="text-slate-600 text-sm leading-relaxed mb-0">
@@ -121,26 +108,26 @@ const videoTestimonials = [
     </div>
 
     <!-- CTA after Bereich -->
-    <div class="max-w-4xl mx-auto bg-white border border-slate-200/60 rounded-3xl p-8 md:p-10 shadow-sm text-center">
-      <h4 class="text-xl md:text-2xl font-bold text-navy mb-6 font-sans">
-        Du möchtest deinen nächsten Schritt in der Finanzberatung machen?
+    <div class="max-w-4xl mx-auto bg-white border border-slate-200/60 rounded-3xl p-6 sm:p-8 shadow-sm text-center">
+      <h4 class="heading-card text-navy mb-6">
+        {ctaType === 'iaf' ? 'Bereit für deinen nächsten Schritt?' : 'Bereit für Ihren nächsten Schritt?'}
       </h4>
       <div class="flex flex-col sm:flex-row justify-center items-center gap-4 font-sans">
         {ctaType === 'iaf' ? (
           <>
-            <a href="#iaf-check" data-iaf-check-trigger class="btn-primary w-full sm:w-auto px-8 py-3 text-base">
+            <a href="#iaf-check" data-iaf-check-trigger class="btn-primary btn-lg w-full sm:w-auto">
               IAF-Eignungscheck starten
             </a>
-            <a href="/kontakt/" class="btn-secondary w-full sm:w-auto px-8 py-3 text-base">
+            <a href="/kontakt/" class="btn-secondary btn-lg w-full sm:w-auto">
               Beratungsgespräch vereinbaren
             </a>
           </>
         ) : (
           <>
-            <a href="/programme/" class="btn-primary w-full sm:w-auto px-8 py-3 text-base">
+            <a href="/programme/" class="btn-primary btn-lg w-full sm:w-auto">
               Programm finden
             </a>
-            <a href="/kontakt/" class="btn-secondary w-full sm:w-auto px-8 py-3 text-base">
+            <a href="/kontakt/" class="btn-secondary btn-lg w-full sm:w-auto">
               Strategiegespräch buchen
             </a>
           </>

@@ -13,40 +13,40 @@ import {
 } from 'lucide-react';
 ---
 
-<Layout title="Assessments & Lernkontrollen">
+<Layout
+  title="Assessments und Lernkontrollen"
+  description="Assessments und Lernkontrollen für Beratungsunternehmen: Lernfortschritt messen, Wissen prüfen und Weiterbildung nachweisen."
+>
   <!-- 1. HERO -->
-  <section class="relative bg-navy pt-20 pb-24 md:pt-28 md:pb-32 overflow-hidden text-white">
+  <section class="relative bg-navy hero-spacing overflow-hidden text-white">
     <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/10 -skew-x-12 transform translate-x-1/4 pointer-events-none"></div>
     
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7">
-          <div class="inline-block px-3 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-widest mb-6">
-            Ressourcen
-          </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-5xl xl:text-7xl font-bold mb-8 leading-[1.1] md:leading-[1.15] tracking-tight">
-            Assessments & Lernkontrollen
+          <h1 class="heading-hero mb-6">
+            Assessments und Lernkontrollen
           </h1>
           <p class="text-xl md:text-2xl font-medium mb-10 leading-relaxed opacity-90">
-            Qualitätssicherung und Kompetenznachweis für moderne Beratungsunternehmen.
+            Prüfen Sie, was Ihr Team gelernt hat, und weisen Sie die Weiterbildung Ihrer Mitarbeitenden nach.
           </p>
           <div class="flex flex-col sm:flex-row gap-4">
-            <a href="/kontakt/" class="btn-primary text-lg px-8 py-4 shadow-lg shadow-primary/20">Erstgespräch vereinbaren</a>
+            <a href="/kontakt/" class="btn-primary btn-lg">Erstgespräch vereinbaren</a>
           </div>
         </div>
 
         <div class="hidden lg:block lg:col-span-5">
           <div class="relative">
             <div class="absolute -inset-4 bg-accent/20 blur-3xl rounded-full"></div>
-            <div class="relative bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl shadow-2xl">
+            <div class="relative bg-white/5 backdrop-blur-sm border border-white/10 p-6 sm:p-8 rounded-2xl shadow-2xl">
               <div class="space-y-6">
                 <div class="flex items-center gap-4 p-4 bg-white/10 rounded-xl">
                   <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center text-accent">
                     <BarChart3 size={24} />
                   </div>
                   <div>
-                    <div class="text-sm opacity-60">Reporting</div>
-                    <div class="font-bold text-white">Echtzeit-Auswertung</div>
+                    <div class="text-sm opacity-60">Berichte</div>
+                    <div class="font-bold text-white">Auswertung in Echtzeit</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-4 p-4 bg-white/10 rounded-xl">
@@ -78,31 +78,30 @@ import {
   <!-- 2. PROBLEM -> LÖSUNG -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-2 gap-16 items-start">
+      <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
         <div>
-          <h2 class="text-3xl md:text-4xl font-bold text-navy mb-8">Vom „Durchklicken“ zur echten Kompetenz</h2>
+          <h2 class="heading-section text-navy mb-6">Lernen statt durchklicken</h2>
           <div class="space-y-6 text-slate-600 leading-relaxed">
             <p>
-              In vielen Unternehmen ist Weiterbildung ein passiver Prozess: Videos werden im Hintergrund abgespielt, 
-              Inhalte nur oberflächlich konsumiert. Das Ergebnis: Wissen verpufft, regulatorische Risiken steigen.
+              In vielen Unternehmen laufen Schulungsvideos nebenbei, und die Inhalte bleiben kaum hängen. 
+              Damit steigen auch die regulatorischen Risiken.
             </p>
             <div class="p-6 bg-red-50 border-l-4 border-red-500 rounded-r-xl">
               <p class="text-red-800 font-medium">
-                Das Problem: Ohne Überprüfung bleibt unklar, ob die Lernziele erreicht wurden.
+                Ohne Überprüfung bleibt unklar, ob die Lernziele erreicht sind.
               </p>
             </div>
           </div>
         </div>
-        <div class="bg-surface p-8 rounded-2xl border border-slate-100 shadow-sm">
-          <h3 class="text-2xl font-bold text-navy mb-6">Die Lösung: Strukturierte Erfolgskontrolle</h3>
+        <div class="bg-surface p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+          <h3 class="heading-card text-navy mb-6">Lernerfolg überprüfen</h3>
           <p class="text-slate-600 mb-8">
-            Assessments transformieren passives Konsumieren in aktives Lernen. Sie stellen sicher, 
-            dass Wissen nicht nur vermittelt, sondern auch verstanden wurde.
+            Mit Assessments setzen sich Ihre Mitarbeitenden aktiv mit dem Stoff auseinander. 
+            Sie sehen, was verstanden wurde.
           </p>
           <div class="bg-white p-6 rounded-xl border border-primary/10">
-            <div class="text-sm text-primary font-bold uppercase tracking-wider mb-2">Das Ergebnis</div>
             <p class="text-xl font-bold text-navy">
-              → Nachweisbare Kompetenz statt blosser Teilnahmebestätigung.
+              Sie können belegen, was Ihr Team tatsächlich kann.
             </p>
           </div>
         </div>
@@ -113,10 +112,10 @@ import {
   <!-- 3. WAS DIE ASSESSMENTS SIND -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-navy mb-6">Was die Assessments sind</h2>
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy mb-6">Das gehört dazu</h2>
         <p class="text-slate-600">
-          Unsere Assessments sind keine isolierten Tests, sondern integraler Bestandteil eines didaktischen Gesamtsystems.
+          Lernen und Überprüfen gehören bei uns zusammen.
         </p>
       </div>
 
@@ -124,30 +123,30 @@ import {
         {[
           { 
             icon: PlayCircle, 
-            title: "Video-Lektionen", 
-            text: "Kompakte Wissensvermittlung als Basis." 
+            title: "Videolektionen", 
+            text: "Kurze Videos vermitteln die Grundlagen." 
           },
           { 
             icon: HelpCircle, 
             title: "Interaktive Quizzes", 
-            text: "Kurze Checks zur Selbstkontrolle während des Lernens." 
+            text: "Mit kurzen Fragen prüfen Lernende ihren Stand selbst." 
           },
           { 
             icon: FileText, 
-            title: "Abschluss-Tests", 
-            text: "Strukturierte Überprüfung der Kernkompetenzen." 
+            title: "Abschlusstests", 
+            text: "Am Schluss prüfen wir die wichtigsten Inhalte." 
           },
           { 
             icon: ShieldCheck, 
             title: "Zertifizierung", 
-            text: "Offizieller Nachweis der erbrachten Leistung." 
+            text: "Wer besteht, erhält einen offiziellen Nachweis." 
           }
         ].map(item => (
-          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
-            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+          <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary-dark mb-6">
               <item.icon size={24} />
             </div>
-            <h3 class="text-xl font-bold text-navy mb-4">{item.title}</h3>
+            <h3 class="heading-card-sm text-navy mb-4">{item.title}</h3>
             <p class="text-slate-600 text-sm leading-relaxed">{item.text}</p>
           </div>
         ))}
@@ -158,7 +157,7 @@ import {
   <!-- 4. ASSESSMENT-ÜBERSICHT -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl font-bold text-navy mb-12 text-center">Strukturierte Entwicklung über mehrere Stufen</h2>
+      <h2 class="heading-section text-navy mb-8 md:mb-10 text-center">Fünf Stufen, die aufeinander aufbauen</h2>
       
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {[
@@ -176,23 +175,22 @@ import {
           },
           {
             title: "Assessment 4",
-            items: ["Leadership in der Beratung", "Verkaufspsychologie", "Kundenbindungsstrategien"]
+            items: ["Führung in der Beratung", "Verkaufspsychologie", "Kundenbindung"]
           },
           {
             title: "Assessment 5",
-            items: ["Mastery & Zertifizierung", "Abschlussprüfung", "Praxis-Transfer Projekt"]
+            items: ["Vertiefung und Zertifizierung", "Abschlussprüfung", "Praxisprojekt"]
           }
         ].map((item, index) => (
           <div class="flex flex-col h-full bg-surface rounded-2xl border border-slate-100 overflow-hidden">
             <div class="bg-navy p-6 text-white">
-              <div class="text-xs font-bold text-accent uppercase tracking-widest mb-2">Stufe {index + 1}</div>
-              <h3 class="text-2xl font-bold">{item.title}</h3>
+              <h3 class="heading-card">{item.title}</h3>
             </div>
-            <div class="p-8 flex-grow">
+            <div class="p-6 sm:p-8 flex-grow">
               <ul class="space-y-4">
                 {item.items.map(li => (
                   <li class="flex items-start gap-3 text-sm text-slate-700">
-                    <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={18} className="text-emerald-700 shrink-0 mt-0.5" />
                     <span>{li}</span>
                   </li>
                 ))}
@@ -200,10 +198,10 @@ import {
             </div>
           </div>
         ))}
-        <div class="flex flex-col h-full bg-primary/5 rounded-2xl border border-primary/10 p-8 items-center justify-center text-center">
+        <div class="flex flex-col h-full bg-primary/5 rounded-2xl border border-primary/10 p-6 sm:p-8 items-center justify-center text-center">
           <TrendingUp size={48} className="text-primary mb-4 opacity-20" />
-          <h3 class="text-xl font-bold text-navy mb-2">Kontinuierliches Wachstum</h3>
-          <p class="text-sm text-slate-600">Die Assessments bauen logisch aufeinander auf und sichern den langfristigen Erfolg.</p>
+          <h3 class="heading-card-sm text-navy mb-2">Schritt für Schritt</h3>
+          <p class="text-sm text-slate-600">Jede Stufe vertieft das Wissen aus der vorherigen.</p>
         </div>
       </div>
     </div>
@@ -212,45 +210,45 @@ import {
   <!-- 5. REPORTING & KONTROLLE -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
         <div class="order-2 lg:order-1">
           <div class="grid grid-cols-2 gap-4">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-              <div class="text-3xl font-bold text-primary mb-2">100%</div>
+              <div class="text-3xl font-bold text-primary mb-2">100 %</div>
               <div class="text-sm text-slate-500">Transparenz</div>
             </div>
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-              <div class="text-3xl font-bold text-accent mb-2">Realtime</div>
-              <div class="text-sm text-slate-500">Monitoring</div>
+              <div class="text-2xl sm:text-3xl font-bold text-primary mb-2">Echtzeit</div>
+              <div class="text-sm text-slate-500">Auswertung</div>
             </div>
             <div class="col-span-2 bg-navy p-6 rounded-2xl text-white">
               <div class="flex items-center gap-4 mb-4">
                 <BarChart3 className="text-accent" />
-                <div class="font-bold">Automatisierte Reports</div>
+                <div class="font-bold">Automatische Berichte</div>
               </div>
               <p class="text-sm opacity-80">
-                Erhalten Sie detaillierte Einblicke in den Lernfortschritt Ihres Teams – jederzeit und überall.
+                Sie sehen jederzeit, wie weit Ihr Team ist.
               </p>
             </div>
           </div>
         </div>
         <div class="order-1 lg:order-2">
-          <h2 class="text-3xl md:text-4xl font-bold text-navy mb-8">Reporting & Kontrolle</h2>
+          <h2 class="heading-section text-navy mb-6">Den Lernstand im Blick</h2>
           <div class="space-y-6 text-slate-600">
             <p>
-              Für Unternehmen ist die Übersicht entscheidend. Unsere Plattform bietet detaillierte 
-              Dashboards für HR-Verantwortliche und Teamleiter.
+              Unsere Plattform zeigt HR-Verantwortlichen und Teamleitungen den Lernstand 
+              in übersichtlichen Dashboards.
             </p>
             <ul class="space-y-4">
               {[
-                "Echtzeit-Übersicht über Lernfortschritte",
-                "Automatisierte Benachrichtigungen bei Abschluss",
-                "Export-Funktionen für regulatorische Audits",
-                "Identifikation von Wissenslücken im Team"
+                "Lernfortschritte in Echtzeit",
+                "Automatische Benachrichtigung bei Abschluss",
+                "Export für regulatorische Audits",
+                "Wissenslücken im Team erkennen"
               ].map(item => (
                 <li class="flex items-center gap-3">
                   <div class="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center shrink-0">
-                    <CheckCircle2 size={14} className="text-emerald-600" />
+                    <CheckCircle2 size={14} className="text-emerald-700" />
                   </div>
                   <span class="font-medium text-navy">{item}</span>
                 </li>
@@ -265,56 +263,49 @@ import {
   <!-- 6. PREISMODELLE -->
   <section class="section-spacing bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold text-navy mb-6">Preismodelle</h2>
-        <p class="text-slate-600">Wählen Sie das passende Modell für Ihre Unternehmensgrösse.</p>
+      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+        <h2 class="heading-section text-navy mb-6">Preise</h2>
+        <p class="text-slate-600">Wählen Sie das Modell, das zur Grösse Ihres Unternehmens passt.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid lg:grid-cols-3 gap-8">
         <!-- Starter -->
-        <div class="bg-white p-8 rounded-2xl border border-slate-200 flex flex-col">
-          <h3 class="text-xl font-bold text-navy mb-2">Starter</h3>
-          <p class="text-slate-500 text-sm mb-4">CHF 1'490/Mt.</p>
-          <div class="text-sm font-bold text-primary mb-6">Pro Lizenz CHF 80/Mt.</div>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 flex flex-col">
+          <h3 class="heading-card-sm text-navy mb-2">Starter</h3>
+          <p class="heading-card text-navy mb-1">CHF 1’490 pro Monat</p>
+          <div class="text-sm font-bold text-primary mb-6">CHF 80 pro Lizenz und Monat</div>
           <ul class="space-y-3 mb-10 flex-grow">
             {[
-              "Zugang Assessment 1*",
-              "Zugang Assessment 2*",
-              "Zugang Assessment 3*",
-              "Zugang Assessment 4*",
-              "Zugang Assessment 5*",
-              "Über alle Assessments:",
-              "• Praxistipps",
-              "• Quizzes pro Modul",
-              "• Mitarbeiter Reporting"
+              "Zugang zu den Assessments 1 bis 5*",
+              "Praxistipps",
+              "Quiz pro Modul",
+              "Berichte zu jeder Person im Team"
             ].map(item => (
               <li class="flex items-start gap-3 text-sm text-slate-600">
-                <CheckCircle2 size={18} className="text-slate-400 shrink-0" />
+                <CheckCircle2 size={18} className="text-slate-500 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <a href="/kontakt/" class="w-full py-3 px-6 rounded-lg border border-navy text-navy font-bold text-center hover:bg-navy hover:text-white transition-colors">Anfragen</a>
+          <a href="/kontakt/" class="btn-secondary w-full">Anfragen</a>
         </div>
 
         <!-- Business -->
-        <div class="bg-navy p-8 rounded-2xl border border-primary/20 flex flex-col relative transform lg:-translate-y-4 shadow-2xl">
-          <div class="absolute top-0 right-8 transform -translate-y-1/2 bg-accent text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">
-            Empfohlen
+        <div class="bg-navy p-6 sm:p-8 rounded-2xl border border-primary/20 flex flex-col relative shadow-2xl">
+          <div class="flex items-center justify-between gap-4 mb-2">
+            <h3 class="heading-card-sm text-white">Business</h3>
+            <span class="text-sm font-semibold text-navy bg-accent px-3 py-1 rounded-full">Empfohlen</span>
           </div>
-          <h3 class="text-xl font-bold text-white mb-2">Business</h3>
-          <p class="text-white/60 text-sm mb-4">CHF 2'490/Mt.</p>
-          <div class="text-sm font-bold text-accent mb-6">Pro Lizenz CHF 80/Mt.</div>
+          <p class="heading-card text-white mb-1">CHF 2’490 pro Monat</p>
+          <div class="text-sm font-bold text-accent mb-6">CHF 80 pro Lizenz und Monat</div>
           <ul class="space-y-3 mb-10 flex-grow">
             {[
-              "Zugang Assessment 1 - 5*",
-              "Über alle Assessments:",
-              "• Praxistipps",
-              "• Quizzes pro Modul",
-              "• Mitarbeiter Reporting",
-              "Zusätzlich:",
-              "• 2x Trainings à 2h pro Monat",
-              "• Preisnachlass bei Trainings"
+              "Zugang zu den Assessments 1 bis 5*",
+              "Praxistipps",
+              "Quiz pro Modul",
+              "Berichte zu jeder Person im Team",
+              "2 Trainings à 2 Stunden pro Monat",
+              "Rabatt auf Trainings"
             ].map(item => (
               <li class="flex items-start gap-3 text-sm text-white/80">
                 <CheckCircle2 size={18} className="text-accent shrink-0" />
@@ -322,37 +313,34 @@ import {
               </li>
             ))}
           </ul>
-          <a href="/kontakt/" class="btn-primary w-full py-4 text-center">Angebot anfordern</a>
+          <a href="/kontakt/" class="btn-primary btn-lg w-full">Anfragen</a>
         </div>
 
         <!-- Premium -->
-        <div class="bg-white p-8 rounded-2xl border border-slate-200 flex flex-col">
-          <h3 class="text-xl font-bold text-navy mb-2">Premium</h3>
-          <p class="text-slate-500 text-sm mb-4">CHF 7'990/Mt.</p>
-          <div class="text-sm font-bold text-primary mb-2">Pro Lizenz CHF 50/Mt.</div>
-          <div class="text-xs text-slate-400 mb-6">Setup: CHF 32'000</div>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 flex flex-col">
+          <h3 class="heading-card-sm text-navy mb-2">Premium</h3>
+          <p class="heading-card text-navy mb-1">CHF 7’990 pro Monat</p>
+          <div class="text-sm font-bold text-primary mb-2">CHF 50 pro Lizenz und Monat</div>
+          <div class="text-sm text-slate-500 mb-6">Einrichtung: CHF 32’000</div>
           <ul class="space-y-3 mb-10 flex-grow">
             {[
-              "Zugang Assessment 1 - 5*",
-              "Über alle Assessments:",
-              "• Praxistipps",
-              "• Quizzes pro Modul",
-              "• Mitarbeiter Reporting",
-              "Zusätzlich:",
-              "• 4x Trainings à 2h pro Monat",
-              "• Preisnachlass bei Trainings",
-              "Academy:",
-              "• Komplettes White Labeling",
-              "• Personalisierte Academy",
-              "• Business Development"
+              "Zugang zu den Assessments 1 bis 5*",
+              "Praxistipps",
+              "Quiz pro Modul",
+              "Berichte zu jeder Person im Team",
+              "4 Trainings à 2 Stunden pro Monat",
+              "Rabatt auf Trainings",
+              "Auftritt in Ihrem Design",
+              "Persönliche Academy",
+              "Business Development"
             ].map(item => (
               <li class="flex items-start gap-3 text-sm text-slate-600">
-                <CheckCircle2 size={18} className="text-slate-400 shrink-0" />
+                <CheckCircle2 size={18} className="text-slate-500 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <a href="/kontakt/" class="w-full py-3 px-6 rounded-lg border border-navy text-navy font-bold text-center hover:bg-navy hover:text-white transition-colors">Kontaktieren</a>
+          <a href="/kontakt/" class="btn-secondary w-full">Anfragen</a>
         </div>
       </div>
     </div>
@@ -361,19 +349,19 @@ import {
   <!-- 7. POSITIONIERUNG -->
   <section class="section-spacing bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl md:text-4xl font-bold text-navy mb-12 text-center">Warum unsere Assessments anders sind</h2>
+      <h2 class="heading-section text-navy mb-8 md:mb-10 text-center">Der Unterschied zu herkömmlichen Tests</h2>
       
       <div class="grid md:grid-cols-2 gap-12">
-        <div class="bg-white p-8 rounded-2xl border border-slate-100">
-          <h3 class="text-xl font-bold text-red-600 mb-6 flex items-center gap-2">
-            <span class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center text-sm">✕</span>
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100">
+          <h3 class="heading-card-sm text-red-600 mb-6 flex items-center gap-2">
+            <span class="w-8 h-8 bg-red-100 text-red-800 rounded-full flex items-center justify-center text-sm">✕</span>
             Herkömmliche Ansätze
           </h3>
           <ul class="space-y-4">
             {[
-              "Reine Wissensabfrage ohne Praxisbezug",
-              "Statische PDF-Tests oder Papierformulare",
-              "Keine Echtzeit-Auswertung möglich",
+              "Wissensfragen ohne Bezug zur Praxis",
+              "Tests als PDF oder auf Papier",
+              "Keine Auswertung in Echtzeit",
               "Hoher administrativer Aufwand"
             ].map(item => (
               <li class="flex items-start gap-3 text-slate-500 text-sm">
@@ -383,20 +371,20 @@ import {
             ))}
           </ul>
         </div>
-        <div class="bg-white p-8 rounded-2xl border-2 border-primary/20 shadow-lg">
-          <h3 class="text-xl font-bold text-emerald-600 mb-6 flex items-center gap-2">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border-2 border-primary/20 shadow-lg">
+          <h3 class="heading-card-sm text-emerald-700 mb-6 flex items-center gap-2">
             <span class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center text-sm">✓</span>
-            Unser Assessment-System
+            Assessments von Kathiago
           </h3>
           <ul class="space-y-4">
             {[
-              "Didaktisch fundierte Transfer-Prüfung",
+              "Didaktisch fundierte Fragen mit Praxisbezug",
               "Vollständig digital und interaktiv",
               "Sofortige Resultate und Zertifikate",
-              "Nahtlose Integration in den Workflow"
+              "Einfach in den Arbeitsalltag integriert"
             ].map(item => (
               <li class="flex items-start gap-3 text-navy font-medium">
-                <CheckCircle2 size={18} className="text-emerald-500 mt-0.5 shrink-0" />
+                <CheckCircle2 size={18} className="text-emerald-700 mt-0.5 shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
@@ -407,17 +395,17 @@ import {
   </section>
 
   <!-- 8. CONVERSION -->
-  <section class="py-24 bg-navy text-white text-center relative overflow-hidden">
+  <section class="section-spacing bg-navy text-white text-center relative overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full bg-primary/5 pointer-events-none"></div>
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <h2 class="text-4xl md:text-5xl font-bold mb-8">Bereit für den nächsten Schritt?</h2>
+      <h2 class="heading-section mb-6">Lernen Sie unsere Assessments kennen</h2>
       <p class="text-xl opacity-80 mb-12 leading-relaxed">
-        Lassen Sie uns gemeinsam besprechen, wie strukturierte Assessments die Qualität 
-        Ihrer Beratung nachhaltig sichern können.
+        Im Erstgespräch zeigen wir Ihnen, wie Assessments die Qualität 
+        Ihrer Beratung sichern.
       </p>
       <div class="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="/kontakt/" class="btn-primary text-lg px-10 py-4">Erstgespräch vereinbaren</a>
-        <a href="/kontakt/" class="bg-white/10 hover:bg-white/20 text-white px-10 py-4 rounded-md font-bold text-lg transition-colors">Unterlagen anfordern</a>
+        <a href="/kontakt/" class="btn-primary btn-lg">Erstgespräch vereinbaren</a>
+        <a href="/kontakt/" class="btn-ghost btn-lg">Unterlagen anfordern</a>
       </div>
       <p class="mt-12 text-sm opacity-50">
         Unverbindliche Beratung für Unternehmen und Bildungsinstitute.

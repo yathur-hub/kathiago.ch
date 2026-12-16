@@ -12,7 +12,7 @@ import type {
   FinancingContext,
   PreferredContactTime
 } from './types';
-import { evaluateIafCheck } from './scoring';
+import { evaluateIafCheck, CATEGORY_LABELS } from './scoring';
 import {
   getCheckSessionId,
   trackCheckStart,
@@ -545,7 +545,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
       trackSubmissionError(errorType);
 
       setSubmitError(
-        'Die Übermittlung hat leider nicht funktioniert. Bitte versuche es nochmals – deine bisherigen Angaben bleiben erhalten.'
+        'Die Übermittlung hat leider nicht funktioniert. Bitte versuche es nochmals. Deine Angaben bleiben erhalten.'
       );
     } finally {
       setIsSubmitting(false);
@@ -566,9 +566,6 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
       <div className="border-b border-slate-100 bg-slate-50/80 p-3.5 sm:p-5">
         <div className="flex items-center justify-between gap-3 mb-2.5">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-accent/10 text-accent">
-              IAF-Eignungscheck
-            </span>
             {currentStep <= 7 && (
               <span className="text-xs sm:text-sm font-semibold text-slate-500">
                 Schritt {currentStep} von 7
@@ -581,7 +578,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
             )}
             {currentStep === 9 && (
               <span className="text-xs sm:text-sm font-semibold text-emerald-600">
-                Deine persönliche Einschätzung
+                Dein Ergebnis
               </span>
             )}
           </div>
@@ -635,7 +632,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   Wo stehst du aktuell beruflich?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Wähle deine aktuelle Haupttätigkeit. Ein Klick wählt die Option und führt direkt zum nächsten Schritt.
+                  Wähle deine Haupttätigkeit. Danach geht es direkt weiter.
                 </p>
               </div>
 
@@ -697,7 +694,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   Welche Qualifikation bringst du bereits mit?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Auch ohne bisherige VBV-Qualifikation kannst du den Check durchführen.
+                  Du kannst den Check auch ohne VBV-Abschluss machen.
                 </p>
               </div>
 
@@ -757,7 +754,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   Welche Themen gehören heute bereits zu deiner Beratung?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Mehrfachauswahl möglich. Wähle alle zutreffenden Themen und tippe anschliessend auf «Weiter».
+                  Wähle alle Themen aus, die zutreffen, und tippe dann auf «Weiter».
                 </p>
               </div>
 
@@ -819,7 +816,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   Was möchtest du mit der Weiterbildung erreichen?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Wähle dein wichtigstes Entwicklungsziel. Ein Klick führt direkt weiter.
+                  Wähle dein wichtigstes Ziel.
                 </p>
               </div>
 
@@ -881,7 +878,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   Wann möchtest du deine Weiterbildung starten?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Hilft uns einzuschätzen, welche Starttermine für dich in Frage kommen.
+                  So sehen wir, welche Starttermine für dich infrage kommen.
                 </p>
               </div>
 
@@ -941,7 +938,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   Welches Format passt aktuell besser zu dir?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Wir bieten sowohl interaktive Präsenz-Module als auch flexible Hybrid-Modelle.
+                  Der Lehrgang findet in Präsenz oder hybrid statt.
                 </p>
               </div>
 
@@ -997,10 +994,10 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
             >
               <div>
                 <h3 className="text-lg sm:text-2xl md:text-3xl font-bold text-navy tracking-tight mb-1 sm:mb-1.5">
-                  Wie planst du die Weiterbildung aktuell?
+                  Wie finanzierst du die Weiterbildung?
                 </h3>
                 <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-                  Reine Orientierung zur Vorbereitung für eventuelle Arbeitgeber- oder Bundesbeitrags-Optionen.
+                  So können wir dich zu Beiträgen von Arbeitgeber oder Bund beraten.
                 </p>
               </div>
 
@@ -1061,10 +1058,10 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                   </svg>
-                  <span>7 von 7 Qualifizierungsfragen beantwortet</span>
+                  <span>Alle 7 Fragen beantwortet</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-navy tracking-tight leading-tight font-sans">
-                  Fast geschafft – jetzt können wir deine Einschätzung vervollständigen.
+                  Fast geschafft! Wie erreichen wir dich?
                 </h3>
               </div>
 
@@ -1106,7 +1103,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {/* Vorname */}
                     <div>
-                      <label htmlFor="iaf_first_name" className="block text-xs font-bold text-navy uppercase tracking-wider mb-1">
+                      <label htmlFor="iaf_first_name" className="block text-xs font-bold text-navy mb-1">
                         Vorname <span className="text-accent">*</span>
                       </label>
                       <input
@@ -1116,7 +1113,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         value={contactData.first_name}
                         onChange={handleContactChange}
                         onFocus={handleContactInteraction}
-                        placeholder="z.B. Marco"
+                        placeholder="Anna"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.first_name
                             ? 'border-red-500 bg-red-50/20'
@@ -1130,7 +1127,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
 
                     {/* Nachname */}
                     <div>
-                      <label htmlFor="iaf_last_name" className="block text-xs font-bold text-navy uppercase tracking-wider mb-1">
+                      <label htmlFor="iaf_last_name" className="block text-xs font-bold text-navy mb-1">
                         Nachname <span className="text-accent">*</span>
                       </label>
                       <input
@@ -1140,7 +1137,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         value={contactData.last_name}
                         onChange={handleContactChange}
                         onFocus={handleContactInteraction}
-                        placeholder="z.B. Bernasconi"
+                        placeholder="Muster"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.last_name
                             ? 'border-red-500 bg-red-50/20'
@@ -1156,7 +1153,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                     {/* E-Mail */}
                     <div>
-                      <label htmlFor="iaf_email" className="block text-xs font-bold text-navy uppercase tracking-wider mb-1">
+                      <label htmlFor="iaf_email" className="block text-xs font-bold text-navy mb-1">
                         E-Mail <span className="text-accent">*</span>
                       </label>
                       <input
@@ -1166,7 +1163,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                         value={contactData.email}
                         onChange={handleContactChange}
                         onFocus={handleContactInteraction}
-                        placeholder="m.bernasconi@beispiel.ch"
+                        placeholder="anna.muster@beispiel.ch"
                         className={`w-full px-3.5 py-2.5 rounded-xl border font-sans text-xs sm:text-sm transition-colors focus:outline-none ${
                           errors.email
                             ? 'border-red-500 bg-red-50/20'
@@ -1180,7 +1177,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
 
                     {/* Telefonnummer */}
                     <div>
-                      <label htmlFor="iaf_phone" className="block text-xs font-bold text-navy uppercase tracking-wider mb-1">
+                      <label htmlFor="iaf_phone" className="block text-xs font-bold text-navy mb-1">
                         Telefonnummer <span className="text-accent">*</span>
                       </label>
                       <input
@@ -1205,7 +1202,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
 
                   {/* Kontaktpräferenz */}
                   <div>
-                    <label className="block text-xs font-bold text-navy uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-navy mb-1.5">
                       Wann können wir dich am besten erreichen? <span className="text-accent">*</span>
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -1322,7 +1319,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                 </div>
                 <div className="flex-1">
                   <h4 className="text-base sm:text-lg font-bold text-navy leading-snug">
-                    Danke, {contactData.first_name || 'für deine Anfrage'}. Deine Angaben wurden erfolgreich an Kathiago übermittelt.
+                    Danke, {contactData.first_name || 'für deine Anfrage'}. Wir haben deine Angaben erhalten.
                   </h4>
                   <p className="text-xs sm:text-sm text-emerald-800 font-medium mt-0.5">
                     Wir melden uns zu deinem bevorzugten Zeitpunkt bei dir ({contactData.preferred_contact_time || 'wie gewünscht'}).
@@ -1333,16 +1330,16 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
               {/* Kompakte Zusammenfassung der ausgewählten Eckdaten */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-sans">
                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 sm:p-3">
-                  <span className="text-slate-400 block text-[10px] font-bold uppercase tracking-wider mb-0.5">Gewünschter Start</span>
-                  <span className="font-semibold text-navy text-xs sm:text-sm">{answers.desired_start || '–'}</span>
+                  <span className="text-slate-400 block text-xs font-bold mb-0.5">Gewünschter Start</span>
+                  <span className="font-semibold text-navy text-xs sm:text-sm">{answers.desired_start || 'Keine Angabe'}</span>
                 </div>
                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 sm:p-3">
-                  <span className="text-slate-400 block text-[10px] font-bold uppercase tracking-wider mb-0.5">Bevorzugtes Format</span>
-                  <span className="font-semibold text-navy text-xs sm:text-sm">{answers.preferred_format || '–'}</span>
+                  <span className="text-slate-400 block text-xs font-bold mb-0.5">Bevorzugtes Format</span>
+                  <span className="font-semibold text-navy text-xs sm:text-sm">{answers.preferred_format || 'Keine Angabe'}</span>
                 </div>
                 <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 sm:p-3">
-                  <span className="text-slate-400 block text-[10px] font-bold uppercase tracking-wider mb-0.5">Kontaktzeitraum</span>
-                  <span className="font-semibold text-navy text-xs sm:text-sm">{contactData.preferred_contact_time || '–'}</span>
+                  <span className="text-slate-400 block text-xs font-bold mb-0.5">Kontaktzeitraum</span>
+                  <span className="font-semibold text-navy text-xs sm:text-sm">{contactData.preferred_contact_time || 'Keine Angabe'}</span>
                 </div>
               </div>
 
@@ -1350,16 +1347,13 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
               <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3 sm:pb-4">
                   <div>
-                    <span className="text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wider block mb-0.5">
-                      Auswertung abgeschlossen
-                    </span>
                     <h3 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight font-sans">
                       Deine persönliche Einschätzung
                     </h3>
                   </div>
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-accent/10 border border-accent/20 text-navy font-bold text-xs sm:text-sm shrink-0 self-start sm:self-auto">
                     <span className="w-2.5 h-2.5 rounded-full bg-accent animate-pulse shrink-0"></span>
-                    <span>{evaluation.category}</span>
+                    <span>{CATEGORY_LABELS[evaluation.category]}</span>
                   </div>
                 </div>
 
@@ -1368,7 +1362,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   {/* 1. Ausgangslage */}
                   <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between">
                     <div>
-                      <div className="font-bold text-navy flex items-center gap-1.5 mb-2 text-xs uppercase tracking-wider text-slate-500">
+                      <div className="font-bold text-navy flex items-center gap-1.5 mb-2 text-xs text-slate-500">
                         <svg className="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
@@ -1383,7 +1377,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   {/* 2. Entwicklungspotenzial */}
                   <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between">
                     <div>
-                      <div className="font-bold text-navy flex items-center gap-1.5 mb-2 text-xs uppercase tracking-wider text-slate-500">
+                      <div className="font-bold text-navy flex items-center gap-1.5 mb-2 text-xs text-slate-500">
                         <svg className="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                         </svg>
@@ -1398,7 +1392,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   {/* 3. Empfohlener Einstieg */}
                   <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 sm:p-4 flex flex-col justify-between">
                     <div>
-                      <div className="font-bold text-navy flex items-center gap-1.5 mb-2 text-xs uppercase tracking-wider text-slate-500">
+                      <div className="font-bold text-navy flex items-center gap-1.5 mb-2 text-xs text-slate-500">
                         <svg className="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -1411,22 +1405,19 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-400 leading-relaxed text-center sm:text-left pt-1">
-                  * Unverbindliche Ersteinschätzung auf Basis deiner Angaben – keine verbindliche Zulassungsentscheidung.
+                <p className="text-xs text-slate-500 leading-relaxed text-center sm:text-left pt-1">
+                  Diese erste Einschätzung beruht auf deinen Angaben und ist kein Zulassungsentscheid.
                 </p>
               </div>
 
               {/* 10. Nächster CTA nach der Auswertung */}
               <div className="bg-navy text-white rounded-2xl p-4 sm:p-6 shadow-md space-y-3.5">
                 <div>
-                  <span className="text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wider block mb-1">
-                    Nächster Schritt
-                  </span>
                   <h4 className="text-lg sm:text-xl font-bold tracking-tight">
                     Wie geht es weiter?
                   </h4>
                   <p className="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed max-w-2xl">
-                    Kathiago hat deine Angaben erhalten und kann deine Ausgangslage jetzt gezielt mit dir besprechen. Wir melden uns zu deinem bevorzugten Zeitpunkt bei dir.
+                    Wir melden uns zu deinem bevorzugten Zeitpunkt bei dir und besprechen deine Ausgangslage.
                   </p>
                 </div>
 
@@ -1454,7 +1445,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
                     href="/kontakt/"
                     className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-colors"
                   >
-                    Weiterbildungsberatung anfragen
+                    Beratungsgespräch vereinbaren
                   </a>
 
                   {isModal && onClose && (
@@ -1492,7 +1483,7 @@ export default function IafEignungscheck({ isModal = false, onClose, id }: IafEi
 
             <div className="flex items-center gap-3 ml-auto">
               {currentStep !== 3 && (
-                <span className="text-[11px] text-slate-400 hidden sm:inline">
+                <span className="text-xs text-slate-500 hidden sm:inline">
                   Tippe auf eine Option für Weiter
                 </span>
               )}
