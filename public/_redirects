@@ -1,0 +1,15 @@
+# Cloudflare: Umleitungen für entfernte Seiten (Version 1, Dezember 2026)
+/services/firmenaufbau/                    /services/mentoring/                       301
+/services/back-office-prozesse/            /services/mentoring/                       301
+/services/finma-registrierung-regulatorik/ /services/mentoring/                       301
+/programme/vermoegensberater-iaf/          /programme/zert-vermoegensberater-kt/      301
+/zertifizierungen/*                        /programme/                                301
+/zertifizierungen                          /programme/                                301
+/ressourcen/*                              /                                          301
+/ressourcen                                /                                          301
+/research/*                                /                                          301
+/research                                  /                                          301
+/blog/*                                    /                                          301
+/blog                                      /                                          301
+/insights/*                                /                                          301
+/insights                                  /                                          301

@@ -1,4 +1,51 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/services/firmenaufbau/",
+      "destination": "/services/mentoring/",
+      "permanent": true
+    },
+    {
+      "source": "/services/back-office-prozesse/",
+      "destination": "/services/mentoring/",
+      "permanent": true
+    },
+    {
+      "source": "/services/finma-registrierung-regulatorik/",
+      "destination": "/services/mentoring/",
+      "permanent": true
+    },
+    {
+      "source": "/programme/vermoegensberater-iaf/",
+      "destination": "/programme/zert-vermoegensberater-kt/",
+      "permanent": true
+    },
+    {
+      "source": "/zertifizierungen/:path*",
+      "destination": "/programme/",
+      "permanent": true
+    },
+    {
+      "source": "/ressourcen/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/research/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
