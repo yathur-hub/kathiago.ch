@@ -277,7 +277,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             value={formData.first_name}
             onChange={handleChange}
             placeholder="Vorname"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
               errors.first_name
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
@@ -304,7 +304,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             value={formData.last_name}
             onChange={handleChange}
             placeholder="Nachname"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
               errors.last_name
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
@@ -334,7 +334,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             value={formData.email}
             onChange={handleChange}
             placeholder="beispiel@domain.ch"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
               errors.email
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
@@ -362,7 +362,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             value={formData.phone}
             onChange={handleChange}
             placeholder="+41 78 900 88 10"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
               errors.phone
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
@@ -390,7 +390,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
           value={formData.message}
           onChange={handleChange}
           placeholder="Worum geht es? (z.B. Fragen zu Lehrgang, Zulassung oder Terminen)"
-          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy resize-none bg-white ${
+          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy resize-none bg-white ${
             errors.message
               ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
               : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
@@ -427,7 +427,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
         )}
       </button>
 
-      <p className="text-[11px] text-slate-400 text-center leading-relaxed">
+      <p className="text-xs text-slate-500 text-center leading-relaxed">
         Die Daten werden verschlüsselt übertragen und nur für diese Anfrage verwendet.
       </p>
     </form>
