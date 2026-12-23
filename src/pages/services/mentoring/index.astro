@@ -1,247 +1,150 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/ui/PageHero.astro';
+import Section from '../../../components/ui/Section.astro';
+import Steps from '../../../components/ui/Steps.astro';
+import Rows from '../../../components/ui/Rows.astro';
+import CtaBand from '../../../components/ui/CtaBand.astro';
+
+const welten = ['Vorsorge', 'Versicherungen', 'Hypotheken', 'Anlagen', 'Honorarberatung', 'Nachlass'];
+
+const prozess = [
+  { title: 'Analyse', text: 'Situation, Ziele und Lücken in allen Bereichen aufnehmen.' },
+  { title: 'Strategie', text: 'Prioritäten setzen und die Bereiche aufeinander abstimmen.' },
+  { title: 'Lösung', text: 'Produkte folgen aus der Strategie, nicht aus dem Verkaufsdruck.' },
+  { title: 'Kundentermin', text: 'Präsentieren, Einwände klären, abschliessen.' },
+  { title: 'Betreuung', text: 'Folgetermine planen und die Beratung ausbauen.' },
+];
+
+const coachingThemen = [
+  { label: 'Beratung und Verkauf', text: 'Bedarfserhebung, Gesprächs- und Abschlusstechnik, Verkaufspsychologie mit INSIGHTS MDI.' },
+  { label: 'Führung', text: 'Führungsausbildung, Recruiting, Weeklys und Events. Train-the-Trainer: Die besten Leute werden zu Ausbildnern.' },
+  { label: 'Sparring Geschäftsleitung', text: 'Strategie, Angebot, Team und Wachstum. Die Aussensicht, die mitdenkt und widerspricht.' },
+];
+
+const pensionModule = [
+  { label: 'Positionierung und Honorarmodell', meta: '01', text: 'Was die Planung wert ist und wie man den Preis verlangt.' },
+  { label: 'Kunden gewinnen', meta: '02', text: 'Woher die Kunden kommen und wie man das Thema anspricht.' },
+  { label: 'Auftritt', meta: '03', text: 'Fakten in Nutzen übersetzen.' },
+  { label: 'Auftrag und Dokumentation', meta: '04', text: 'Aus dem Gespräch wird ein bezahltes Mandat.' },
+  { label: 'Die Planung beraten', meta: '05', text: 'Was man zeigt, in welcher Reihenfolge, was man weglässt.' },
+  { label: 'Anlagen und Nachlass', meta: '06', text: 'Kapital, das Einkommen erzeugt. Und das Folgegeschäft.' },
+];
+
+const vergleich = [
+  ['Ein Seminar mit Zertifikat', 'Ein Mentoring mit Umsatzziel'],
+  ['Theorie und Musterfälle', 'Die echten Kunden, begleitet'],
+  ['Offen für alle', 'Ausgewählte Leute mit Kundenzugang'],
+];
+
+const ablauf = [
+  { title: 'Erstgespräch', text: 'Wo steht das Team, was soll sich ändern?' },
+  { title: 'Konzept', text: 'Fokus, Format, Termine und Offerte.' },
+  { title: 'Begleitung', text: 'Wir arbeiten an echten Fällen, das Team setzt um.' },
+  { title: 'Auswertung', text: 'Was hat sich verändert, wie geht es weiter?' },
+];
 ---
 
-<Layout title="Mentoring für Finanzdienstleister" description="Kathiago begleitet Finanzberater, Vermittler und Unternehmer im Finanzdienstleistungsbereich mit persönlichem Mentoring, Sparring und strategischer Orientierung.">
-  <!-- 1. HERO -->
-  <section class="relative bg-surface hero-spacing overflow-hidden">
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 -skew-x-12 transform translate-x-1/4 pointer-events-none"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-        <div class="lg:col-span-7">
-          <h1 class="heading-hero mb-6 text-navy">
-            Mentoring für Finanzdienstleister
-          </h1>
-          <p class="text-xl md:text-2xl text-primary font-medium mb-8 leading-relaxed">
-            Persönliche Begleitung für alle, die in der Finanzbranche Verantwortung übernehmen und vor wichtigen Entscheidungen stehen.
-          </p>
-          <div class="space-y-6 text-lg text-slate-600 mb-10 leading-relaxed">
-            <p>
-              Kathiago begleitet Finanzberater, Vermittler, Gründer und Führungspersonen. Wir hören zu, stellen kritische Fragen und helfen Ihnen, gute Entscheidungen für sich, Ihr Unternehmen und Ihre Kunden zu treffen.
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="/kontakt/" class="btn-primary btn-lg">Erstgespräch vereinbaren</a>
-          </div>
-        </div>
+<Layout title="Mentoring für Finanzberater" description="Coaching für KMU, Broker und Beraterteams und Mentoring Pensionsplanung: Kathiago begleitet dort, wo die Ausbildung aufhört.">
+  <PageHero
+    eyebrow="Mentoring"
+    title="Wissen allein verkauft keine Beratung."
+    lead="Wir begleiten dort, wo die Ausbildung aufhört: beim Kunden, im Team und in der Führung. Mit echten Fällen, über mehrere Wochen, bis es sitzt."
+    image="/img/kathir-und-tiago.jpg"
+    imageAlt="Kathirsan Kathirgamanathan und Tiago Garcia"
+    imageWide
+    primary={{ label: 'Erstgespräch vereinbaren', href: '/kontakt/' }}
+  />
 
-        <div class="lg:col-span-5">
-          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-2xl space-y-8 relative">
-            <div class="absolute -top-4 -right-4 w-20 h-20 bg-primary/10 rounded-full blur-2xl"></div>
-            <h3 class="heading-card text-navy">Das dürfen Sie erwarten</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              Wir begleiten Sie persönlich bei wichtigen Schritten in Ihrer Laufbahn.
-            </p>
-            <div class="space-y-4 text-sm text-slate-700 font-medium">
-              {[
-                "Ehrliche Rückmeldungen auf Augenhöhe",
-                "Erfahrung im Schweizer Markt",
-                "Klare Struktur und Zeit zum Nachdenken",
-                "Konkrete, realistische Ziele"
-              ].map((item) => (
-                <div class="flex items-center gap-3">
-                  <div class="w-2 h-2 rounded-full bg-primary"></div>
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Zwei Angebote -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+      <a href="#coaching" class="group block rounded-2xl border border-slate-200 p-8 md:p-10 hover:border-primary transition-colors">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-4">01 · Coaching</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-navy mb-3">Besser beraten, verkaufen und führen.</h2>
+        <p class="text-slate-600">Für KMU, Broker und Beraterteams, die unsere Erfahrung im eigenen Alltag brauchen.</p>
+        <span class="inline-block mt-6 text-sm font-semibold text-primary group-hover:translate-x-1 transition-transform">Mehr erfahren</span>
+      </a>
+      <a href="#pensionsplanung" class="group block rounded-2xl border border-slate-200 p-8 md:p-10 hover:border-primary transition-colors">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-4">02 · Mentoring Pensionsplanung</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-navy mb-3">Pensionsplanung lernen. Und verkaufen.</h2>
+        <p class="text-slate-600">Für Berater, die Pensionsplanungen selbst gewinnen und beim Kunden beraten wollen.</p>
+        <span class="inline-block mt-6 text-sm font-semibold text-primary group-hover:translate-x-1 transition-transform">Mehr erfahren</span>
+      </a>
     </div>
   </section>
 
-  <!-- 2. RELEVANT FOR -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-        <div>
-          <h2 class="heading-section text-navy mb-6">Für wen sich Mentoring eignet</h2>
-          <p class="text-lg text-slate-600 mb-8 leading-relaxed">
-            Sie möchten Kunden professioneller beraten, ein Team führen oder sich selbstständig machen? Dann hilft Ihnen ein Gegenüber, das die Branche kennt und ehrlich mit Ihnen spricht.
-          </p>
-          <div class="grid sm:grid-cols-2 gap-4 text-sm">
-            {[
-              "Angehende Finanzberaterinnen und Finanzberater",
-              "Selbstständige Finanzberater und Finanzplaner",
-              "Versicherungsvermittler und Broker",
-              "Vermögensberater",
-              "Gründer und Nachfolger in der Finanzbranche",
-              "Junge Unternehmerinnen und Unternehmer",
-              "Führungspersonen in Finanzvertrieben",
-              "Berater vor Prüfungen und Zertifizierungen"
-            ].map((item) => (
-              <div class="flex items-center gap-2 p-3 bg-surface rounded-xl border border-slate-100 font-medium text-navy text-sm">
-                <svg class="w-4 h-4 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+  <!-- Coaching -->
+  <Section
+    id="coaching"
+    tone="surface"
+    eyebrow="Coaching"
+    title="Wir bringen die PS auf die Strasse."
+    lead="Für KMU, Broker und Vertriebsorganisationen. Wir geben weiter, was wir selbst jeden Tag beim Kunden tun: alle Bereiche abholen, sauber aufeinander abstimmen und daraus die richtigen Lösungen ableiten."
+  >
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-navy mb-2">Ein Kunde. Sechs Welten.</h3>
+      <p class="text-slate-600 max-w-2xl mb-6">Wer nur ein Produkt anspricht, lässt den Rest liegen. Und der Kunde holt ihn sich woanders.</p>
+      <ul class="flex flex-wrap gap-3">
+        {welten.map((w) => <li class="px-4 py-2 rounded-full bg-white border border-slate-200 text-sm font-medium text-navy">{w}</li>)}
+      </ul>
+    </div>
 
-        <div class="bg-surface p-6 sm:p-8 rounded-3xl border border-slate-100">
-          <h3 class="heading-card text-navy mb-6">Typische Ausgangslagen</h3>
-          <p class="text-slate-600 text-sm mb-6">In diesen Situationen hilft ein Mentoring besonders:</p>
-          <ul class="space-y-4 text-slate-700 text-sm leading-relaxed">
-            <li><strong>Selbstständigkeit vorbereiten:</strong> Sie möchten sich als Finanzberater oder Vermittler selbstständig machen.</li>
-            <li><strong>Positionierung entwickeln:</strong> Fachlich sind Sie stark, aber Sie wissen noch nicht, wie Sie auftreten und Kunden gewinnen.</li>
-            <li><strong>Strategie besprechen:</strong> Sie möchten Marktauftritt, Vertrieb, Preise oder Honorarmodelle mit jemandem durchdenken.</li>
-            <li><strong>Führung übernehmen:</strong> Sie übernehmen ein Team oder ein Vertriebsbüro.</li>
-            <li><strong>Qualität absichern:</strong> Sie möchten mit regulatorischen Fragen und schwierigen Kundensituationen sicher umgehen.</li>
-          </ul>
-        </div>
+    <h3 class="text-xl font-bold text-navy mb-6">Der Beratungsprozess, den das Team einübt</h3>
+    <Steps steps={prozess} />
+
+    <div class="mt-14">
+      <Rows rows={coachingThemen} />
+    </div>
+    <p class="mt-8 text-sm text-slate-500">Format: Schulungstage im Team, Begleitung im Alltag, feste Termine mit der Geschäftsleitung.</p>
+  </Section>
+
+  <!-- Mentoring Pensionsplanung -->
+  <Section
+    id="pensionsplanung"
+    eyebrow="Mentoring Pensionsplanung"
+    title="Pensionsplanung lernen. Und verkaufen."
+    lead="Bei der Pensionierung wird Kapital frei, im Schnitt rund CHF 300'000 pro Kunde. Wer plant, berät auch die Umsetzung. Trotzdem sprechen viele Berater das Thema gar nicht an."
+  >
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 space-y-6 text-slate-600 leading-relaxed">
+        <p>Die Berater lernen, die Pensionsplanung als Honorarauftrag zu gewinnen und dem Kunden verständlich zu zeigen. Rechnen müssen sie nicht, das macht unser Planungstool.</p>
+        <p class="font-semibold text-navy">Kunde, Honorar und Umsetzung bleiben bei dir.</p>
+        <dl class="grid grid-cols-2 gap-6 pt-6 border-t border-slate-200">
+          <div><dt class="font-display text-3xl font-bold text-navy">6</dt><dd class="text-sm">Halbe Morgen über drei Monate, vor Ort</dd></div>
+          <div><dt class="font-display text-3xl font-bold text-navy">3–5</dt><dd class="text-sm">Ausgewählte Berater pro Gruppe</dd></div>
+          <div><dt class="font-display text-3xl font-bold text-navy">1</dt><dd class="text-sm">Pensionsplanung pro Person als Ziel</dd></div>
+          <div><dt class="font-display text-3xl font-bold text-navy">1'000+</dt><dd class="text-sm">Eigene Pensionsplanungen seit 2019</dd></div>
+        </dl>
+      </div>
+      <div class="lg:col-span-7">
+        <h3 class="text-xl font-bold text-navy mb-2">Von der Ansprache bis zur Umsetzung</h3>
+        <p class="text-slate-600 mb-6">Dazu Rollenspiele und die echten Kunden der Teilnehmenden. Was am Vormittag besprochen wird, setzen sie in der Woche danach um.</p>
+        <Rows rows={pensionModule} />
       </div>
     </div>
-  </section>
 
-  <!-- 3. SCHWERPUNKTE -->
-  <section class="section-spacing bg-surface">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-16">
-        <h2 class="heading-section text-navy mb-4">Themen im Mentoring</h2>
-        <p class="text-lg text-slate-600">Wir richten die Gespräche nach Ihren Zielen aus. Diese Themen kommen häufig vor.</p>
+    <div class="mt-16 grid md:grid-cols-2 rounded-2xl overflow-hidden border border-slate-200">
+      <div class="p-8 bg-surface">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-400 mb-5">Nicht</p>
+        <ul class="space-y-4">{vergleich.map(([a]) => <li class="text-slate-500">{a}</li>)}</ul>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {[
-          {
-            title: "Standort und Ziele",
-            desc: "Wo stehen Sie beruflich, und wohin möchten Sie? Wir klären Ihre Ziele und Ihre künftige Rolle."
-          },
-          {
-            title: "Positionierung und Marktauftritt",
-            desc: "Wofür stehen Sie als Berater? Wir bestimmen Ihre Zielgruppe und den Nutzen, den Sie bieten."
-          },
-          {
-            title: "Ihr Beratungsansatz",
-            desc: "Wir arbeiten an Gesprächsführung, Bedarfsanalyse und Dokumentation und besprechen, wie Sie mit Erwartungen umgehen."
-          },
-          {
-            title: "Selbstständigkeit",
-            desc: "Wir begleiten Sie beim Start und entwickeln Geschäftsmodell, Honorare und Netzwerk mit Ihnen."
-          },
-          {
-            title: "Führung",
-            desc: "Sie finden in Ihre Führungsrolle, bauen Ihr Team auf und fördern eine gute Lernkultur."
-          },
-          {
-            title: "Blick von aussen",
-            desc: "Sie besprechen anstehende Entscheidungen mit uns, zum Beispiel zu neuen Angeboten oder Kooperationen."
-          }
-        ].map((item) => (
-          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 flex flex-col h-full hover:shadow-md transition-all">
-            <h4 class="text-lg text-navy mb-3">{item.title}</h4>
-            <p class="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
-          </div>
-        ))}
+      <div class="p-8 bg-primary text-white">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/70 mb-5">Sondern</p>
+        <ul class="space-y-4">{vergleich.map(([, b]) => <li class="font-semibold">{b}</li>)}</ul>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <!-- Abgrenzungen -->
-  <section class="section-spacing bg-white border-t border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="heading-section text-navy mb-8 md:mb-10 text-center">Was unterscheidet Mentoring von unseren anderen Angeboten?</h2>
-      <div class="grid lg:grid-cols-3 gap-8">
-        <div class="bg-surface p-6 rounded-2xl border border-slate-100">
-          <h4 class="text-base text-navy mb-2">Bildungsprogramme</h4>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            In den Lehrgängen erwerben Sie Fachwissen und bereiten sich auf Prüfungen vor. Im Mentoring besprechen wir, wie Sie dieses Wissen in Ihrem Alltag einsetzen.
-          </p>
-        </div>
-        <div class="bg-surface p-6 rounded-2xl border border-slate-100">
-          <h4 class="text-base text-navy mb-2">Firmenaufbau</h4>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Beim Firmenaufbau geht es um Geschäftsmodell, Regulierung und Verträge. Im Mentoring stehen Sie selbst im Zentrum: Ihre Rolle, Ihre Entscheidungen und Ihre Entwicklung.
-          </p>
-        </div>
-        <div class="bg-surface p-6 rounded-2xl border border-slate-100">
-          <h4 class="text-base text-navy mb-2">Operative Unterstützung</h4>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Hier erledigen wir administrative Aufgaben für Sie. Im Mentoring überlegen wir gemeinsam, wie Sie solche Aufgaben langfristig reduzieren.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Ablauf -->
+  <Section tone="surface" eyebrow="Ablauf" title="So beginnen wir">
+    <Steps steps={ablauf} />
+  </Section>
 
-  <!-- WARUM KATHIAGO -->
-  <section class="section-spacing bg-surface border-t border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-12">
-        <h2 class="heading-section text-navy mb-4">Warum Kathiago?</h2>
-        <p class="text-slate-600">
-          Wir kennen die Schweizer Finanzbranche aus der Ausbildung und aus der eigenen Praxis. Deshalb können wir Ihnen konkret weiterhelfen.
-        </p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
-        <div class="bg-white p-6 rounded-2xl border border-slate-100">
-          <h4 class="text-navy mb-2">Ein Netzwerk in der Branche</h4>
-          <p class="text-slate-600 text-sm">Sie erhalten Zugang zu unserem Netzwerk aus Depotbanken, Softwareanbietern, Treuhändern und Fachleuten.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-100">
-          <h4 class="text-navy mb-2">Bewährte Vorlagen</h4>
-          <p class="text-slate-600 text-sm">Wir stellen Ihnen Vorlagen für Mailings, Honorarvereinbarungen, Kooperationsverträge und Wachstumskonzepte bereit.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FORMATS, PROCESS & FAQ -->
-  <section class="section-spacing bg-white border-t border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
-        <div>
-          <h2 class="heading-section text-navy mb-8">Der Ablauf</h2>
-          <div class="space-y-8">
-            {[
-              { num: "1", title: "Erstgespräch", desc: "Wir besprechen Ihre Ziele und wobei Ihnen das Mentoring helfen soll." },
-              { num: "2", title: "Standortbestimmung", desc: "Wir schauen Ihre aktuelle Rolle und die anstehenden Entscheidungen an." },
-              { num: "3", title: "Schwerpunkte", desc: "Wir legen gemeinsam fest, welche Themen Priorität haben." },
-              { num: "4", title: "Begleitung", desc: "Wir arbeiten in regelmässigen Gesprächen an Ihren Fragen. Dazwischen setzen Sie konkrete Schritte um." }
-            ].map((step) => (
-              <div class="flex gap-4">
-                <div class="w-10 h-10 rounded-full bg-primary/10 text-primary-dark flex items-center justify-center font-bold flex-shrink-0">
-                  {step.num}
-                </div>
-                <div>
-                  <h4 class="text-navy">{step.title}</h4>
-                  <p class="text-sm text-slate-600 mt-1">{step.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2 class="heading-section text-navy mb-8">Häufige Fragen</h2>
-          <div class="space-y-6">
-            <div>
-              <h4 class="text-base text-navy mb-2">Ist Mentoring ein standardisierter Kurs?</h4>
-              <p class="text-sm text-slate-600">Nein. Wir begleiten Sie einzeln und richten uns nach Ihren Zielen. Auf Prüfungen bereiten Sie sich in unseren Lehrgängen vor.</p>
-            </div>
-            <div>
-              <h4 class="text-base text-navy mb-2">Wie kann die Zusammenarbeit aussehen?</h4>
-              <p class="text-sm text-slate-600">Möglich sind ein einzelnes Gespräch, eine Begleitung während der Gründung oder ein längeres Mentoring parallel zu Ihrer Zertifizierung.</p>
-            </div>
-            <div>
-              <h4 class="text-base text-navy mb-2">Kann Mentoring mit Bildungsprogrammen kombiniert werden?</h4>
-              <p class="text-sm text-slate-600">Ja. Wir begleiten Sie gerne dabei, Ihr neues Wissen bei den ersten eigenen Kunden anzuwenden.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. ACTION BOX -->
-  <section class="section-spacing bg-navy text-white relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-1/3 h-full bg-primary/5 -skew-x-12 transform translate-x-1/3 pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
-      <h2 class="heading-section max-w-3xl mx-auto">Lernen wir uns kennen</h2>
-      <p class="text-lg text-slate-300 max-w-2xl mx-auto">Das erste Orientierungsgespräch ist kostenlos. Die Zahl der Mentoringplätze ist begrenzt.</p>
-      <a href="/kontakt/" class="btn-accent btn-lg">Erstgespräch vereinbaren</a>
-    </div>
-  </section>
+  <CtaBand
+    title="Ein Gespräch. Ein Konzept."
+    text="Wir klären, wo das Team steht und was sich ändern soll. Danach folgt ein konkreter Vorschlag."
+    primary={{ label: 'Erstgespräch vereinbaren', href: '/kontakt/' }}
+    secondary={{ label: 'Zu den Ausbildungen', href: '/programme/' }}
+  />
 </Layout>

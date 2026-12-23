@@ -1,44 +1,57 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { Check } from 'lucide-react';
-import { ContentService } from '../../services/contentService';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import ProgramCards from '../../components/ui/ProgramCards.astro';
+import Beraterregister from '../../components/ui/Beraterregister.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
 
-const programs = await ContentService.getPrograms();
+const weg = [
+  { nr: 'Stufe 1', titel: 'Einstieg', kurs: 'Versicherungsvermittler VBV', text: 'Der Zugang zum Beruf und zum Register für Versicherungsvermittler.' },
+  { nr: 'Stufe 2', titel: 'Beraterregister', kurs: 'Vermögensberater KT und FIDLEG', text: 'Die Nachweise für die Anlageberatung nach FIDLEG.' },
+  { nr: 'Stufe 3', titel: 'Ganzheitlich beraten', kurs: 'Dipl. Finanzberater IAF', text: 'Vermögen, Immobilien, Vorsorge und Steuern in einer Beratung.' },
+  { nr: 'Stufe 4', titel: 'Finanzplanung', kurs: 'Eidg. Finanzplaner', text: 'Der Fachausweis für Pensionierung, Nachfolge und Nachlass.' },
+];
 ---
 
-<Layout
-  title="Programme"
-  description="Alle Lehrgänge von Kathiago im Überblick: Versicherungsvermittler VBV, Vermögensberater KT, FIDLEG Verhaltensregeln, Finanzberater IAF und eidg. Finanzplaner."
->
-  <section class="bg-navy text-white hero-spacing">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="heading-hero mb-6">Unsere <span class="text-accent">Bildungsprogramme</span></h1>
-      <p class="text-xl text-slate-300 max-w-2xl">Vom Einstieg bis zum eidgenössischen Fachausweis. Finden Sie den Lehrgang, der zu Ihnen passt.</p>
-    </div>
-  </section>
+<Layout title="Ausbildungen" description="Die Ausbildungen von Kathiago: Versicherungsvermittler VBV, Vermögensberater KT, FIDLEG Verhaltensregeln, Dipl. Finanzberater IAF und Eidg. Finanzplaner.">
+  <PageHero
+    eyebrow="Ausbildungen"
+    title="Vom ersten Tag<br/>zum Finanzplaner."
+    lead="Fünf Ausbildungen, vier Stufen. Jede baut auf der vorherigen auf, und auf jeder Stufe unterrichten Leute, die selbst beraten."
+    primary={{ label: 'Beratungsgespräch vereinbaren', href: '/kontakt/' }}
+    secondary={{ label: 'Alle Ausbildungen', href: '#ausbildungen' }}
+    facts={[
+      { value: '750+', label: 'Teilnehmende seit 2020' },
+      { value: '79 %', label: 'Prüfungserfolg Dipl. Finanzberater IAF' },
+      { value: '120+', label: 'Vergebene Zertifikate seit 2020' },
+      { value: '5,0', label: 'Sterne aus 84 Google-Bewertungen' },
+    ]}
+  />
 
-  <section class="section-spacing">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8">
-        {programs.map((program, i) => (
-          <div class:list={["card flex flex-col lg:col-span-2", i === 3 && "lg:col-start-2", i === 4 && "md:col-span-2 lg:col-span-2"]}>
-            <div class="p-6 sm:p-8 flex-grow">
-              <h3 class="heading-card mb-4">{program.data.title}</h3>
-              <p class="text-slate-600 mb-8">{program.data.metaDescription}</p>
-              <ul class="space-y-2 mb-8">
-                {program.data.modules?.slice(0, 3).map(mod => (
-                  <li class="text-sm text-slate-500 flex items-center">
-                    <span class="text-primary mr-2"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span> {mod}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div class="px-6 sm:px-8 pb-6 sm:pb-8">
-              <a href={`/programme/${program.data.slug || program.id}/`} class="btn-primary w-full">Lehrgang ansehen</a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Section eyebrow="Der Weg" title="Vier Stufen. Ein Ziel.">
+    <ol class="grid sm:grid-cols-2 xl:grid-cols-4 gap-px bg-slate-200 rounded-2xl overflow-hidden border border-slate-200">
+      {weg.map((w) => (
+        <li class="bg-white p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-4">{w.nr} · {w.titel}</p>
+          <p class="text-xl font-bold text-navy mb-2">{w.kurs}</p>
+          <p class="text-sm text-slate-600 leading-relaxed">{w.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-6 text-slate-500">Begleitend auf jeder Stufe: Coaching, Refresher und Mentoring.</p>
+  </Section>
+
+  <Beraterregister aktiv="keiner" />
+
+  <Section id="ausbildungen" tone="surface" eyebrow="Ausbildungen" title="Alle Ausbildungen im Überblick">
+    <ProgramCards />
+  </Section>
+
+
+  <CtaBand
+    title="Welche Stufe passt zu dir?"
+    primary={{ label: 'Beratungsgespräch vereinbaren', href: '/kontakt/' }}
+    secondary={{ label: 'Für Unternehmen', href: '/fuer-unternehmen/' }}
+  />
 </Layout>

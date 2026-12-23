@@ -1,0 +1,30 @@
+---
+// Weg ins Beraterregister nach FIDLEG: auf KT und FIDLEG gleich
+interface Props { aktiv?: 'kt' | 'fidleg' | 'keiner' }
+const { aktiv } = Astro.props;
+const schritte = [
+  { id: 'kt', nr: '01', titel: 'Fachkenntnisse', kurs: 'Zert. Vermögensberater KT', text: 'Nachweis nach Art. 6 FIDLEG. Prüfung digital, von überall.', href: '/programme/zert-vermoegensberater-kt/' },
+  { id: 'fidleg', nr: '02', titel: 'Verhaltensregeln', kurs: 'FIDLEG Verhaltensregeln', text: 'Nachweis nach Art. 7–20 FIDLEG. Vier Stunden live online, mit Prüfung.', href: '/programme/fidleg-verhaltensregeln/' },
+  { id: 'refresher', nr: '03', titel: 'Auffrischen', kurs: 'Refresher FIDLEG', text: 'Für alle, die schon eingetragen sind und auf dem neuesten Stand bleiben.', href: '/programme/fidleg-verhaltensregeln/#refresher' },
+];
+---
+<section class="bg-navy text-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="max-w-3xl mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] mb-4 text-sky-300">Beraterregister</p>
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight">Ins Beraterregister nach FIDLEG.<br />Alles bei uns.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-slate-300">Wer Kunden zu Finanzinstrumenten berät, braucht für die Eintragung zwei Nachweise. Beide gibt es bei Kathiago, ohne für eine Prüfung anreisen zu müssen.</p>
+    </header>
+    <ol class="grid lg:grid-cols-3 gap-6">
+      {schritte.map((s) => (
+        <li>
+          <a href={s.href} class:list={['block h-full rounded-2xl p-6 sm:p-8 transition-colors', s.id === aktiv ? 'bg-white text-navy' : 'border border-white/15 hover:border-white/40']}>
+            <p class:list={['text-xs font-bold uppercase tracking-[0.18em] mb-4', s.id === aktiv ? 'text-primary' : 'text-sky-300']}>{s.nr} · {s.titel}</p>
+            <p class="text-xl font-bold mb-2">{s.kurs}</p>
+            <p class:list={['text-sm leading-relaxed', s.id === aktiv ? 'text-slate-600' : 'text-slate-300']}>{s.text}</p>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

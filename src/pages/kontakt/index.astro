@@ -1,41 +1,26 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { Mail, Phone } from 'lucide-react';
 import ContactForm from '../../components/ContactForm';
 ---
 
-<Layout
-  title="Kontakt"
-  description="Kontaktieren Sie Kathiago bei Fragen zu Lehrgängen, Zulassung, Terminen oder Schulungen für Ihr Unternehmen."
->
-  <section class="section-spacing">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <div>
-          <h1 class="heading-hero mb-6">Lassen Sie uns <span class="text-primary">sprechen</span>.</h1>
-          <p class="text-xl text-slate-600 mb-10">
-            Haben Sie Fragen zu unseren Lehrgängen oder möchten Sie Ihr Team weiterbilden? Wir helfen Ihnen gerne weiter.
-          </p>
-          
-          <div class="space-y-6">
-            <div class="flex items-center space-x-4">
-              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark">
-                <Phone size={18} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" />
-              </div>
-              <span class="font-medium">+41 78 900 88 10</span>
-            </div>
-            <div class="flex items-center space-x-4">
-              <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary-dark">
-                <Mail size={18} strokeWidth={2} className="inline-block shrink-0" aria-hidden="true" />
-              </div>
-              <span class="font-medium">info@kathiago.ch</span>
-            </div>
-          </div>
+<Layout title="Kontakt" description="Kontakt zu Kathiago: Fragen zu Ausbildungen, Mentoring oder einer Zusammenarbeit fürs Unternehmen.">
+  <section class="bg-surface border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-6">Kontakt</p>
+          <h1 class="text-4xl sm:text-5xl font-bold text-navy leading-[1.08] mb-6">Sprechen wir.</h1>
+          <p class="text-lg text-slate-600 leading-relaxed mb-10">Fragen zu einer Ausbildung, zum Mentoring oder zu einer Zusammenarbeit fürs Team? Schreib uns. Wir melden uns persönlich.</p>
+          <dl class="divide-y divide-slate-200 border-y border-slate-200">
+            <div class="flex justify-between gap-6 py-4"><dt class="text-slate-500">Telefon</dt><dd><a href="tel:+41789008810" class="font-semibold text-navy hover:text-primary">+41 78 900 88 10</a></dd></div>
+            <div class="flex justify-between gap-6 py-4"><dt class="text-slate-500">E-Mail</dt><dd><a href="mailto:info@kathiago.ch" class="font-semibold text-navy hover:text-primary">info@kathiago.ch</a></dd></div>
+            <div class="flex justify-between gap-6 py-4"><dt class="text-slate-500">Unterricht</dt><dd class="font-semibold text-navy text-right">Offsite Lab, Wallisellen</dd></div>
+          </dl>
         </div>
-        
-        <div class="card p-6 sm:p-8 bg-surface">
-          <h2 class="heading-card mb-6">Kontaktformular</h2>
-          <ContactForm client:load />
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10">
+            <ContactForm client:load />
+          </div>
         </div>
       </div>
     </div>

@@ -79,13 +79,13 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
     if (!formData.email.trim()) {
       newErrors.email = 'Bitte E-Mail-Adresse eingeben.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      newErrors.email = 'Bitte eine gültige E-Mail-Adresse eingeben.';
+      newErrors.email = 'Bitte gib eine gültige E-Mail-Adresse ein.';
     }
     if (!formData.phone.trim()) {
       newErrors.phone = 'Bitte Telefonnummer eingeben.';
     }
     if (!formData.message.trim()) {
-      newErrors.message = 'Bitte eine kurze Nachricht eingeben.';
+      newErrors.message = 'Bitte gib eine kurze Nachricht ein.';
     }
 
     setErrors(newErrors);
@@ -199,7 +199,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Die Nachricht konnte nicht gesendet werden.');
+        throw new Error(errorData.error || 'Server-Fehler beim Senden.');
       }
 
       setIsSuccess(true);
@@ -217,7 +217,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
     } catch (err: any) {
       console.error('Form submission failed:', err);
       setSubmitError(
-        'Die Nachricht konnte leider nicht gesendet werden. Bitte später erneut versuchen oder direkt an info@kathiago.ch schreiben.'
+        'Etwas ist schiefgelaufen. Bitte versuche es erneut oder kontaktiere uns direkt per E-Mail unter info@kathiago.ch.'
       );
     } finally {
       setIsSubmitting(false);
@@ -232,14 +232,14 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7"></path>
           </svg>
         </div>
-        <h3 className="heading-card text-navy mb-3">Vielen Dank für die Nachricht</h3>
+        <h3 className="text-2xl font-bold text-navy mb-3">Danke für die Nachricht.</h3>
         <p className="text-slate-600 max-w-sm mx-auto text-sm leading-relaxed mb-6">
-          Wir haben die Angaben erhalten und melden uns so schnell wie möglich.
+          Die Angaben sind bei uns. Wir melden uns so schnell wie möglich.
         </p>
         <button
           type="button"
           onClick={() => setIsSuccess(false)}
-          className="text-sm font-semibold text-primary hover:underline"
+          className="text-xs font-semibold text-primary hover:underline"
         >
           Weitere Nachricht senden
         </button>
@@ -263,7 +263,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div>
-          <label htmlFor="first_name" className="block text-sm font-semibold text-slate-700 mb-2">
+          <label htmlFor="first_name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
             Vorname *
           </label>
           <input
@@ -276,21 +276,21 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             required
             value={formData.first_name}
             onChange={handleChange}
-            placeholder="Anna"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
+            placeholder="Vorname"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
               errors.first_name
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
             }`}
           />
           {errors.first_name && (
-            <p className="text-sm text-rose-600 mt-1.5" id="error-first_name">
+            <p className="text-xs text-rose-600 mt-1.5" id="error-first_name">
               {errors.first_name}
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="last_name" className="block text-sm font-semibold text-slate-700 mb-2">
+          <label htmlFor="last_name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
             Nachname *
           </label>
           <input
@@ -303,15 +303,15 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             required
             value={formData.last_name}
             onChange={handleChange}
-            placeholder="Muster"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
+            placeholder="Nachname"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
               errors.last_name
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
             }`}
           />
           {errors.last_name && (
-            <p className="text-sm text-rose-600 mt-1.5" id="error-last_name">
+            <p className="text-xs text-rose-600 mt-1.5" id="error-last_name">
               {errors.last_name}
             </p>
           )}
@@ -320,7 +320,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-2">
+          <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
             E-Mail-Adresse *
           </label>
           <input
@@ -333,22 +333,22 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             required
             value={formData.email}
             onChange={handleChange}
-            placeholder="anna.muster@beispiel.ch"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
+            placeholder="beispiel@domain.ch"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
               errors.email
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
             }`}
           />
           {errors.email && (
-            <p className="text-sm text-rose-600 mt-1.5" id="error-email">
+            <p className="text-xs text-rose-600 mt-1.5" id="error-email">
               {errors.email}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 mb-2">
+          <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
             Telefon *
           </label>
           <input
@@ -361,15 +361,15 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
             required
             value={formData.phone}
             onChange={handleChange}
-            placeholder="+41 79 123 45 67"
-            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy bg-white ${
+            placeholder="+41 78 900 88 10"
+            className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy bg-white ${
               errors.phone
                 ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
                 : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
             }`}
           />
           {errors.phone && (
-            <p className="text-sm text-rose-600 mt-1.5" id="error-phone">
+            <p className="text-xs text-rose-600 mt-1.5" id="error-phone">
               {errors.phone}
             </p>
           )}
@@ -377,34 +377,34 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-semibold text-slate-700 mb-2">
+        <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
           Nachricht *
         </label>
         <textarea
           id="message"
           name="message"
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? 'error-message' : undefined}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'error-message' : undefined}
           rows={4}
           required
           value={formData.message}
           onChange={handleChange}
-          placeholder="Zum Beispiel Fragen zu Lehrgang, Zulassung oder Terminen"
-          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-base text-navy resize-none bg-white ${
+          placeholder="Worum geht es? (z.B. Fragen zu Lehrgang, Zulassung oder Terminen)"
+          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 outline-none transition-all text-sm text-navy resize-none bg-white ${
             errors.message
               ? 'border-rose-400 focus:ring-rose-200 focus:border-rose-500'
               : 'border-slate-200 focus:ring-primary/20 focus:border-primary'
           }`}
         ></textarea>
         {errors.message && (
-          <p className="text-sm text-rose-600 mt-1.5" id="error-message">
+          <p className="text-xs text-rose-600 mt-1.5" id="error-message">
             {errors.message}
           </p>
         )}
       </div>
 
       {submitError && (
-        <div role="alert" className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-sm text-rose-700 leading-relaxed">
+        <div role="alert" className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 leading-relaxed">
           {submitError}
         </div>
       )}
@@ -412,7 +412,7 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
       <button
         type="submit"
         disabled={isSubmitting}
-        className="btn-primary w-full"
+        className="btn-primary w-full py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-primary/20 hover:shadow-xl transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
       >
         {isSubmitting ? (
           <>
@@ -420,15 +420,15 @@ export default function ContactForm({ formName = 'Kontaktformular', onSuccess }:
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span>Wird gesendet …</span>
+            <span>Wird übermittelt...</span>
           </>
         ) : (
           <span>Nachricht senden</span>
         )}
       </button>
 
-      <p className="text-sm text-slate-500 text-center leading-relaxed">
-        Die Daten werden verschlüsselt übertragen und nur zur Bearbeitung der Anfrage verwendet.
+      <p className="text-[11px] text-slate-400 text-center leading-relaxed">
+        Die Daten werden verschlüsselt übertragen und nur für diese Anfrage verwendet.
       </p>
     </form>
   );

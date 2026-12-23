@@ -1,51 +1,96 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { Check } from 'lucide-react';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import Steps from '../../components/ui/Steps.astro';
+import CtaBand from '../../components/ui/CtaBand.astro';
+
+const probleme = [
+  { titel: 'Produkt statt Beratung', text: 'Berater verkaufen, was sie kennen. Vermögen, Steuern, Immobilien und Vorsorge bleiben getrennte Welten.' },
+  { titel: 'Führung unterrichtet', text: 'Die besten Leute erklären Grundlagen, statt selbst zu beraten und das Team zu führen.' },
+  { titel: 'Jeder startet bei null', text: 'Wissen steckt in Köpfen, nicht im System. Mit jedem neuen Berater beginnt alles von vorne.' },
+];
+const bausteine = [
+  { nr: '01 · Fundament', titel: 'VBV über unsere Infrastruktur', text: 'Neue Berater lernen in unserer Lernwelt und unseren Klassen. Selbst bauen muss das Unternehmen nichts davon.', href: '/programme/versicherungsvermittler-vbv/' },
+  { nr: '02 · Herzstück', titel: 'Dipl. Finanzberater IAF', text: 'Aus Versicherungsberatern werden ganzheitliche Berater: Vermögen, Steuern, Immobilien und Vorsorge.', href: '/programme/finanzberater-iaf/' },
+  { nr: '03 · Umsetzung', titel: 'Coaching und Mentoring', text: 'Damit das Gelernte beim Kunden ankommt: Beratung, Verkauf, Führung und Pensionsplanung.', href: '/services/mentoring/' },
+];
+const modelle = [
+  { titel: 'Einstieg', kurz: 'Plätze in unseren Klassen', text: 'Einzelne Berater starten in den offenen Klassen VBV oder IAF.' },
+  { titel: 'Ausbau', kurz: 'Eigene Firmenklasse', text: 'Ab einer Gruppe eine Klasse nur für das eigene Team, mit eigenen Fällen und Produkten.' },
+  { titel: 'Partnerschaft', kurz: 'Die eigene Akademie', text: 'Ausbildung, Infrastruktur und Coaching aus einer Hand. Wir bauen die Abteilung gemeinsam auf.' },
+];
 ---
 
-<Layout 
-  title="Für Unternehmen" 
-  description="Interne Schulungen und eigene Lernplattformen für Finanzinstitute und Beratungsunternehmen in der Schweiz."
->
-  <section class="section-spacing bg-navy text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h1 class="heading-hero mb-6">Lösungen für <span class="text-accent">Unternehmen</span></h1>
-      <p class="text-xl text-slate-300 max-w-2xl">Wir bilden Ihr ganzes Beraterteam weiter, digital und rechtssicher.</p>
-    </div>
-  </section>
+<Layout title="Für Unternehmen" description="Kathiago baut mit Vertriebsorganisationen die eigene Ausbildung auf: VBV, Dipl. Finanzberater IAF, Coaching und Mentoring aus einer Hand.">
+  <PageHero
+    eyebrow="Für Unternehmen"
+    title="Wir bauen<br/>eure Akademie."
+    lead="Für Vertriebsorganisationen, Broker und Versicherer, die Berater nicht nur durch die Prüfung bringen, sondern zu ganzheitlichen Beratern entwickeln wollen."
+    image="/img/kathiago-seminar.jpg"
+    imageAlt="Firmenklasse im Seminar"
+    primary={{ label: 'Gespräch vereinbaren', href: '/kontakt/' }}
+    secondary={{ label: 'So gehen wir vor', href: '#vorgehen' }}
+    facts={[
+      { value: '750+', label: 'Teilnehmende seit 2020' },
+      { value: '79 %', label: 'Prüfungserfolg Dipl. Finanzberater IAF' },
+      { value: "14'000+", label: 'Beratungen unserer Dozierenden' },
+      { value: '5,0', label: 'Sterne aus 84 Google-Bewertungen' },
+    ]}
+  />
 
-  <section class="section-spacing">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <div>
-          <h2 class="heading-section mb-6">Ihre eigene Akademie</h2>
-          <p class="text-slate-600 mb-6">
-            Wir binden unsere Lehrgänge in Ihre bestehende Infrastruktur ein oder bauen eine Akademie unter Ihrer eigenen Marke auf.
-          </p>
-          <ul class="space-y-4 mb-10">
-            <li class="flex items-center space-x-3">
-              <span class="text-emerald-700 font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
-              <span>Gestaltung nach Ihrem Corporate Design</span>
-            </li>
-            <li class="flex items-center space-x-3">
-              <span class="text-emerald-700 font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
-              <span>Auswertung der Lernfortschritte</span>
-            </li>
-            <li class="flex items-center space-x-3">
-              <span class="text-emerald-700 font-bold"><Check size={16} strokeWidth={3} className="inline-block shrink-0" aria-hidden="true" /></span>
-              <span>Fallstudien aus Ihrem Unternehmen</span>
-            </li>
-          </ul>
-          <a href="/kontakt/" class="btn-primary">Beratungsgespräch vereinbaren</a>
-        </div>
-        <img
-          src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/03_Seminar_Formal-Weisshemden/kathiago-seminar-formal-01.jpeg"
-          alt="Seminar von Kathiago mit einem Beraterteam"
-          class="w-full aspect-[4/3] object-cover rounded-3xl"
-          loading="lazy"
-          referrerpolicy="no-referrer"
-        />
-      </div>
-    </div>
-  </section>
+  <Section eyebrow="Ausgangslage" title="Die VBV ist bestanden. Und dann?" lead="Die meisten Vertriebsorganisationen bringen neue Berater durch die VBV. Danach bleibt Ausbildung liegen, weil sie neben dem Verkauf niemandem gehört.">
+    <ol class="grid lg:grid-cols-3 gap-6">
+      {probleme.map((p, i) => (
+        <li class="rounded-2xl border border-slate-200 p-6 sm:p-8">
+          <p class="font-display text-sm font-bold text-primary mb-4">{String(i + 1).padStart(2, '0')}</p>
+          <p class="text-xl font-bold text-navy mb-2">{p.titel}</p>
+          <p class="text-slate-600 leading-relaxed">{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section tone="surface" eyebrow="Angebot" title="Eine Akademie. Drei Bausteine." lead="Jeder Baustein funktioniert für sich. Wir stellen alles zur Verfügung und bauen die Ausbildungsabteilung gemeinsam auf.">
+    <ul class="grid lg:grid-cols-3 gap-6">
+      {bausteine.map((b) => (
+        <li>
+          <a href={b.href} class="group flex flex-col h-full rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 transition hover:border-primary hover:shadow-lg">
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-4">{b.nr}</p>
+            <p class="text-xl font-bold text-navy mb-2">{b.titel}</p>
+            <p class="text-slate-600 leading-relaxed mb-6">{b.text}</p>
+            <span class="mt-auto text-sm font-semibold text-primary">Mehr erfahren <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="vorgehen" eyebrow="Vorgehen" title="In vier Schritten zur eigenen Akademie.">
+    <Steps steps={[
+      { title: 'Analyse', text: 'Wo steht das Team heute? Ziele kurz-, mittel- und langfristig.' },
+      { title: 'Konzept', text: 'Ein Ausbildungsplan pro Rolle: wer welche Stufe bis wann erreicht.' },
+      { title: 'Integration', text: 'Die Leute starten in unseren Klassen und unserer Lernwelt, abgestimmt auf die eigenen Abläufe.' },
+      { title: 'Übergabe', text: 'Die eigenen Führungskräfte werden zu Ausbildnern. Die Akademie läuft im Haus weiter, wir bleiben im Hintergrund.' },
+    ]} />
+  </Section>
+
+  <Section tone="surface" eyebrow="Zusammenarbeit" title="So fangen wir an." lead="Umfang und Preise legen wir nach der Analyse fest, passend zum Team.">
+    <ul class="grid lg:grid-cols-3 gap-6">
+      {modelle.map((m) => (
+        <li class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-4">{m.titel}</p>
+          <p class="text-xl font-bold text-navy mb-2">{m.kurz}</p>
+          <p class="text-slate-600 leading-relaxed">{m.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand
+    title="Ein Gespräch.<br/>Ein Konzept."
+    text="Wir klären, wo das Team steht und was sich ändern soll. Danach folgt ein konkreter Vorschlag."
+    primary={{ label: 'Gespräch vereinbaren', href: '/kontakt/' }}
+    secondary={{ label: 'Zum Mentoring', href: '/services/mentoring/' }}
+  />
 </Layout>
