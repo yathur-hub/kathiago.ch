@@ -4,36 +4,34 @@ import { Menu, X, ArrowRight } from 'lucide-react';
 
 const menuSections = [
   {
-    title: 'Programme',
+    title: 'Ausbildungen',
     links: [
       { label: 'Versicherungsvermittler VBV', href: '/programme/versicherungsvermittler-vbv/' },
       { label: 'Zert. Vermögensberater KT', href: '/programme/zert-vermoegensberater-kt/' },
       { label: 'FIDLEG Verhaltensregeln', href: '/programme/fidleg-verhaltensregeln/' },
-      { label: 'Finanzberater IAF', href: '/programme/finanzberater-iaf/' },
+      { label: 'Dipl. Finanzberater IAF', href: '/programme/finanzberater-iaf/' },
       { label: 'Eidg. Finanzplaner', href: '/programme/eidg-finanzplaner/' },
+      { label: 'Alle Ausbildungen', href: '/programme/' },
     ]
   },
   {
-    title: 'Services',
+    title: 'Mentoring',
     links: [
-      { label: 'Firmenaufbau', href: '/services/firmenaufbau/' },
-      { label: 'FINMA-Registrierung und Regulatorik', href: '/services/finma-registrierung-regulatorik/' },
-      { label: 'Backoffice und Prozesse', href: '/services/back-office-prozesse/' },
-      { label: 'Mentoring', href: '/services/mentoring/' },
+      { label: 'Coaching', href: '/services/mentoring/#coaching' },
+      { label: 'Mentoring Pensionsplanung', href: '/services/mentoring/#pensionsplanung' },
     ]
   },
   {
-    title: 'Zertifizierungen',
+    title: 'Kathiago',
     links: [
-      { label: 'SAQ', href: '/zertifizierungen/saq/' },
-      { label: 'Rezertifizierung', href: '/zertifizierungen/rezertifizierung/' },
-    ]
-  },
-  {
-    title: 'Weitere Bereiche',
-    links: [
+      { label: 'Für Unternehmen', href: '/fuer-unternehmen/' },
       { label: 'Über uns', href: '/ueber-uns/' },
       { label: 'Kontakt', href: '/kontakt/' },
+    ]
+  },
+  {
+    title: 'Rechtliches',
+    links: [
       { label: 'Impressum', href: '/impressum/' },
       { label: 'Datenschutz', href: '/datenschutz/' },
       { label: 'AGB', href: '/agb/' },
@@ -116,6 +114,7 @@ export default function MegaMenu() {
         {isOpen && (
           <motion.div
             ref={menuRef}
+            onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setIsOpen(false); }}
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
@@ -125,9 +124,9 @@ export default function MegaMenu() {
             aria-modal="true"
           >
             {/* Header inside Overlay */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between border-b border-slate-100">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between border-b border-slate-100">
               <a href="/" className="flex items-center">
-                <img src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Kathiago%20Logo%20Transparent.png" alt="Kathiago Logo" className="h-12 md:h-14 w-auto" />
+                <img src="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/Kathiago%20Logo%20Transparent.png" alt="Kathiago Logo" className="h-16 w-auto" />
               </a>
               {/* The button is fixed outside but we keep a placeholder or just rely on the fixed button */}
               <div className="w-8 h-8"></div> 
@@ -183,9 +182,9 @@ export default function MegaMenu() {
                     </div>
                   </div>
 
-                  <div className="p-6 sm:p-8 bg-navy text-white rounded-3xl space-y-4">
-                    <h4 className="">Welcher Lehrgang passt?</h4>
-                    <p className="text-sm text-slate-400">Wir beraten Sie gerne persönlich zu Ihrer Weiterbildung.</p>
+                  <div className="p-8 bg-navy text-white rounded-3xl space-y-4">
+                    <h4 className="font-bold">Beratung benötigt?</h4>
+                    <p className="text-sm text-slate-400">Ein Gespräch klärt, welche Ausbildung passt.</p>
                     <a href="/kontakt/" className="inline-flex items-center text-accent font-bold hover:underline">
                       Kontakt aufnehmen <ArrowRight size={16} className="ml-2" />
                     </a>

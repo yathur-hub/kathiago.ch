@@ -1,0 +1,28 @@
+---
+// Einheitliche Programmkarten: gleiche Höhe, gleiche Abstände, Eckdaten unten bündig
+import { programme } from '../../data/programme';
+---
+<ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  {programme.map((p) => (
+    <li class="min-w-0">
+      <a href={`/programme/${p.slug}/`} class="group flex flex-col h-full rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 transition hover:border-primary hover:shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-4">{p.stufe}</p>
+        <h3 class="text-xl xl:text-2xl font-bold text-navy mb-3">{p.titel}</h3>
+        <p class="text-slate-600 leading-relaxed mb-8">{p.text}</p>
+        <dl class="mt-auto pt-5 border-t border-slate-200 flex justify-between gap-4 text-sm">
+          <div><dt class="sr-only">Umfang</dt><dd class="text-slate-500">{p.eckdaten}</dd></div>
+          <div><dt class="sr-only">Preis</dt><dd class="font-semibold text-navy text-right">{p.preis}</dd></div>
+        </dl>
+        <span class="mt-6 text-sm font-semibold text-primary">Zum Lehrgang <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+      </a>
+    </li>
+  ))}
+  <li>
+    <a href="/services/mentoring/" class="group flex flex-col h-full rounded-2xl bg-navy text-white p-6 sm:p-8 transition hover:shadow-lg">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-sky-300 mb-4">Begleitend auf jeder Stufe</p>
+      <h3 class="text-xl sm:text-2xl font-bold mb-3">Mentoring</h3>
+      <p class="text-slate-300 leading-relaxed mb-8">Coaching für Beratung, Verkauf und Führung. Und Mentoring Pensionsplanung mit echten Kunden.</p>
+      <span class="mt-auto text-sm font-semibold text-white">Zum Mentoring <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+    </a>
+  </li>
+</ul>

@@ -1,491 +1,77 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import CourseFacts from '../../../components/CourseFacts.astro';
-import VbvCurriculum from '../../../components/VbvCurriculum';
-import { BriefcaseBusiness, Rocket } from 'lucide-react';
+import ProgramPage from '../../../components/ui/ProgramPage.astro';
 ---
 
-<Layout
-  title="Versicherungsvermittler/in VBV"
-  description="Lehrgang Versicherungsvermittler/in VBV bei Kathiago: 16 Tage in Präsenz oder hybrid, Vorbereitung auf die schriftliche und mündliche VBV-Prüfung."
->
-  <!-- HERO -->
-  <section class="relative bg-surface hero-spacing overflow-hidden">
-    <!-- Decorative background -->
-    <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 -skew-x-12 transform translate-x-1/4 pointer-events-none"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-        <div class="lg:col-span-7">
-          <h1 class="heading-hero mb-6 text-navy">
-            Versicherungs&shy;vermittler/in VBV
-          </h1>
-          <p class="text-xl md:text-2xl text-primary font-medium mb-8 leading-relaxed font-sans">
-            Der anerkannte Abschluss für alle, die in der Schweiz Versicherungen vermitteln und ihre Kunden professionell beraten möchten.
-          </p>
-          <div class="space-y-6 text-lg text-slate-600 mb-10 leading-relaxed font-sans">
-            <p>
-              Wer in der Schweiz zu Versicherungen berät, trägt viel Verantwortung.
-              Es geht um Vorsorge, um Absicherung und damit oft um existenzielle Fragen.
-              Die FINMA anerkennt den Abschluss Versicherungsvermittler VBV als Voraussetzung für die Registrierung.
-            </p>
-            <p class="hidden md:block">
-                            Im Lehrgang lernen Sie zudem, Beratungen klar aufzubauen und Ihre Empfehlungen nachvollziehbar zu begründen.
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="/kontakt/" class="btn-primary btn-lg">Teilnahme anfragen</a>
-            <a href="/kontakt/" class="btn-secondary btn-lg">Beratungsgespräch vereinbaren</a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5">
-          <CourseFacts rows={[
-            { label: 'Dauer', value: '16 Tage' },
-            { label: 'Format', value: 'Präsenz oder Hybrid' },
-            { label: 'Anerkennung', value: 'FINMA / VBV' },
-            { label: 'Investition', value: 'CHF 3’000' },
-          ]}>
-            <a href="/kontakt/" class="btn-secondary btn-lg w-full">Freie Plätze prüfen</a>
-          </CourseFacts>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 1: Einleitung & Regulatorik -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-        
-        {/* Left column: Strategic Text */}
-        <div class="lg:col-span-7 space-y-6 max-w-3xl">
-          <h2 class="heading-section text-navy">
-            Die Prüfung ist Pflicht, gute Beratung das Ziel
-          </h2>
-          <p class="text-slate-600 text-lg md:text-xl font-medium leading-relaxed font-sans">
-            Mit dem Eintrag ins FINMA-Register erfüllen Sie eine gesetzliche Vorgabe. Gleichzeitig zeigen Sie Ihren Kunden, dass sie sich auf Ihr Fachwissen verlassen können.
-          </p>
-          <div class="space-y-4 text-slate-600 font-sans leading-relaxed text-base">
-            <p>
-              Als registrierter Vermittler VBV weisen Sie nach, dass Sie das nötige Grundlagenwissen besitzen, um Versicherungsprodukte gesetzeskonform zu vermitteln.
-            </p>
-            <p>
-              Kathiago bereitet Sie gezielt auf die Abschlussprüfung des VBV vor und verbindet den Prüfungsstoff mit der täglichen Beratung. Sie üben, Deckungsvarianten verständlich zu erklären, auf Einwände einzugehen und Vertrauen aufzubauen.
-            </p>
-          </div>
-          <div class="pt-4">
-            <blockquote class="border-l-4 border-primary pl-6 py-2 italic text-xl md:text-2xl text-navy font-sans font-semibold">
-              «Wer die Regeln kennt, führt Kundengespräche sicherer und dokumentiert sie sauber.»
-            </blockquote>
-          </div>
-        </div>
-
-        {/* Right column: Visual Core Comparison Box */}
-        <div class="lg:col-span-5">
-          <div class="bg-slate-50 border border-slate-200/60 rounded-3xl p-6 sm:p-8 space-y-8 shadow-sm">
-            <div class="text-center pb-4 border-b border-slate-200/60">
-              <h3 class="heading-card-sm text-navy">Vom Prüfungsstoff zur Praxis</h3>
-            </div>
-            
-            <div class="space-y-4">
-              <div class="p-5 sm:p-6 bg-white border-slate-200/60 border rounded-2xl">
-                <h4 class="heading-card-sm text-navy">Das verlangt der VBV</h4>
-                <p class="text-sm text-slate-600 mt-1 mb-4">Die regulatorische Pflicht</p>
-                <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                  <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0 mt-2" aria-hidden="true"></span>
-                    <span>Theorie und Gesetzesgrundlagen</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0 mt-2" aria-hidden="true"></span>
-                    <span>Vorbereitung auf die Onlineprüfung</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0 mt-2" aria-hidden="true"></span>
-                    <span>Nachweis der gesetzlichen Mindestanforderung</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="p-5 sm:p-6 bg-primary/5 border-primary/20 border rounded-2xl">
-                <h4 class="heading-card-sm text-primary-dark">Das kommt bei Kathiago dazu</h4>
-                <p class="text-sm text-slate-600 mt-1 mb-4">Sicherheit im Kundengespräch</p>
-                <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                  <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2" aria-hidden="true"></span>
-                    <span>Wissen in konkreten Beratungssituationen anwenden</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2" aria-hidden="true"></span>
-                    <span>Einwände behandeln und Argumente üben</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-2" aria-hidden="true"></span>
-                    <span>Gespräche am Tisch sicher führen</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="pt-2 text-center text-sm text-slate-500 font-sans font-medium">
-              Offiziell akkreditiert und von der FINMA als Fachnachweis anerkannt
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: Zielgruppe -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.015] pointer-events-none"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-        <h2 class="heading-section text-navy">
-          Für wen eignet sich der Lehrgang?
-        </h2>
-        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Der Lehrgang passt, wenn Sie neu in die Branche einsteigen oder bereits Erfahrung haben und den formellen Nachweis brauchen.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
-        
-        {/* Card 1: Newcomers */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-          <div class="space-y-6">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 text-primary-dark">
-              <Rocket size={24} aria-hidden="true" />
-            </div>
-            <div>
-              <h3 class="heading-card text-navy">Einstieg und Quereinstieg</h3>
-            </div>
-            <p class="text-slate-600 font-sans text-base leading-relaxed">
-              Sie beginnen im Aussendienst oder bei einem Broker oder wechseln aus einer anderen Branche und möchten sich die nötigen Grundlagen zügig erarbeiten.
-            </p>
-            
-            <div class="space-y-4 pt-4 border-t border-slate-100">
-              <div>
-                <span class="text-sm font-semibold text-slate-500 block mb-1">Die Ausgangslage</span>
-                <p class="text-sm text-slate-600 font-sans">Ohne VBV-Zertifizierung und FINMA-Registrierung dürfen Sie in der Schweiz nicht als Vermittler tätig sein.</p>
-              </div>
-              <div>
-                <span class="text-sm font-semibold text-primary block mb-1">Was Sie mitnehmen</span>
-                <p class="text-sm text-slate-700 font-semibold font-sans">Verständlich aufbereitetes Grundlagenwissen, mit dem Sie bereit für die Prüfung und die ersten eigenen Gespräche sind.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Card 2: Experienced */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-          <div class="space-y-6">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary/10 text-primary-dark">
-              <BriefcaseBusiness size={24} aria-hidden="true" />
-            </div>
-            <div>
-              <h3 class="heading-card text-navy">Erfahrung in Beratung oder Innendienst</h3>
-            </div>
-            <p class="text-slate-600 font-sans text-base leading-relaxed">
-              Sie betreuen bereits Kunden, etwa bei einer Bank oder in einer Agentur, haben aber noch keinen formellen Fachnachweis.
-            </p>
-            
-            <div class="space-y-4 pt-4 border-t border-slate-100">
-              <div>
-                <span class="text-sm font-semibold text-slate-500 block mb-1">Die Ausgangslage</span>
-                <p class="text-sm text-slate-600 font-sans">Die Anforderungen an die Registrierung steigen laufend. Wer sie nicht erfüllt, gefährdet sein Geschäftsmodell.</p>
-              </div>
-              <div>
-                <span class="text-sm font-semibold text-primary block mb-1">Was Sie mitnehmen</span>
-                <p class="text-sm text-slate-700 font-semibold font-sans">Sie schliessen gezielt Ihre Wissenslücken, bereiten sich effizient auf die Prüfung vor und gewinnen Sicherheit für anspruchsvollere Mandate.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="mt-12 text-center">
-        <p class="text-sm text-slate-500 font-sans mb-6">
-          Sie beraten ausschliesslich zu Wertpapieren oder Anlagen? Dann empfehlen wir Ihnen unsere Lehrgänge auf Stufe IAF.
-        </p>
-        <a href="/kontakt/" class="btn-primary btn-lg">
-          Zulassung prüfen lassen
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- RE-ENGINEERED SECTION 3: Struktur / Curriculum (USING REACT ACCORDION COMPONENT) -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-        <h2 class="heading-section text-navy">
-          Das lernen Sie in 16 Tagen
-        </h2>
-        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Sie besuchen alle 16 Ausbildungstage vor Ort oder wählen die hybride Variante mit 8 Tagen vor Ort und 8 Tagen online.
-        </p>
-      </div>
-
-      <VbvCurriculum client:visible />
-    </div>
-  </section>
-
-  <!-- SECTION 4: Leistungsnachweis -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-        <h2 class="heading-section text-navy">
-          So läuft die Prüfung ab
-        </h2>
-        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Die Prüfung zur VBV-Zertifizierung ist standardisiert und besteht aus zwei Teilen. Wir bereiten Sie auf beide systematisch vor.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
-        
-        {/* Step 1: Written */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm relative flex flex-col justify-between">
-          <div class="space-y-6">
-            <h3 class="heading-card text-navy">Schriftliche Fachprüfung</h3>
-            <p class="text-slate-600 font-sans leading-relaxed">
-              Am Computer beantworten Sie Fragen zu den rechtlichen Grundlagen und zu den Versicherungsprodukten.
-            </p>
-
-            <div class="pt-4 border-t border-slate-100 space-y-3 font-sans">
-              <div class="fact-row text-sm">
-                <span>Prüfungsteil</span>
-                <span>1 von 2</span>
-              </div>
-              <div class="fact-row text-sm">
-                <span>Dauer</span>
-                <span>120 Minuten</span>
-              </div>
-              <div class="fact-row text-sm">
-                <span>Format</span>
-                <span>Multiple Choice und Fallbeispiele</span>
-              </div>
-              <div class="fact-row text-sm">
-                <span>So üben Sie</span>
-                <span>Digitale Prüfungssimulationen</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Step 2: Oral */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm relative flex flex-col justify-between">
-          <div class="space-y-6">
-            <h3 class="heading-card text-navy">Mündliches Beratungsgespräch</h3>
-            <p class="text-slate-600 font-sans leading-relaxed">
-              Sie führen ein typisches Beratungsgespräch vor einer Expertenjury des VBV. Bewertet werden Ihre Methodik, Ihre Gesprächsführung und Ihr Verkaufsgeschick.
-            </p>
-
-            <div class="pt-4 border-t border-slate-100 space-y-3 font-sans">
-              <div class="fact-row text-sm">
-                <span>Prüfungsteil</span>
-                <span>2 von 2</span>
-              </div>
-              <div class="fact-row text-sm">
-                <span>Dauer</span>
-                <span>20 bis 30 Minuten</span>
-              </div>
-              <div class="fact-row text-sm">
-                <span>Format</span>
-                <span>Rollenspiel</span>
-              </div>
-              <div class="fact-row text-sm">
-                <span>So üben Sie</span>
-                <span>Einzeltrainings mit simulierten Gesprächen</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="mt-12 bg-white border border-slate-200/60 rounded-3xl p-6 md:p-8 max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div class="space-y-1 font-sans">
-          <h4 class="text-lg text-navy">Verstehen statt auswendig lernen</h4>
-          <p class="text-sm text-slate-500">Wir verknüpfen die Inhalte miteinander, damit Sie das Gelernte an der Prüfung und im Beruf abrufen können.</p>
-        </div>
-        <a href="/kontakt/" class="btn-secondary shrink-0">Prüfungsdetails anfragen</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: Kostenstruktur -->
-  <section class="section-spacing bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        {/* Left explanation text */}
-        <div class="lg:col-span-6 space-y-6 max-w-2xl">
-          <h2 class="heading-section text-navy">
-            Was der Lehrgang kostet
-          </h2>
-          <p class="text-slate-600 text-lg font-sans leading-relaxed">
-            Im Preis enthalten sind der Unterricht, alle Lernunterlagen und die persönliche Betreuung bis zur Prüfung.
-          </p>
-          <div class="space-y-4 text-slate-500 text-sm font-sans leading-relaxed">
-            <p>
-              Während des Lehrgangs kommen keine weiteren Kosten auf Sie zu, auch nicht für obligatorische Lehrmittel.
-            </p>
-            <p class="font-semibold text-navy">
-              Die Prüfungsgebühren stellt Ihnen der VBV direkt in Rechnung. Sie sind in der Lehrgangsgebühr nicht enthalten.
-            </p>
-          </div>
-        </div>
-
-        {/* Right Pricing Card */}
-        <div class="lg:col-span-6 flex justify-center">
-          <div class="w-full max-w-md bg-slate-50 border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
-            <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
-            
-            <div class="text-center mb-8 pb-6 border-b border-slate-200/60 font-sans">
-              <div class="text-5xl md:text-6xl font-bold text-navy my-3 tracking-tight">
-                CHF 3’000
-              </div>
-              <p class="text-sm text-slate-500 font-medium">Lehrgangsgebühr inklusive Lehrmittel</p>
-            </div>
-
-            <div class="space-y-4 mb-8 font-sans">
-              <div class="text-sm font-semibold text-slate-500 mb-2">Das ist inbegriffen</div>
-              
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span class="text-sm text-slate-700 font-medium">16 Unterrichtstage mit Dozierenden aus der Praxis</span>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span class="text-sm text-slate-700 font-medium">Gedruckte und digitale Arbeitsunterlagen</span>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span class="text-sm text-slate-700 font-medium">Unbegrenzter Support und Zugang zur Lernplattform</span>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span class="text-sm text-slate-700 font-medium">Persönliches Coaching vor der mündlichen Prüfung</span>
-              </div>
-            </div>
-
-            <a href="/kontakt/" class="btn-primary btn-lg w-full">
-              Ausbildungsplatz sichern
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: Wie geht es nach dem VBV weiter? -->
-  <section class="section-spacing bg-surface relative overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(#0f172a_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.01] pointer-events-none"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12">
-        <h2 class="heading-section text-navy">
-          Wie es nach dem VBV weitergeht
-        </h2>
-        <p class="text-slate-600 text-lg mt-4 font-sans leading-relaxed">
-          Auf dem VBV-Abschluss können Sie aufbauen. Diese drei Lehrgänge bieten sich als nächste Schritte an.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        
-        {/* Path 1: IAF */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-          <div class="space-y-6 font-sans">
-            <h3 class="heading-card text-navy">Finanzberater/in IAF</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Sie ergänzen Ihr Versicherungswissen um Vermögensaufbau, Steuern und Immobilien und beraten Ihre Kunden umfassender.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-slate-100 mt-6">
-            <a href="/programme/finanzberater-iaf/" class="link-arrow" aria-label="Lehrgang ansehen: IAF">
-              Lehrgang ansehen
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-            </a>
-          </div>
-        </div>
-
-        {/* Path 2: Vermoegensberater */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
-          <div class="space-y-6 font-sans">
-            <h3 class="heading-card text-navy">Zert. Vermögensberater/in KT</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Sie spezialisieren sich auf Portfoliomanagement und eine strukturierte Beratung zu Wertschriften.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-slate-100 mt-6">
-            <a href="/programme/zert-vermoegensberater-kt/" class="link-arrow" aria-label="Lehrgang ansehen: Vermögensberater">
-              Lehrgang ansehen
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-            </a>
-          </div>
-        </div>
-
-        {/* Path 3: Finanzplaner */}
-        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
-          <div class="space-y-6 font-sans">
-            <h3 class="heading-card text-navy">Eidg. Finanzplaner/in</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Die höchste Stufe in unserem Ausbildungssystem, ausgerichtet auf komplexe Mandate, Nachlassplanung und die Beratung von Unternehmern.
-            </p>
-          </div>
-          <div class="pt-6 border-t border-slate-100 mt-6">
-            <a href="/programme/eidg-finanzplaner/" class="link-arrow" aria-label="Lehrgang ansehen: Finanzplaner">
-              Lehrgang ansehen
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ABSCHLUSSSECTION -->
-  <section class="section-spacing bg-navy text-white text-center relative overflow-hidden">
-    <div class="absolute inset-0 bg-primary/10 mix-blend-color-dodge pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <h2 class="heading-section mb-6 text-white">
-        Starten Sie mit einer anerkannten Grundlage
-      </h2>
-      <div class="max-w-2xl mx-auto space-y-6 mb-12 text-slate-300 font-sans leading-relaxed text-base md:text-lg">
-        <p>Versicherungen betreffen wichtige Lebensentscheide, vom Schutz des Vermögens bis zur langfristigen Vorsorge.</p>
-        <p>Mit einer anerkannten Ausbildung schaffen Sie die Voraussetzung, um Ihre Kunden dabei kompetent zu begleiten.</p>
-      </div>
-      <div class="flex flex-col sm:flex-row justify-center gap-4 font-sans">
-        <a href="/kontakt/" class="btn-accent btn-lg">Teilnahme anfragen</a>
-        <a href="/kontakt/" class="btn-ghost btn-lg">Beratungsgespräch vereinbaren</a>
-      </div>
-    </div>
-  </section>
+<Layout title="Versicherungsvermittler VBV" description="Vorbereitung auf die VBV-Prüfungen in allen vier Modulen: 13 Präsenztage mit Praktikern, Lernwelt und Training für die mündliche Prüfung in Bern. CHF 3'000.">
+  <ProgramPage
+    eyebrow="Stufe 1 · Einstieg"
+    title="Versicherungsvermittler VBV"
+    lead="Die VBV-Prüfung ist die Voraussetzung für die Registrierung als Versicherungsvermittler. Wir bereiten darauf vor und üben von Anfang an das Kundengespräch, denn darauf kommt es danach an."
+    image="https://raw.githubusercontent.com/yathur-hub/kathiago.ch-assets/main/05_Unterricht_Skyline-Zuerich/kathiago-unterricht-skyline-02.jpeg"
+    imageAlt="Unterricht Versicherungsvermittler VBV"
+    cta={{ label: 'Teilnahme anfragen', href: '/kontakt/' }}
+    facts={[
+      { value: '13 Tage', label: 'Präsenzunterricht mit Praktikern' },
+      { value: '4 Module', label: 'Allbranche, alle Bereiche' },
+      { value: '3 + 1', label: 'Prüfungen schriftlich und mündlich' },
+      { value: "CHF 3'000", label: 'Alle Unterlagen inbegriffen' },
+    ]}
+    fuerWen={{
+      text: 'Für Neu- und Quereinsteiger im Aussendienst, bei Brokern und Agenturen. Und für Berater, die schon beim Kunden sind, aber den Nachweis für das Register noch brauchen.',
+    }}
+    inhalt={{
+      title: 'Vier Module. Ein sicheres Fundament.',
+      lead: 'Wir bereiten auf die Ausbildungsrichtung Allbranche vor und verbinden den Prüfungsstoff von Anfang an mit dem Beratungsgespräch.',
+      rows: [
+        { label: 'Generell', meta: 'Modul 1', text: 'Versicherungswirtschaft, Vertragsrecht (VVG, VAG), Datenschutz und Compliance' },
+        { label: 'Krankenversicherung', meta: 'Modul 2', text: 'Grundversicherung, UVG, Zusatzversicherungen und Taggeld' },
+        { label: 'Leben', meta: 'Modul 3', text: 'Drei Säulen, Vorsorge, Ehe- und Erbrecht, Lebensversicherungen' },
+        { label: 'Nicht-Leben', meta: 'Modul 4', text: 'Sach-, Haftpflicht- und Vermögensversicherungen für Private und Unternehmen' },
+      ],
+    }}
+    lernen={{
+      title: 'Präsenz, wo es zählt. Online, wann es passt.',
+      text: [
+        'Im Kurs wird der Stoff gemeinsam mit der Klasse erarbeitet und das Gespräch mit Dozierenden geübt, die selbst täglich beraten.',
+      ],
+      betont: 'Wer den Kunden versteht, besteht auch die Prüfung.',
+      boxTitle: 'Zu Hause zum Nachschauen',
+      box: [
+        'Lernvideos zu jedem Thema',
+        'Podcasts zum Hören unterwegs',
+        'Übungsfragen im Stil der Prüfung',
+        'Gedruckte und digitale Unterlagen',
+        'Modulprüfungen unter Prüfungsbedingungen',
+        'Trainer für die mündliche Prüfung in Bern',
+      ],
+    }}
+    pruefung={{
+      title: 'Die VBV-Prüfungen',
+      text: 'Drei Module prüft der VBV schriftlich, das Modul Leben mündlich in Bern. Bestanden ist ein Modul ab 60 Prozent der Punkte.',
+      karten: [
+        { titel: 'Drei schriftliche Prüfungen', text: 'Generell, Krankenversicherung und Nicht-Leben. Online, unter digitaler Aufsicht.' },
+        { titel: 'Eine mündliche Prüfung in Bern', text: 'Modul Leben: Fachgespräch mit zwei Experten auf Basis eines Falls. Wir trainieren es eins zu eins.' },
+      ],
+      hinweis: 'Die Prüfungsgebühren rechnet der VBV direkt ab. Sie sind nicht im Kurspreis enthalten.',
+    }}
+    dozierende={{
+      lead: "Unsere VBV-Dozierenden kommen aus Versicherung und Vertrieb. Zusammen haben sie über 8'000 Beratungen geführt.",
+      ids: ['kathir', 'besir', 'boris'],
+    }}
+    termine={{
+      titel: 'Kosten und nächste Klassen',
+      kennzahlen: [
+        { value: "CHF 3'000", label: 'Ganzer Lehrgang mit 13 Kurstagen, Unterlagen, Lernwelt und Coaching' },
+        { value: '13 Tage', label: 'Präsenzunterricht in kleinen Klassen' },
+        { value: 'Auf Anfrage', label: 'Nächste Klassen und freie Plätze' },
+      ],
+    }}
+    fragen={[
+      { f: 'Brauche ich Vorkenntnisse?', a: 'Nein. Der Lehrgang ist für den Einstieg gebaut. Wer schon beim Kunden ist, profitiert vom Gesprächstraining.' },
+      { f: 'Sind die Prüfungsgebühren inbegriffen?', a: 'Nein. Der VBV rechnet die Prüfungsgebühren direkt mit den Teilnehmenden ab.' },
+      { f: 'Wie geht es danach weiter?', a: 'Mit dem VBV verkaufst du Versicherungen. Mit dem Dipl. Finanzberater IAF berätst du den ganzen Kunden: Vermögen, Immobilien, Vorsorge und Steuern.' },
+    ]}
+    abschluss={{ title: 'Das Fundament für alles, was danach kommt.', secondary: { label: 'Zum Finanzberater IAF', href: '/programme/finanzberater-iaf/' } }}
+  />
 </Layout>

@@ -1,0 +1,16 @@
+---
+// Nummerierte Schritte, horizontal ab Desktop
+interface Step { title: string; text: string }
+interface Props { steps: Step[]; tone?: 'light' | 'dark' }
+const { steps, tone = 'light' } = Astro.props;
+const cols = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5', 6: 'lg:grid-cols-3' }[steps.length] ?? 'lg:grid-cols-4';
+---
+<ol class:list={['grid sm:grid-cols-2 gap-px rounded-2xl overflow-hidden', cols, tone === 'dark' ? 'bg-white/10' : 'bg-slate-200']}>
+  {steps.map((s, i) => (
+    <li class:list={['p-7', tone === 'dark' ? 'bg-navy' : 'bg-white']}>
+      <span class:list={['block font-display text-sm font-bold mb-4', tone === 'dark' ? 'text-sky-300' : 'text-primary']}>{String(i + 1).padStart(2, '0')}</span>
+      <h3 class:list={['text-lg font-bold mb-2', tone === 'dark' ? 'text-white' : 'text-navy']}>{s.title}</h3>
+      <p class:list={['text-sm leading-relaxed', tone === 'dark' ? 'text-slate-300' : 'text-slate-600']}>{s.text}</p>
+    </li>
+  ))}
+</ol>

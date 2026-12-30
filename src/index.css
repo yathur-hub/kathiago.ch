@@ -21,20 +21,12 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-display font-bold tracking-tight;
-    text-wrap: balance;
   }
 
-  p, li, dd {
-    text-wrap: pretty;
-  }
-
-  /* Nur sehr lange Komposita in Titeln dürfen getrennt werden, Fliesstext erst auf sehr schmalen Geräten. */
+  /* Titel werden nie getrennt (Kundenvorgabe Dezember 2026). Fliesstext erst auf sehr schmalen Geräten. */
   h1, h2, h3, h4, h5, h6 {
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    -webkit-hyphenate-limit-before: 10;
-    -webkit-hyphenate-limit-after: 8;
-    hyphenate-limit-chars: 20 10 8;
+    -webkit-hyphens: manual;
+    hyphens: manual;
   }
 
   @media (width < 22.5rem) {
@@ -44,14 +36,6 @@
       -webkit-hyphenate-limit-before: 8;
       -webkit-hyphenate-limit-after: 6;
       hyphenate-limit-chars: 17 8 6;
-    }
-  }
-
-  /* Ab Tablet haben grosse Headlines genug Platz und bleiben ungetrennt. */
-  @media (width >= 40rem) {
-    h1, h2 {
-      -webkit-hyphens: none;
-      hyphens: none;
     }
   }
 
@@ -95,16 +79,17 @@
   }
 
   /* Buttons */
+  /* Form wie in den Kunden-Mockups (Dezember 2026): rounded-md, font-medium */
   .btn-primary,
   .btn-secondary,
   .btn-accent,
   .btn-ghost,
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 border border-transparent text-base font-semibold text-center rounded-xl transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-transparent text-base font-medium text-center rounded-md transition-colors duration-200;
   }
 
   .btn-primary {
-    @apply text-white bg-primary hover:bg-primary-dark;
+    @apply shadow-sm text-white bg-primary hover:bg-primary-dark;
   }
   
   .btn-secondary {
@@ -133,7 +118,7 @@
   }
 
   .card {
-    @apply bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200;
+    @apply bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200;
   }
 
   /* Bezeichnung links, Wert rechtsbündig. Beide Seiten dürfen umbrechen, ohne sich zu berühren. */
@@ -151,7 +136,7 @@
 
   /* Vertikaler Rhythmus */
   .section-spacing {
-    @apply py-14 md:py-20;
+    @apply py-16 md:py-24;
   }
 
   .hero-spacing {
@@ -183,4 +168,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Mobile: lange Wörter (Versicherungsvermittler, Geschäftsbedingungen) passen ohne Trennstrich */
+@media (width < 30rem) {
+  h1 { font-size: clamp(1.75rem, 8.4vw, 2.25rem) !important; line-height: 1.12 !important; }
+  h2 { font-size: clamp(1.5rem, 7.2vw, 1.875rem) !important; }
 }

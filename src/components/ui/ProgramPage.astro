@@ -1,0 +1,170 @@
+---
+// Eine Vorlage für alle Ausbildungsseiten. Reihenfolge ist fix:
+// Kopf, Für wen, Inhalt, Unterricht, Prüfung, Dozierende, (Stimmen), Termine und Kosten, Fragen, Abschluss
+import PageHero from './PageHero.astro';
+import Section from './Section.astro';
+import Rows from './Rows.astro';
+import CtaBand from './CtaBand.astro';
+import { dozierende as alleDozierenden, type DozentId } from './dozierende';
+
+interface Link { label: string; href: string }
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  image?: string;
+  imageAlt?: string;
+  facts: { value: string; label: string }[];
+  cta: Link;
+  fuerWen: { text: string; voraussetzungen?: string };
+  inhalt: { title: string; lead?: string; rows: { label: string; meta?: string; text: string }[] };
+  lernen: { title: string; text: string[]; betont?: string; boxTitle?: string; box?: string[]; wegeLabel?: string; wege?: { id?: string; name: string; kurz: string; punkte: string[] }[] };
+  pruefung?: { title: string; text: string; karten?: { titel: string; text: string }[]; hinweis?: string };
+  dozierende?: { lead: string; ids: DozentId[] };
+  termineLink?: string;
+  termine: { titel: string; klassen?: { name: string; zeilen: [string, string][] }[]; kennzahlen: { value: string; label: string }[] };
+  fragen: { f: string; a: string }[];
+  abschluss: { title: string; secondary?: Link };
+}
+const p = Astro.props;
+const doz = p.dozierende ? p.dozierende.ids.map((id) => alleDozierenden[id]) : [];
+// Abschnitte wechseln immer zwischen Weiss und Grau, auch wenn einer fehlt
+const pruefTone = 'surface';
+const termineTone = doz.length > 0 ? 'surface' : 'white';
+const fragenTone = termineTone === 'surface' ? 'white' : 'surface';
+---
+
+<PageHero
+  eyebrow={p.eyebrow}
+  title={p.title}
+  lead={p.lead}
+  image={p.image}
+  imageAlt={p.imageAlt}
+  primary={p.cta}
+  secondary={{ label: p.termineLink ?? 'Termine und Kosten', href: '#termine' }}
+  facts={p.facts}
+/>
+
+<Section eyebrow="Für wen" title="Für wen ist der Lehrgang?" narrow>
+  <div class:list={['grid gap-10 text-slate-600 leading-relaxed', p.fuerWen.voraussetzungen ? 'md:grid-cols-2' : '']}>
+    <p>{p.fuerWen.text}</p>
+    {p.fuerWen.voraussetzungen && <p><span class="font-semibold text-navy">Voraussetzungen: </span>{p.fuerWen.voraussetzungen}</p>}
+  </div>
+</Section>
+
+<slot name="register" />
+
+<Section tone="surface" eyebrow="Inhalt" title={p.inhalt.title} lead={p.inhalt.lead}>
+  <Rows rows={p.inhalt.rows} />
+</Section>
+
+<Section eyebrow="Unterricht" title={p.lernen.title}>
+  <div class="grid lg:grid-cols-2 gap-12">
+    <div class="space-y-5 text-lg text-slate-600 leading-relaxed">
+      {p.lernen.text.map((t) => <p>{t}</p>)}
+      {p.lernen.betont && <p class="text-navy font-semibold">{p.lernen.betont}</p>}
+    </div>
+    {p.lernen.box && (
+      <div class="rounded-2xl border border-slate-200 p-8">
+        <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-5">{p.lernen.boxTitle}</p>
+        <ul class="divide-y divide-slate-200">
+          {p.lernen.box.map((o) => <li class="py-3 text-navy">{o}</li>)}
+        </ul>
+      </div>
+    )}
+  </div>
+  {p.lernen.wege && (
+    <div class="grid md:grid-cols-2 gap-6 mt-12">
+      {p.lernen.wege.map((w, i) => (
+        <div id={w.id} class="rounded-2xl border border-slate-200 p-8 scroll-mt-28">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-primary mb-3">{p.lernen.wegeLabel ?? 'Weg'} {String(i + 1).padStart(2, '0')}</p>
+          <h3 class="text-2xl font-bold text-navy">{w.name}</h3>
+          <p class="text-slate-500 mt-1 mb-5">{w.kurz}</p>
+          <ul class="divide-y divide-slate-200">
+            {w.punkte.map((o) => <li class="py-3 text-navy">{o}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )}
+</Section>
+
+{p.pruefung && (
+  <Section tone={pruefTone} eyebrow="Prüfung" title={p.pruefung.title} narrow>
+    <div class="space-y-5 text-slate-600 leading-relaxed">
+      <p>{p.pruefung.text}</p>
+      {p.pruefung.karten && (
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          {p.pruefung.karten.map((k) => (
+            <div class="rounded-xl bg-white border border-slate-200 p-6">
+              <p class="font-semibold text-navy mb-1">{k.titel}</p>
+              <p class="text-sm">{k.text}</p>
+            </div>
+          ))}
+        </div>
+      )}
+      {p.pruefung.hinweis && <p class="text-sm text-slate-500">{p.pruefung.hinweis}</p>}
+    </div>
+  </Section>
+)}
+
+{doz.length > 0 && (
+  <Section eyebrow="Dozierende" title="Wer hier ausbildet, berät selbst." lead={p.dozierende!.lead}>
+    <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+      {doz.map((d) => (
+        <li>
+          <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-primary">
+            <img src={d.bild} alt={d.name} class="w-full h-full object-cover object-top" loading="lazy" />
+          </div>
+          <p class="mt-4 font-display text-2xl font-bold text-navy">{d.zahl}</p>
+          <p class="text-sm text-slate-500">Beratungen</p>
+          <p class="mt-1 text-sm sm:text-base font-semibold text-navy">{d.name}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+<slot name="stimmen" />
+
+<Section id="termine" tone={termineTone} eyebrow="Termine und Kosten" title={p.termine.titel}>
+  {p.termine.klassen && (
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      {p.termine.klassen.map((k) => (
+        <div class="rounded-2xl bg-white border border-slate-200 p-8">
+          <h3 class="text-2xl font-bold text-navy mb-6">{k.name}</h3>
+          <dl class="divide-y divide-slate-100 text-slate-600">
+            {k.zeilen.map(([a, b]) => (
+              <div class="flex justify-between gap-6 py-3"><dt>{a}</dt><dd class="font-semibold text-navy text-right">{b}</dd></div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  )}
+  <div class="grid md:grid-cols-3 gap-6">
+    {p.termine.kennzahlen.map((k) => (
+      <div><p class="font-display text-3xl font-bold text-navy">{k.value}</p><p class="text-sm text-slate-500 mt-1">{k.label}</p></div>
+    ))}
+  </div>
+</Section>
+
+<Section tone={fragenTone} eyebrow="Fragen" title="Häufige Fragen" narrow>
+  <div class="divide-y divide-slate-200 border-y border-slate-200">
+    {p.fragen.map((q) => (
+      <details class="group py-5">
+        <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-navy">
+          {q.f}
+          <span class="ml-4 text-primary transition-transform group-open:rotate-45 text-xl leading-none" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-3 text-slate-600 leading-relaxed">{q.a}</p>
+      </details>
+    ))}
+  </div>
+</Section>
+
+<CtaBand
+  title={p.abschluss.title}
+  primary={p.cta}
+  secondary={p.abschluss.secondary ?? { label: 'Fragen? Schreib uns', href: '/kontakt/' }}
+/>
